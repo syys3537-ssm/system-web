@@ -28,7 +28,7 @@ export const APP_STORE_URL = '';
  * 著作権表示の名前。空なら「© 2026」だけ。
  * **持ち主が 自分で 決めて 入れる**（Claude は 名前を 入れない）。
  */
-export const COPYRIGHT_HOLDER = '';
+export const COPYRIGHT_HOLDER = 'Susumu Yamane';
 export const COPYRIGHT_YEAR = '2026';
 
 /**
@@ -36,13 +36,13 @@ export const COPYRIGHT_YEAR = '2026';
  * **持ち主が 自分で 入れる**（Claude は 名前を 入れない）。空のあいだは
  * 「（公開前に 記入）」と はっきり 出る（verify-site.cjs が 警告する）。
  */
-export const OPERATOR_NAME = '';
+export const OPERATOR_NAME = 'Susumu Yamane';
 
 /**
  * 問い合わせの メールアドレス。規約・ポリシー・サポートに 出る（入れると mailto: の リンクになる）。
  * **持ち主が 自分で 入れる**。空のあいだは「（公開前に 記入）」（verify-site.cjs が 警告する）。
  */
-export const CONTACT_EMAIL = '';
+export const CONTACT_EMAIL = 'ayu3.app@gmail.com';
 
 /** 規約・ポリシー・サポートの 最終更新日（文面を 変えたら ここを 替える） */
 export const LEGAL_UPDATED = '2026-12-10';

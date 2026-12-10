@@ -232,7 +232,7 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           label: 'EXTERNAL AI',
-          text: '外部の AI で練習メニューを作るときは、目標の文と鑑定の答えがサーバーへ送られます。使うかどうかは、最初に起動したときに選べます。',
+          text: '「送る」を選んだときだけ、目標の文と鑑定の答えが Apple と外部の AI のサーバーへ送られます。送るかどうかは、最初に起動したときに選べます。',
         },
       ],
       honestyHeading: '測れないものは、測れないと言う。',
@@ -598,7 +598,7 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           label: 'EXTERNAL AI',
-          text: 'If you use an external AI model to build practice plans, your goal text and appraisal answers are sent to a server. You choose whether to use it when you first open the app.',
+          text: 'Only if you choose “send”, your goal text and appraisal answers go to Apple’s and an external AI’s servers. You make that choice when you first open the app.',
         },
       ],
       honestyHeading: 'What can’t be measured, it says so.',
