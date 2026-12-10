@@ -15,7 +15,10 @@ iOS アプリ「SYSTEM」（仮の名前。本体は `../SYSTEM`。その CLAUDE
 - 名前・ひとこと・URL・著作権の名前は `src/lib/site.ts` の 定数だけ。ほかの場所に 直書きしない
 - **アプリと 言葉を そろえる**: 宣言 / 鑑定 / 契約 / 試練 / 査定 / 昇格 / ランク、ランクの名前（`../SYSTEM/ProjectSystemKit/.../Basics.swift`・RANK ROADMAP）、規則（休止・中止は いつでも 等）。アプリの文言や 仕様が 変わったら ここも 合わせる
 - **事実だけを 書く**: 価格・ダウンロード数・評価・公開日を 作らない。アプリが していないこと・確かめていないことを 書かない（例: ロック画面のウィジェットは 未検証なので 書いていない）。プライバシーの節は `../SYSTEM/docs/SECURITY.md` と 一致させる
-- 持ち主の 名前・メールを 入れない（著作権表示の 名前は 持ち主が `COPYRIGHT_HOLDER` に 入れる）
+- 持ち主の 名前・メールを 入れない（著作権表示の 名前は 持ち主が `COPYRIGHT_HOLDER`、規約・ポリシーの 運営者と 問い合わせ先は `OPERATOR_NAME`・`CONTACT_EMAIL` に 入れる。空のあいだは「（公開前に 記入）」）
+- **利用規約・プライバシーポリシー・サポート**（`/terms/`・`/privacy/`・`/support/` と `/en/…`。`LegalPage.astro`・`copy.ts` の `legal`）は アプリの 事実だけを 書く。
+  プライバシーポリシーは トップの プライバシーの節・`../SYSTEM/docs/SECURITY.md`・SYSTEM MENU の文言と 一致させる。文面を 変えたら `site.ts` の `LEGAL_UPDATED` を 替える。
+  価格を 書かない。「暗号化」「GDPR 準拠」など 確かめていない主張を 足さない
 - 文言を 変えたら `npm run fonts` → `npm run fonts:check`（字が 欠けると その字だけ 端末の書体に なる）
 
 ## 見た目

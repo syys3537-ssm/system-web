@@ -1,16 +1,17 @@
 ---
-/** 画面の上の 1 行（アプリの「— SYSTEM ——— 日付 —」と 同じ構え）。右は 言語の切り替え */
-import { APP_NAME, withBase } from '../lib/site';
+/** 画面の上の 1 行（アプリの「— SYSTEM ——— 日付 —」と 同じ構え）。右は 言語の切り替え（同じページの もう片方の言語へ） */
+import { APP_NAME, pageHref, type PagePath } from '../lib/site';
 import { COPY, type Lang } from '../lib/copy';
 import { systemEmblemSvg } from '../lib/emblems';
 interface Props {
   lang: Lang;
+  path?: PagePath;
 }
-const { lang } = Astro.props;
+const { lang, path = '' } = Astro.props;
 const t = COPY[lang].header;
 const other = lang === 'ja' ? 'en' : 'ja';
-const home = lang === 'ja' ? withBase('/') : withBase('en/');
-const otherHref = other === 'ja' ? withBase('/') : withBase('en/');
+const home = pageHref(lang);
+const otherHref = pageHref(other, path);
 ---
 
 <header class="top wrap">

@@ -15,4 +15,40 @@
     <xhtml:link rel="alternate" hreflang="ja" href="https://syys3537-ssm.github.io/system-web/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://syys3537-ssm.github.io/system-web/en/" />
   </url>
+  <url>
+    <loc>https://syys3537-ssm.github.io/system-web/terms/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://syys3537-ssm.github.io/system-web/terms/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://syys3537-ssm.github.io/system-web/en/terms/" />
+  </url>
+  <url>
+    <loc>https://syys3537-ssm.github.io/system-web/en/terms/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://syys3537-ssm.github.io/system-web/terms/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://syys3537-ssm.github.io/system-web/en/terms/" />
+  </url>
+  <url>
+    <loc>https://syys3537-ssm.github.io/system-web/privacy/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://syys3537-ssm.github.io/system-web/privacy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://syys3537-ssm.github.io/system-web/en/privacy/" />
+  </url>
+  <url>
+    <loc>https://syys3537-ssm.github.io/system-web/en/privacy/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://syys3537-ssm.github.io/system-web/privacy/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://syys3537-ssm.github.io/system-web/en/privacy/" />
+  </url>
+  <url>
+    <loc>https://syys3537-ssm.github.io/system-web/support/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://syys3537-ssm.github.io/system-web/support/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://syys3537-ssm.github.io/system-web/en/support/" />
+  </url>
+  <url>
+    <loc>https://syys3537-ssm.github.io/system-web/en/support/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://syys3537-ssm.github.io/system-web/support/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://syys3537-ssm.github.io/system-web/en/support/" />
+  </url>
 </urlset>

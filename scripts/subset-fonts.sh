@@ -33,7 +33,7 @@ FONTS=(
   "oxanium Oxanium-Variable.ttf oxanium-subset.woff2 200:400 OFL-oxanium.txt"
 )
 
-# 使う字を集める: **ビルドした HTML**（dist/ の ja と en）と OGP の型紙（scripts/ogp.html）から、
+# 使う字を集める: **ビルドした HTML**（dist/ の 全ページ）と OGP の型紙（scripts/ogp.html）から、
 # 書体の役割ごとに 拾う（CSS の class で 役割が決まる。class を増やしたら 下の LABEL / NUMBER も 直す）。
 #   mplus1  … 本文の すべての字（見出し・本文・ラベルの 日本語・記号）
 #   jura    … 英字の小見出し（.lbl・.cta__main）
@@ -73,8 +73,9 @@ class Collect(HTMLParser):
 
 root, cache = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 c = Collect()
-for page in ("dist/index.html", "dist/en/index.html"):
-    c.feed((root / page).read_text(encoding="utf-8"))
+# 全ページ（トップ・規約・ポリシー・サポートの ja / en）
+for page in sorted((root / "dist").glob("**/*.html")):
+    c.feed(page.read_text(encoding="utf-8"))
 ogp = root / "scripts/ogp.html"
 if ogp.exists():
     o = Collect(); o.feed(ogp.read_text(encoding="utf-8"))

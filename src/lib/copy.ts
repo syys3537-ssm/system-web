@@ -33,6 +33,34 @@ export interface RankRow {
   criterion: string;
 }
 
+/** 長さ N の タプル（ja / en で 節の数が 食い違うと build が 落ちる） */
+type Tuple<T, N extends number, R extends T[] = []> = R['length'] extends N ? R : Tuple<T, N, [...R, T]>;
+
+/**
+ * 長い文書の 段落（文字列）か 箇条書き。文の中の 差し込み（Rich.astro）:
+ * `{operator}` 運営者の名前 / `{email}` 問い合わせ先 /
+ * `{openai}` `{apple}` 各社の方針への リンク / `{privacy}` `{terms}` サイト内の ページへの リンク。
+ * 知らない `{…}` は build が 落とす。
+ */
+export type LegalBlock = string | { list: [string, ...string[]] };
+
+export interface LegalSection {
+  heading: string;
+  blocks: [LegalBlock, ...LegalBlock[]];
+}
+
+export interface LegalDoc<N extends number> {
+  /** タイトルバーの 英字の題 */
+  label: string;
+  /** 見出し（h1）。<title> にも 使う */
+  title: string;
+  /** meta description */
+  description: string;
+  intro: string;
+  /** 番号は 並び順で 振る（01, 02, …） */
+  sections: Tuple<LegalSection, N>;
+}
+
 export interface Copy {
   meta: { title: string; description: string; ogAlt: string };
   skipLink: string;
@@ -95,9 +123,21 @@ export interface Copy {
   closing: { voice: Phrases[]; note: string };
   footer: {
     privacy: string;
+    terms: string;
     support: string;
-    soon: string;
     navAria: string;
+  };
+  /** 利用規約・プライバシーポリシー・サポート（LegalPage.astro） */
+  legal: {
+    updated: string;
+    back: string;
+    /** OPERATOR_NAME / CONTACT_EMAIL（site.ts）が 空のあいだ 出す 目印 */
+    unfilled: string;
+    operator: string;
+    contact: string;
+    terms: LegalDoc<12>;
+    privacy: LegalDoc<12>;
+    support: LegalDoc<4>;
   };
   /** 画面の撮影の 代替テキスト */
   alt: {
@@ -205,9 +245,259 @@ export const COPY: Record<Lang, Copy> = {
     },
     footer: {
       privacy: 'プライバシーポリシー',
+      terms: '利用規約',
       support: 'サポート',
-      soon: '準備中',
       navAria: 'サイトの情報',
+    },
+    legal: {
+      updated: '最終更新日',
+      back: '← トップページへ戻る',
+      unfilled: '（公開前に 記入）',
+      operator: '運営者',
+      contact: 'お問い合わせ',
+      terms: {
+        label: 'TERMS OF USE',
+        title: '利用規約',
+        description: `iPhone アプリ「${APP_NAME}」の利用規約。サブスクリプション、AI の機能、健康と安全、免責について。`,
+        intro: `この利用規約（以下「本規約」）は、{operator}（以下「運営者」）が提供する iPhone 向けアプリ「${APP_NAME}」（以下「本アプリ」）の利用条件を定めるものです。本アプリを利用する前に、お読みください。`,
+        sections: [
+          {
+            heading: 'この規約について',
+            blocks: [
+              '本アプリを利用した時点で、本規約に同意したものとみなします。同意できない場合は、本アプリを利用しないでください。',
+              '情報の扱いについては、{privacy}に定めます。',
+            ],
+          },
+          {
+            heading: '本アプリについて',
+            blocks: [
+              '本アプリは、目標を宣言し、鑑定・30日の契約・毎日の試練・査定・昇格という流れで、自分の成長を記録する自己啓発のための道具です。アカウントの登録なしで使えます。',
+            ],
+          },
+          {
+            heading: '健康と安全',
+            blocks: [
+              {
+                list: [
+                  '本アプリは、医療・法律・金融の助言を行いません。',
+                  'AI が作った試練を含め、試練の内容は、医師やトレーナーなどの専門家が確認したものではありません。',
+                  '体調が悪いとき、痛みや不安があるときは、試練を行わず、医師などの専門家に相談してください。',
+                  '試練を行うかどうか、どこまで行うかは、ご自身で判断してください。ご自身の健康と安全は、ご自身の責任で守ってください。',
+                ],
+              },
+              '契約は、いつでも休止・中止できます。',
+            ],
+          },
+          {
+            heading: 'AI の機能',
+            blocks: [
+              '本アプリは、試練や計画を作るために AI を使います。AI の機能は、通信の状況、端末の対応、利用の上限などによって、使えないことや、内容が変わることがあります。',
+              'AI が作った内容は、不正確なことがあります。内容を確かめ、合わないと感じたときは行わないでください。',
+            ],
+          },
+          {
+            heading: '記録とバックアップ',
+            blocks: [
+              '記録は端末の中にだけ保存されます。端末の故障・紛失や、アプリの削除によって失われることがあります。必要に応じて、アプリ内の SYSTEM MENU から記録を書き出し、バックアップを保存してください。',
+            ],
+          },
+          {
+            heading: 'SYSTEM PRO（サブスクリプション）',
+            blocks: [
+              '本アプリで SYSTEM PRO を提供する場合、次のとおりとします。',
+              {
+                list: [
+                  'SYSTEM PRO は、Apple の App 内課金による、自動更新のサブスクリプション（月額または年額）です。代金は Apple アカウントに請求されます。',
+                  '価格は、購入するときにアプリ内に表示されます。',
+                  '無料の体験期間を設けることがあります。その場合、体験期間が終わった時点で最初の請求が行われます。',
+                  '期間が終わる 24 時間前までに解約しない限り、自動で更新されます。',
+                  '解約は、iPhone の「設定」→「Apple アカウント」（いちばん上のお名前）→「サブスクリプション」から行えます。',
+                  '返金は、Apple が Apple の規定に従って扱います。',
+                  '解約しても、記録と締結済みの契約は残ります。',
+                  '購入によって、EXP・ランク・昇格の条件が変わることはありません。',
+                ],
+              },
+            ],
+          },
+          {
+            heading: '禁止事項',
+            blocks: [
+              '本アプリの利用にあたり、次のことをしてはいけません。',
+              {
+                list: [
+                  '本アプリが使う中継サーバーを解析すること、リバースエンジニアリングすること、本アプリ以外から呼び出すこと。',
+                  'AI の機能に過度な負荷をかけること、利用の上限を回避しようとすること、そのほか AI の機能を不正に使うこと。',
+                  '法令に違反する目的や、他人の権利を侵害する目的で使うこと。',
+                  '本アプリの提供を妨げること。',
+                ],
+              },
+            ],
+          },
+          {
+            heading: '知的財産',
+            blocks: [
+              '本アプリとこのサイトの文章・画像・紋章・デザイン・プログラムに関する権利は、運営者または正当な権利者に帰属します。あなたが入力した目標や記録の内容は、あなたのものです。',
+            ],
+          },
+          {
+            heading: '免責と責任の制限',
+            blocks: [
+              '運営者は、本アプリや AI が作った内容が正確であること、あなたの目的に合うこと、中断や不具合が起きないことを保証しません。',
+              '運営者は、運営者の責めに帰すべき事由がある場合を除き、本アプリの利用によって生じた損害について責任を負いません。',
+              '運営者が責任を負う場合でも、運営者に故意または重大な過失がある場合を除き、その範囲は通常生じる損害に限られ、その額は、損害が生じる前の 12 か月にあなたが本アプリのために支払った金額を上限とします。',
+              '本規約のどの定めも、法令によって制限できない運営者の責任を制限するものではありません。',
+            ],
+          },
+          {
+            heading: '規約の変更',
+            blocks: [
+              '運営者は、本規約を変更することがあります。変更するときは、変更後の内容と、効力が生じる日を、その日より前にこのページでお知らせし、最終更新日を改めます。効力が生じた後に本アプリを利用した場合、変更後の規約に同意したものとみなします。',
+            ],
+          },
+          {
+            heading: '準拠法',
+            blocks: ['本規約は、日本法に従って解釈されます。'],
+          },
+          {
+            heading: '運営者とお問い合わせ',
+            blocks: [{ list: ['運営者：{operator}', 'お問い合わせ：{email}'] }],
+          },
+        ],
+      },
+      privacy: {
+        label: 'PRIVACY POLICY',
+        title: 'プライバシーポリシー',
+        description: `iPhone アプリ「${APP_NAME}」のプライバシーポリシー。記録は端末の中に。外部に送る情報と、送らない情報。`,
+        intro: `このプライバシーポリシーは、{operator}（以下「運営者」）が提供する iPhone 向けアプリ「${APP_NAME}」（以下「本アプリ」）で、情報をどう扱うかを説明するものです。`,
+        sections: [
+          {
+            heading: '集めない情報',
+            blocks: [
+              {
+                list: [
+                  'アカウントの登録はありません。',
+                  '運営者は、あなたの名前・メールアドレス・端末の識別子を集めません。',
+                  '広告、利用状況の解析（アナリティクス）の SDK、追跡（トラッキング）、そのほかの第三者の SDK は使っていません。',
+                ],
+              },
+            ],
+          },
+          {
+            heading: '端末に保存する記録',
+            blocks: [
+              '目標、鑑定の答え、契約、試練の達成、測った結果、設定は、あなたの端末の中にだけ保存されます。いまの版では、iCloud の同期は行いません。',
+              {
+                list: [
+                  'アプリ内の SYSTEM MENU から、記録をバックアップのファイル（JSON）として書き出せます。',
+                  'アプリ内の SYSTEM MENU から、すべてのデータを削除できます。',
+                  'アプリを削除すると、端末の中のデータも削除されます。',
+                ],
+              },
+            ],
+          },
+          {
+            heading: 'AI と、送るかどうかの選択',
+            blocks: [
+              '既定では、試練は端末の中の AI（Apple Intelligence）か、本アプリに組み込んだひな形で作ります。',
+              '初めて起動したとき、あなたに合わせた試練を作るために、データを端末の外へ送るかどうかをお尋ねします。「送る」を選ばない限り、何も送られません。この選択は、アプリ内の SYSTEM MENU でいつでも変えられます。',
+            ],
+          },
+          {
+            heading: '「送る」を選んだときに送る情報',
+            blocks: [
+              {
+                list: [
+                  'Apple の Private Cloud Compute：鑑定の問いと計画を作るために、目標の文と鑑定の答え（年代・経験・使える時間・道具・場所・体の制約）を送ります。',
+                  'OpenAI：練習メニューを作るために、同じ種類の内容（目標の文、鑑定の答え、それらをもとにした計画の要約）を、運営者の中継サーバーを通して OpenAI の API に送ります。',
+                ],
+              },
+              '入力した金額・体重・体脂肪の値は送りません。送る内容に、名前・連絡先・端末の識別子は付けません。',
+            ],
+          },
+          {
+            heading: '中継サーバー',
+            blocks: [
+              '中継サーバーは、依頼と応答の内容を保存せず、ログにも書きません。ログに残すのは、版、件数、処理にかかった時間、エラーの名前だけです。',
+              '中継サーバーは、Apple の App Attest を使って、依頼が正規の本アプリから届いたものであることを確かめます。',
+            ],
+          },
+          {
+            heading: 'Apple と OpenAI での扱い',
+            blocks: [
+              '送られた情報が Apple と OpenAI の側でどう扱われるかは、それぞれの方針に従います。',
+              { list: ['{openai}', '{apple}'] },
+            ],
+          },
+          {
+            heading: '通知',
+            blocks: [
+              '通知は、端末の中で予定するローカル通知だけです。通知の文は決まった文で、目標や試練の内容は含みません。',
+            ],
+          },
+          {
+            heading: '購入',
+            blocks: [
+              'SYSTEM PRO（サブスクリプション）を提供する場合、購入の手続きは Apple が行います。運営者は、カード番号などの支払いの情報を受け取りません。加入の状態は、端末の中から Apple に確かめます。',
+            ],
+          },
+          {
+            heading: '13 歳未満の方について',
+            blocks: ['本アプリは、13 歳未満の方を対象としていません。'],
+          },
+          {
+            heading: 'このポリシーの変更',
+            blocks: ['このポリシーを変更したときは、このページに掲載し、最終更新日を改めます。'],
+          },
+          {
+            heading: '利用規約',
+            blocks: ['本アプリの利用条件は、{terms}に定めます。'],
+          },
+          {
+            heading: '運営者とお問い合わせ',
+            blocks: [{ list: ['運営者：{operator}', 'お問い合わせ：{email}'] }],
+          },
+        ],
+      },
+      support: {
+        label: 'SUPPORT',
+        title: 'サポート',
+        description: `iPhone アプリ「${APP_NAME}」のサポート。お問い合わせ、記録の書き出しと削除、サブスクリプションの解約。`,
+        intro: '困ったときは、まずここをご覧ください。',
+        sections: [
+          {
+            heading: 'お問い合わせ',
+            blocks: [
+              '不具合やご質問は、メールでお送りください：{email}',
+              'お使いの iPhone の機種、iOS とアプリの版、起きたことを書いていただけると、調べやすくなります。',
+            ],
+          },
+          {
+            heading: '記録は、あなたの端末の中に',
+            blocks: [
+              '記録はあなたの端末の中にだけ保存されます。本アプリの運営者は、あなたの記録を見ることも、元に戻すこともできません。機種変更や万一に備えて、バックアップを書き出しておいてください。',
+            ],
+          },
+          {
+            heading: '記録の書き出しと削除',
+            blocks: [
+              {
+                list: [
+                  '書き出し：アプリ内の SYSTEM MENU の DATA から、記録をバックアップのファイル（JSON）として保存できます。',
+                  '削除：同じ DATA から、すべてのデータを削除できます。この操作は取り消せません。',
+                  'アプリを削除すると、端末の中のデータも削除されます。',
+                ],
+              },
+            ],
+          },
+          {
+            heading: 'サブスクリプションの解約',
+            blocks: [
+              'SYSTEM PRO の解約は、iPhone の「設定」→「Apple アカウント」（いちばん上のお名前）→「サブスクリプション」から行えます。期間が終わる 24 時間前までに解約すると、次の更新は行われません。',
+              '解約しても、記録と締結済みの契約は残ります。返金は、Apple が Apple の規定に従って扱います。',
+            ],
+          },
+        ],
+      },
     },
     alt: {
       main: 'メインの SYSTEM WINDOW。レベル9、称号「挑戦者」、今日の試練3つ（腕立て伏せ17回・プランク58秒・ストレッチ7分）、目標「腕立て伏せを連続30回できるようになる」と C級の紋章。',
@@ -321,9 +611,259 @@ export const COPY: Record<Lang, Copy> = {
     },
     footer: {
       privacy: 'Privacy Policy',
+      terms: 'Terms of Use',
       support: 'Support',
-      soon: 'Coming soon',
       navAria: 'Site information',
+    },
+    legal: {
+      updated: 'Last updated',
+      back: '← Back to the top page',
+      unfilled: '(to be filled in before publishing)',
+      operator: 'Operator',
+      contact: 'Contact',
+      terms: {
+        label: 'TERMS OF USE',
+        title: 'Terms of Use',
+        description: `Terms of Use for ${APP_NAME}, an iPhone app: subscriptions, AI features, health and safety, and liability.`,
+        intro: `These Terms of Use (the “Terms”) set out the conditions for using ${APP_NAME} (the “App”), an iPhone app provided by {operator} (the “Operator”). Please read them before using the App.`,
+        sections: [
+          {
+            heading: 'About these Terms',
+            blocks: [
+              'By using the App, you agree to these Terms. If you do not agree, please do not use the App.',
+              'How information is handled is described in the {privacy}.',
+            ],
+          },
+          {
+            heading: 'What the App is',
+            blocks: [
+              'The App is a self-improvement tool. You declare a goal, then record your growth through appraisal, a 30-day contract, daily trials, assessment and promotion. It works without an account.',
+            ],
+          },
+          {
+            heading: 'Health and safety',
+            blocks: [
+              {
+                list: [
+                  'The App does not give medical, legal or financial advice.',
+                  'Trials, including those generated by AI, are not reviewed by doctors, trainers or other experts.',
+                  'If you feel unwell, or have pain or concerns, do not do the trials, and consult a doctor or another professional.',
+                  'You decide whether to do a trial and how far to take it. You are responsible for your own health and safety.',
+                ],
+              },
+              'You can pause or end a contract at any time.',
+            ],
+          },
+          {
+            heading: 'AI features',
+            blocks: [
+              'The App uses AI to build trials and plans. AI features may be unavailable or may change, depending on your network, device support, usage limits and other factors.',
+              'Content generated by AI may be inaccurate. Check it, and skip anything that doesn’t feel right for you.',
+            ],
+          },
+          {
+            heading: 'Your records and backups',
+            blocks: [
+              'Your records are stored only on your device. They can be lost if the device breaks or is lost, or if you delete the App. Export a backup from the SYSTEM MENU in the App when you need one.',
+            ],
+          },
+          {
+            heading: 'SYSTEM PRO (subscription)',
+            blocks: [
+              'If SYSTEM PRO is offered in the App, the following applies.',
+              {
+                list: [
+                  'SYSTEM PRO is an auto-renewing subscription (monthly or yearly) sold through Apple’s in-app purchase. Payment is charged to your Apple Account.',
+                  'The price is shown in the App at the time of purchase.',
+                  'A free trial may be offered. If so, the first charge occurs when the trial ends.',
+                  'The subscription renews automatically unless you cancel at least 24 hours before the end of the current period.',
+                  'To cancel, go to Settings on your iPhone → Apple Account (your name at the top) → Subscriptions.',
+                  'Refunds are handled by Apple under Apple’s rules.',
+                  'If you cancel, your records and sealed contracts stay.',
+                  'Purchases never change EXP, rank or promotion conditions.',
+                ],
+              },
+            ],
+          },
+          {
+            heading: 'Acceptable use',
+            blocks: [
+              'When using the App, you must not:',
+              {
+                list: [
+                  'analyse or reverse engineer the relay server the App uses, or call it from anything other than the App;',
+                  'put excessive load on the AI features, try to get around usage limits, or otherwise misuse the AI features;',
+                  'use the App to break the law or to infringe the rights of others;',
+                  'interfere with the operation of the App.',
+                ],
+              },
+            ],
+          },
+          {
+            heading: 'Intellectual property',
+            blocks: [
+              'Rights in the App and this website — including text, images, emblems, design and software — belong to the Operator or to their rightful owners. The goals and records you enter are yours.',
+            ],
+          },
+          {
+            heading: 'Disclaimer and limitation of liability',
+            blocks: [
+              'The Operator does not guarantee that the App or AI-generated content is accurate, suits your purpose, or will run without interruption or errors.',
+              'The Operator is not liable for damage arising from your use of the App, except where the Operator is at fault.',
+              'Where the Operator is liable, except in cases of the Operator’s intent or gross negligence, liability is limited to damage that would ordinarily arise, up to the amount you paid for the App in the 12 months before the damage occurred.',
+              'Nothing in these Terms limits any liability of the Operator that cannot be limited by law.',
+            ],
+          },
+          {
+            heading: 'Changes to these Terms',
+            blocks: [
+              'The Operator may change these Terms. Before a change takes effect, the new Terms and the date they take effect will be posted on this page, with the last-updated date revised. If you use the App after the change takes effect, you agree to the revised Terms.',
+            ],
+          },
+          {
+            heading: 'Governing law',
+            blocks: ['These Terms are governed by the laws of Japan.'],
+          },
+          {
+            heading: 'Operator and contact',
+            blocks: [{ list: ['Operator: {operator}', 'Contact: {email}'] }],
+          },
+        ],
+      },
+      privacy: {
+        label: 'PRIVACY POLICY',
+        title: 'Privacy Policy',
+        description: `Privacy Policy for ${APP_NAME}, an iPhone app. Your records stay on your device. What is sent, and what never is.`,
+        intro: `This Privacy Policy explains how information is handled in ${APP_NAME} (the “App”), an iPhone app provided by {operator} (the “Operator”).`,
+        sections: [
+          {
+            heading: 'What is not collected',
+            blocks: [
+              {
+                list: [
+                  'There is no account and no sign-up.',
+                  'The Operator does not collect your name, email address or device identifiers.',
+                  'There are no ads, no analytics SDKs, no tracking, and no other third-party SDKs.',
+                ],
+              },
+            ],
+          },
+          {
+            heading: 'Records stored on your device',
+            blocks: [
+              'Your goals, appraisal answers, contracts, trial completions, measurements and settings are stored only on your device. The current version does not sync with iCloud.',
+              {
+                list: [
+                  'You can export your records as a backup file (JSON) from the SYSTEM MENU in the App.',
+                  'You can delete all data from the SYSTEM MENU in the App.',
+                  'Deleting the App deletes the data on your device.',
+                ],
+              },
+            ],
+          },
+          {
+            heading: 'AI, and your choice to send',
+            blocks: [
+              'By default, trials are built by on-device AI (Apple Intelligence) or by templates built into the App.',
+              'When you first open the App, it asks whether to send data off your device to build trials tailored to you. Nothing is sent unless you choose “send”. You can change this choice at any time in the SYSTEM MENU in the App.',
+            ],
+          },
+          {
+            heading: 'What is sent if you choose “send”',
+            blocks: [
+              {
+                list: [
+                  'Apple’s Private Cloud Compute: to generate appraisal questions and your plan, the App sends your goal text and appraisal answers (age range, experience, available time, equipment, place and physical constraints).',
+                  'OpenAI: to build your practice menu, the App sends the same kind of content (your goal text, appraisal answers and a summary of the plan based on them) through the Operator’s relay server to OpenAI’s API.',
+                ],
+              },
+              'Amounts of money, body weight and body-fat values you entered are not sent. No name, contact details or device identifier is attached to what is sent.',
+            ],
+          },
+          {
+            heading: 'The relay server',
+            blocks: [
+              'The relay server does not store the content of requests or responses, and does not write it to its logs. It logs only the version, counts, duration and error names.',
+              'The relay server uses Apple’s App Attest to verify that each request comes from a genuine copy of the App.',
+            ],
+          },
+          {
+            heading: 'How Apple and OpenAI handle data',
+            blocks: [
+              'How the information is handled on Apple’s and OpenAI’s side is governed by their own policies.',
+              { list: ['{openai}', '{apple}'] },
+            ],
+          },
+          {
+            heading: 'Notifications',
+            blocks: [
+              'Notifications are local only: they are scheduled on your device. They use fixed text and never include your goal or trial content.',
+            ],
+          },
+          {
+            heading: 'Purchases',
+            blocks: [
+              'If SYSTEM PRO (a subscription) is offered, purchases are processed by Apple. The Operator does not receive your payment card information. The App checks your subscription status with Apple from your device.',
+            ],
+          },
+          {
+            heading: 'Children under 13',
+            blocks: ['The App is not directed at children under 13.'],
+          },
+          {
+            heading: 'Changes to this policy',
+            blocks: ['Any changes to this policy will be posted on this page, with the last-updated date revised.'],
+          },
+          {
+            heading: 'Terms of Use',
+            blocks: ['The conditions for using the App are set out in the {terms}.'],
+          },
+          {
+            heading: 'Operator and contact',
+            blocks: [{ list: ['Operator: {operator}', 'Contact: {email}'] }],
+          },
+        ],
+      },
+      support: {
+        label: 'SUPPORT',
+        title: 'Support',
+        description: `Support for ${APP_NAME}, an iPhone app: contact, exporting and deleting your records, and cancelling a subscription.`,
+        intro: 'If something isn’t working, start here.',
+        sections: [
+          {
+            heading: 'Contact',
+            blocks: [
+              'For bugs or questions, please email: {email}',
+              'It helps if you include your iPhone model, your iOS and App versions, and what happened.',
+            ],
+          },
+          {
+            heading: 'Your records stay on your device',
+            blocks: [
+              'Your records are stored only on your device. The App’s operator cannot see them or restore them. Export a backup in case you change phones or something goes wrong.',
+            ],
+          },
+          {
+            heading: 'Exporting and deleting your records',
+            blocks: [
+              {
+                list: [
+                  'Export: in the SYSTEM MENU in the App, under DATA, you can save your records as a backup file (JSON).',
+                  'Delete: in the same DATA section, you can delete all data. This cannot be undone.',
+                  'Deleting the App deletes the data on your device.',
+                ],
+              },
+            ],
+          },
+          {
+            heading: 'Cancelling a subscription',
+            blocks: [
+              'To cancel SYSTEM PRO, go to Settings on your iPhone → Apple Account (your name at the top) → Subscriptions. Cancel at least 24 hours before the current period ends, and it won’t renew.',
+              'If you cancel, your records and sealed contracts stay. Refunds are handled by Apple under Apple’s rules.',
+            ],
+          },
+        ],
+      },
     },
     alt: {
       main: 'The main SYSTEM WINDOW (in Japanese): level 9 with the title “Challenger”, three trials for today (17 push-ups, a 58-second plank, 7 minutes of stretching), and the goal “Do 30 push-ups in a row” with a rank C emblem.',
