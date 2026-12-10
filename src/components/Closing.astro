@@ -1,0 +1,60 @@
+---
+/** 7. 終わりの窓。もう一度 声で 呼びかけ、入口（COMING SOON）を置く */
+import Window from './Window.astro';
+import Cta from './Cta.astro';
+import Phrased from './Phrased.astro';
+import { COPY, type Lang } from '../lib/copy';
+import { systemEmblemSvg } from '../lib/emblems';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = COPY[lang].closing;
+---
+
+<section class="scene closing wrap" aria-labelledby="closing-h">
+  <Window title="STANDBY" variant="primary" class="closing__win">
+    <div class="closing__inner">
+      <div class="closing__emblem" set:html={systemEmblemSvg(120)} />
+      <h2 id="closing-h" class="voice closing__voice">
+        {
+          c.voice.map((line) => (
+            <span class="closing__line">
+              <Phrased phrases={line} lang={lang} />
+            </span>
+          ))
+        }
+      </h2>
+      <Cta lang={lang} />
+      <p class="note closing__note">{c.note}</p>
+    </div>
+  </Window>
+</section>
+
+<style>
+  .closing :global(.closing__win) {
+    max-width: 40rem;
+    margin-inline: auto;
+  }
+  .closing__inner {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 1.5rem;
+    padding-block: 1rem;
+  }
+  .closing__emblem {
+    width: 4.5rem;
+    height: 4.5rem;
+    filter: drop-shadow(0 0 10px rgba(155, 201, 230, 0.35));
+  }
+  .closing__emblem :global(.eye) {
+    animation: breathe var(--d-breath) ease-in-out infinite;
+  }
+  .closing__line {
+    display: block;
+  }
+  .closing__note {
+    max-width: 24em;
+  }
+</style>

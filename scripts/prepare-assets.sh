@@ -1,0 +1,79 @@
+#!/bin/bash
+# SYSTEM サイトの 素材を作る。
+# 隣のリポジトリ ../SYSTEM の シミュレーターの撮影（build/shots/review/）と アプリアイコンから、
+# Web 用の画像（AVIF + JPEG の予備）とアイコンを public/ に作り、寸法を src/lib/media.json に書く。
+# 生成物はコミットする（ビルドに ffmpeg を要求しないため）。
+#
+# **画面の撮影もアイコンも 仮のもの**（アプリは公開前で、UI はまだ変わる）。
+# アプリ側で `make shots` などで撮り直したら、この script を もう一度回せば 差し替わる（何度回しても同じ結果）。
+#
+# 必要: ffmpeg（libsvtav1 入り。AVIF を作る）・sips（macOS 標準。寸法を読む）
+# 任意: exiftool（あれば 最後に メタデータが残っていないか 検査する）
+set -euo pipefail
+
+for tool in ffmpeg sips; do
+  command -v "$tool" >/dev/null || { echo "$tool が必要です" >&2; exit 1; }
+done
+ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libsvtav1 || { echo "ffmpeg に libsvtav1（AVIF の符号器）がありません" >&2; exit 1; }
+
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+APP="$(cd "$ROOT/../SYSTEM" && pwd)"
+SHOTS="${SHOTS_DIR:-$APP/build/shots/review}"
+ICON="$APP/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
+OUT="$ROOT/public/media"
+PUB="$ROOT/public"
+TMP="$(mktemp -d)"
+trap 'rm -rf "$TMP"' EXIT
+mkdir -p "$OUT"
+
+export SVT_LOG=1 # 符号器の情報表示を 黙らせる（エラーだけ）
+FF=(ffmpeg -y -hide_banner -loglevel error)
+WIDTH=720 # 表示幅（最大 約 360px）の 2 倍
+
+# $1=元の名前（拡張子なし） $2=サイトでの名前 $3=切り抜き（ffmpeg の crop=w:h:x:y）
+# 上端の 170px（状態バー: 時刻・電波・電池）は 全部の画面で落とす。端末の枠は 付けない
+shot() {
+  local src="$SHOTS/$1.png" name="$2" crop="$3"
+  [ -f "$src" ] || { echo "見つかりません: $src" >&2; exit 1; }
+  "${FF[@]}" -i "$src" -vf "$crop,scale=$WIDTH:-2:flags=lanczos" -map_metadata -1 -frames:v 1 "$TMP/$name.png"
+  "${FF[@]}" -i "$TMP/$name.png" -frames:v 1 -c:v libsvtav1 -crf 30 -preset 4 -pix_fmt yuv420p -map_metadata -1 "$OUT/$name.avif"
+  "${FF[@]}" -i "$TMP/$name.png" -frames:v 1 -q:v 3 -pix_fmt yuvj420p -map_metadata -1 "$OUT/$name.jpg"
+}
+
+TOP="crop=iw:ih-170:0:170"
+shot 10_main          main      "$TOP"                    # ヒーロー: メインの SYSTEM WINDOW
+shot 60_intel_question appraisal "$TOP"                   # 02 鑑定: 問いの窓（答えた窓が 後ろに重なる）
+shot 55_v2_contract   contract  "$TOP"                    # 03 契約: 締結済みの契約（30 日・週の日数・規則）
+shot 11_quest         trial     "$TOP"                    # 04 試練: 試練の詳細（タイマー・達成を報告する）
+shot 21_rankup        rankup    "crop=iw:1260:0:700"      # 06 昇格: ランクアップの演出（紋章のまわりだけ）
+shot 51_v2_roadmap    roadmap   "$TOP"                    # ランク: RANK ROADMAP
+shot 40_widgets       widgets   "$TOP"                    # ウィジェット（ホーム画面）
+
+# ---- アイコン（仮。アプリのアイコンが決まったら 回し直す）----
+"${FF[@]}" -i "$ICON" -vf "scale=64:64:flags=lanczos" -map_metadata -1 "$PUB/favicon.png"
+"${FF[@]}" -i "$ICON" -vf "scale=180:180:flags=lanczos" -map_metadata -1 "$PUB/apple-touch-icon.png"
+"${FF[@]}" -i "$ICON" -vf "scale=512:512:flags=lanczos" -map_metadata -1 "$OUT/app-icon-512.png"
+"${FF[@]}" -i "$ICON" -vf "scale=192:192:flags=lanczos" -map_metadata -1 "$OUT/app-icon-192.png"
+
+# ---- 寸法の表（<img> の width/height に使う = 読み込み中に 段がずれない）----
+{
+  echo "{"
+  first=1
+  for f in "$OUT"/*.jpg; do
+    name="$(basename "$f" .jpg)"
+    w="$(sips -g pixelWidth "$f" | awk '/pixelWidth/ {print $2}')"
+    h="$(sips -g pixelHeight "$f" | awk '/pixelHeight/ {print $2}')"
+    [ $first -eq 1 ] || echo ","
+    first=0
+    printf '  "%s": [%s, %s]' "$name" "$w" "$h"
+  done
+  echo ""
+  echo "}"
+} > "$ROOT/src/lib/media.json"
+
+if command -v exiftool >/dev/null; then
+  left="$(exiftool -q -q -if '$EXIF:all or $XMP:all or $GPS:all' -p '$FileName' "$OUT" "$PUB/favicon.png" "$PUB/apple-touch-icon.png" 2>/dev/null || true)"
+  [ -z "$left" ] || { echo "メタデータが残っています: $left" >&2; exit 1; }
+fi
+
+echo "done → public/media/（$(ls "$OUT" | wc -l | tr -d ' ') ファイル・$(du -sh "$OUT" | cut -f1)）と src/lib/media.json"

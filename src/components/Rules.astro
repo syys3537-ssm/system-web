@@ -1,0 +1,171 @@
+---
+/**
+ * 5. 罰で 縛らない。未達成でも EXP とレベルは 減らない・休息日・休止と中止は いつでも。
+ * 30 日の記録の図は アプリの HISTORY と 同じ記号（形でも 状態が分かる。色だけに 頼らない）。並びは 例。
+ */
+import Window from './Window.astro';
+import Phrased from './Phrased.astro';
+import { COPY, type Lang } from '../lib/copy';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = COPY[lang];
+const r = t.rules;
+
+type Day = 'done' | 'miss' | 'rest' | 'pause';
+const code: Record<string, Day> = { d: 'done', m: 'miss', r: 'rest', p: 'pause' };
+// 例の 30 日: 達成が多く、未達成・休息日・休止も 混ざる（10 列 × 3 段。アプリの HISTORY と同じ並べ方）
+const days = 'ddrddmdrdd' + 'rddppdrddm' + 'drdddrddrd';
+const grid = [...days].map((c) => code[c]!);
+const marks: Day[] = ['miss', 'rest', 'pause'];
+const legend: Day[] = ['done', 'miss', 'rest', 'pause'];
+---
+
+<section class="scene rules wrap" aria-labelledby="rules-h">
+  <Window title="RULES">
+    <div class="rules__grid">
+      <div>
+        <h2 id="rules-h" class="h2"><Phrased phrases={r.heading} lang={lang} /></h2>
+        <ul class="rules__list">
+          {
+            r.items.map((item, i) => (
+              <li>
+                <span class:list={['mark', `mark--${marks[i]}`]} aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <figure class="month">
+        <div class="month__grid" role="img" aria-label={r.gridAria}>
+          {grid.map((d) => <span class:list={['mark', `mark--${d}`]} />)}
+        </div>
+        <figcaption class="month__legend">
+          {
+            legend.map((d, i) => (
+              <span>
+                <span class:list={['mark', `mark--${d}`]} aria-hidden="true" />
+                {r.legend[i]}
+              </span>
+            ))
+          }
+        </figcaption>
+      </figure>
+    </div>
+    <div class="divider" aria-hidden="true"></div>
+    <p class="rules__foot">{r.footnote}</p>
+  </Window>
+</section>
+
+<style>
+  .rules__grid {
+    display: grid;
+    gap: 2.25rem;
+  }
+  .rules__list {
+    list-style: none;
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 1rem;
+  }
+  .rules__list li {
+    display: grid;
+    grid-template-columns: 1.25rem 1fr;
+    gap: 0.9rem;
+    align-items: baseline;
+    color: rgba(231, 245, 255, 0.86);
+  }
+  .rules__foot {
+    color: var(--muted);
+    font-size: 0.9375rem;
+  }
+
+  /* 記号（アプリの HISTORY: ◆ 達成 / ◇ 未達成 / – 休息日 / ‖ 休止）。文字でなく 形で描く */
+  .mark {
+    display: inline-block;
+    position: relative;
+    width: 0.75rem;
+    height: 0.75rem;
+    flex: none;
+    vertical-align: -0.05em;
+  }
+  .mark--done::before,
+  .mark--miss::before {
+    content: '';
+    position: absolute;
+    inset: 15%;
+    transform: rotate(45deg);
+    border: 1px solid var(--aether);
+  }
+  .mark--done::before {
+    background: var(--aether);
+    box-shadow: 0 0 6px rgba(155, 201, 230, 0.55);
+  }
+  .mark--miss::before {
+    border-color: var(--muted);
+  }
+  .mark--rest::before {
+    content: '';
+    position: absolute;
+    left: 15%;
+    right: 15%;
+    top: calc(50% - 0.5px);
+    height: 1px;
+    background: var(--muted);
+  }
+  .mark--pause::before,
+  .mark--pause::after {
+    content: '';
+    position: absolute;
+    top: 12%;
+    bottom: 12%;
+    width: 1.5px;
+    background: var(--caution);
+  }
+  .mark--pause::before {
+    left: 30%;
+  }
+  .mark--pause::after {
+    right: 30%;
+  }
+
+  .month {
+    padding: 1.25rem;
+    border: 1px solid rgba(66, 101, 125, 0.55);
+    background: rgba(8, 13, 21, 0.6);
+    align-self: center;
+  }
+  .month__grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 0.9rem 0.4rem;
+    justify-items: center;
+  }
+  .month__grid .mark {
+    width: 1rem;
+    height: 1rem;
+  }
+  .month__legend {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
+    font-size: 0.8125rem;
+    color: var(--muted);
+  }
+  .month__legend > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  @media (min-width: 900px) {
+    .rules__grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 3.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.astro/
+.DS_Store
+.cache/
+scripts/.ogp.rendered.html
+docs/screenshots/*.png

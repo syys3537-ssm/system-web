@@ -1,0 +1,12 @@
+---
+/** 文節の配列を 出す。各文節は 途中で 折り返さない（ja は 詰めて、en は 空白で つなぐ） */
+import type { Phrases } from '../lib/copy';
+interface Props {
+  phrases: Phrases;
+  lang: 'ja' | 'en';
+}
+const { phrases, lang } = Astro.props;
+const sep = lang === 'en' ? ' ' : '';
+---
+
+{phrases.map((p, i) => (<><span class="ph">{p}</span>{i < phrases.length - 1 ? sep : ''}</>))}

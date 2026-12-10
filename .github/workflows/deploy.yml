@@ -1,0 +1,36 @@
+name: Deploy to GitHub Pages
+
+# 公開は main への push だけ（手動実行は置かない: 別ブランチから公開できてしまうため）。
+# main に push した時点で 公開される。push は 毎回 持ち主の合図を待つ（CLAUDE.md）。
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: withastro/action@v3
+        # site/base は astro.config.mjs の既定値
+        # （https://<user>.github.io + /system-web）を使う。
+        # リポジトリ名を変えた場合は BASE_PATH を env で上書きすること。
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

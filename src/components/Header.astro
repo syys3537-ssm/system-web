@@ -1,0 +1,67 @@
+---
+/** 画面の上の 1 行（アプリの「— SYSTEM ——— 日付 —」と 同じ構え）。右は 言語の切り替え */
+import { APP_NAME, withBase } from '../lib/site';
+import { COPY, type Lang } from '../lib/copy';
+import { systemEmblemSvg } from '../lib/emblems';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = COPY[lang].header;
+const other = lang === 'ja' ? 'en' : 'ja';
+const home = lang === 'ja' ? withBase('/') : withBase('en/');
+const otherHref = other === 'ja' ? withBase('/') : withBase('en/');
+---
+
+<header class="top wrap">
+  <a class="top__home" href={home} aria-label={t.home}>
+    <span class="top__mark" set:html={systemEmblemSvg(40)} />
+    <span class="lbl top__name">{APP_NAME}</span>
+  </a>
+  <span class="top__rule" aria-hidden="true"></span>
+  <a class="top__lang" href={otherHref} hreflang={other} lang={other} aria-label={t.langAria}>{t.langName}</a>
+</header>
+
+<style>
+  .top {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding-top: 0.75rem;
+  }
+  .top__home {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 44px;
+    text-decoration: none;
+  }
+  .top__mark {
+    width: 26px;
+    height: 26px;
+  }
+  .top__name {
+    color: var(--aether);
+    letter-spacing: 0.32em;
+  }
+  .top__rule {
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, var(--frame), rgba(66, 101, 125, 0.25));
+  }
+  .top__lang {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding-inline: 0.5rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.06em;
+  }
+  .top__lang:hover {
+    color: var(--light);
+  }
+</style>

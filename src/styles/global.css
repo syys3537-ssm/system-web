@@ -1,0 +1,536 @@
+/* ================================================================
+   SYSTEM サイト — デザイントークンと 土台
+   世界観は アプリと同じ「ARCANE MINIMALISM」（../SYSTEM/docs/DESIGN_PHILOSOPHY.md）:
+   静かな暗い空間に、細い罫線と 少ない光。窓は 角を 丸めず 切り落とす。
+   光は 角・接合部・上端の中央にだけ 集める。赤は 使わない（注意は 琥珀）。金は S 級だけ。
+   色の値は アプリの Shared/Theme.swift と同じ（src/lib/tokens.ts にも 同じ値）。
+   ================================================================ */
+
+:root {
+  /* 色（Theme.swift） */
+  --void: #05080e;
+  --obsidian: #080d15;
+  --void-glow: #0e223c;
+  --luminous: #c6ebff;
+  --panel: #0b1621;
+  --frame: #42657d; /* 飾りの線（対 panel 2.9:1。文字には使わない） */
+  --control: #5a86a3; /* 操作できる枠の線（対 panel 3:1 以上） */
+  --aether: #9bc9e6; /* 主アクセント（対 panel 10.3:1） */
+  --light: #e7f5ff; /* 主な文字（16.4:1） */
+  --muted: #819aaf; /* 補足の文字・小見出し（6.2:1） */
+  --caution: #d9b37a; /* 注意。赤の代わり */
+
+  /* 書体（3 書体とも SIL OFL・自己ホストのサブセット。@font-face は Base.astro） */
+  --font-text: 'SYS Text', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', system-ui,
+    sans-serif;
+  --font-label: 'SYS Label', 'SYS Text', system-ui, sans-serif;
+  --font-number: 'SYS Number', 'SYS Label', 'SYS Text', ui-monospace, monospace;
+
+  /* 形 */
+  --hairline: 1px;
+  --cut: 14px; /* 窓の 角の切り落とし（アプリの 9pt を 画面の大きさに 合わせた） */
+  --cut-s: 7px; /* ボタン・小物 */
+
+  /* 動き */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --d-open: 0.62s;
+  --d-quick: 0.18s;
+  --d-breath: 6s;
+
+  /* 段組み */
+  --col: 34rem; /* 1 段の幅 */
+  --wide: 68rem; /* 2 段の幅 */
+  --gutter: clamp(1rem, 4vw, 2rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--void);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 1rem;
+}
+
+body {
+  font-family: var(--font-text);
+  font-weight: 400;
+  color: var(--light);
+  line-height: 1.85;
+  font-size: 1rem;
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  /* THE VOID: ほぼ黒の面に、左上から にじむ 濃紺と 四隅への暗転（アプリの背景と同じ構成。動かさない） */
+  background-color: var(--void);
+  background-image:
+    radial-gradient(ellipse 80% 55% at 18% 0%, rgba(14, 34, 60, 0.75), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 90% 100%, rgba(14, 34, 60, 0.35), transparent 70%);
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* 光の粒（固定の並び。アプリの背景の粒と同じ考え方。読み上げ・操作の対象外） */
+.dust {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 12% 22%, rgba(198, 235, 255, 0.5), transparent 60%),
+    radial-gradient(1px 1px at 78% 12%, rgba(198, 235, 255, 0.35), transparent 60%),
+    radial-gradient(1.5px 1.5px at 64% 48%, rgba(198, 235, 255, 0.3), transparent 60%),
+    radial-gradient(1px 1px at 30% 70%, rgba(198, 235, 255, 0.35), transparent 60%),
+    radial-gradient(1px 1px at 88% 78%, rgba(198, 235, 255, 0.4), transparent 60%),
+    radial-gradient(1px 1px at 45% 92%, rgba(198, 235, 255, 0.25), transparent 60%),
+    radial-gradient(2px 2px at 6% 58%, rgba(155, 201, 230, 0.18), transparent 70%),
+    radial-gradient(1px 1px at 54% 6%, rgba(198, 235, 255, 0.3), transparent 60%);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+
+a {
+  color: var(--aether);
+  text-underline-offset: 0.25em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  color: var(--luminous);
+}
+
+:focus-visible {
+  outline: 2px solid var(--luminous);
+  outline-offset: 3px;
+}
+
+/* 日本語は 語の途中で 折り返さない（対応する ブラウザでは 文節で 折り返す） */
+:lang(ja) {
+  line-break: strict;
+  word-break: auto-phrase;
+}
+p {
+  text-wrap: pretty;
+}
+/* 英文は 行間を 詰める（和文の 1.85 では 間延びする） */
+:lang(en) body,
+body:lang(en) {
+  line-height: 1.65;
+}
+
+/* 見出しの文節（Phrases）: 各要素の 途中では 折り返さない */
+.ph {
+  display: inline-block;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  padding: 0.75rem 1rem;
+  min-height: 44px;
+  background: var(--panel);
+  color: var(--light);
+  border: 1px solid var(--aether);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- 文字の役割 ---------- */
+
+/* 英字の小見出し（Jura + 字間）。中身が 自分で名乗る所には 置かない（D-186） */
+.lbl {
+  font-family: var(--font-label);
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+/* 数値（Oxanium。等幅の数字） */
+.num {
+  font-family: var(--font-number);
+  font-variant-numeric: tabular-nums;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+/* システムの声（同じ書体の 大きい字。太さと行間で 声にする） */
+.voice {
+  font-weight: 400;
+  font-size: clamp(1.6rem, 5.4vw, 2.5rem);
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  color: var(--light);
+}
+:lang(en) .voice {
+  letter-spacing: 0.005em;
+}
+
+.h2 {
+  font-weight: 400;
+  font-size: clamp(1.45rem, 4.6vw, 2.1rem);
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+}
+:lang(en) .h2 {
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.body {
+  color: rgba(231, 245, 255, 0.86); /* 対 panel 13:1 以上 */
+}
+.note {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+
+/* ---------- 段組み ---------- */
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--col));
+  margin-inline: auto;
+}
+@media (min-width: 900px) {
+  .wrap {
+    width: min(100% - 2 * var(--gutter), var(--wide));
+  }
+}
+
+.scene {
+  padding-block: clamp(2.5rem, 8vw, 5rem);
+}
+
+/* ---------- 窓（SYSTEM WINDOW）----------
+   角を 切り落とした 不透明の面 + 全周の 暗い細線。光は 角（切り口）と 上端の中央に 集める。
+   線と面は 擬似要素の clip-path で描く（窓そのものには clip をかけない = フォーカスの枠が 切れない）。 */
+
+.win {
+  --c: var(--cut);
+  --edge: var(--frame);
+  --glow: 0.6;
+  position: relative;
+  isolation: isolate;
+}
+.win::before,
+.win::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+}
+.win::before {
+  inset: 0;
+  background: var(--edge);
+  clip-path: polygon(
+    var(--c) 0,
+    calc(100% - var(--c)) 0,
+    100% var(--c),
+    100% calc(100% - var(--c)),
+    calc(100% - var(--c)) 100%,
+    var(--c) 100%,
+    0 calc(100% - var(--c)),
+    0 var(--c)
+  );
+}
+.win::after {
+  --ci: calc(var(--c) - 0.42px);
+  inset: var(--hairline);
+  background:
+    linear-gradient(180deg, rgba(155, 201, 230, 0.06), transparent 38%),
+    radial-gradient(ellipse 60% 40% at 0% 0%, rgba(155, 201, 230, 0.05), transparent 70%),
+    linear-gradient(180deg, transparent 70%, rgba(5, 8, 14, 0.35)),
+    var(--panel);
+  clip-path: polygon(
+    var(--ci) 0,
+    calc(100% - var(--ci)) 0,
+    100% var(--ci),
+    100% calc(100% - var(--ci)),
+    calc(100% - var(--ci)) 100%,
+    var(--ci) 100%,
+    0 calc(100% - var(--ci)),
+    0 var(--ci)
+  );
+}
+.win--primary {
+  --edge: #4f7790;
+  --glow: 1;
+}
+.win--quiet {
+  --glow: 0.35;
+}
+
+/* 角の光（4 つの切り口に 細い光の線） */
+.win__glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.win__glint i {
+  position: absolute;
+  width: calc(var(--c) * 1.4142);
+  height: 1px;
+  background: var(--luminous);
+  opacity: var(--glow);
+  box-shadow: 0 0 6px rgba(198, 235, 255, calc(var(--glow) * 0.8));
+}
+.win__glint i:nth-child(1) {
+  left: 0;
+  top: var(--c);
+  transform-origin: 0 0;
+  transform: rotate(-45deg);
+}
+.win__glint i:nth-child(2) {
+  right: 0;
+  top: var(--c);
+  transform-origin: 100% 0;
+  transform: rotate(45deg);
+}
+.win__glint i:nth-child(3) {
+  left: 0;
+  bottom: var(--c);
+  transform-origin: 0 100%;
+  transform: rotate(45deg);
+}
+.win__glint i:nth-child(4) {
+  right: 0;
+  bottom: var(--c);
+  transform-origin: 100% 100%;
+  transform: rotate(-45deg);
+}
+/* 上端の中央の 反射光 */
+.win__glint b {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 22%;
+  height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, rgba(198, 235, 255, 0.85), transparent);
+  opacity: var(--glow);
+}
+
+/* タイトルバー: 左に 菱形と 題、右に 小さな値。下に 中央の菱形つきの 細線 */
+.win__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  padding: 0.35rem 1.1rem 0.25rem;
+  position: relative;
+}
+.win__bar::after {
+  content: '';
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--frame) 12%, var(--frame) 88%, transparent);
+}
+.win__title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.win__title::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--aether);
+  transform: rotate(45deg);
+  flex: none;
+}
+.win__value {
+  font-family: var(--font-number);
+  font-size: 0.8125rem;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+/* 線の中央の 節（PanelDivider と同じ 菱形） */
+.win__node {
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  background: var(--panel);
+  border: 1px solid var(--aether);
+  transform: rotate(45deg);
+  z-index: 1;
+}
+.win__body {
+  padding: clamp(1.25rem, 4vw, 2rem) clamp(1.1rem, 4vw, 2rem) clamp(1.4rem, 4vw, 2.1rem);
+}
+
+/* 節の区切り（細い線 + 中央の 菱形） */
+.divider {
+  position: relative;
+  height: 1px;
+  margin-block: 1.5rem;
+  background: linear-gradient(90deg, transparent, var(--frame) 10%, var(--frame) 90%, transparent);
+}
+.divider::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  background: var(--panel);
+  border: 1px solid var(--frame);
+  transform: rotate(45deg);
+}
+
+/* ---------- 窓が 開く（1 本の線から 縦に開き、中身が 遅れて 現れる）----------
+   JS が無いとき・動きを減らす設定では 最初から 開いた状態（.js が付かない / main.ts が すぐ .on を付ける）。 */
+.js [data-reveal] {
+  /* 上端の 1 本の線から 下へ開く（長い窓でも 見えている所が 空にならない） */
+  transform-origin: 50% 0;
+  transform: scaleY(0.02);
+  opacity: 0;
+  transition:
+    transform var(--d-open) var(--ease),
+    opacity 0.2s linear;
+}
+.js [data-reveal] > * {
+  opacity: 0;
+  transition: opacity 0.45s linear 0.32s;
+}
+.js [data-reveal].on {
+  transform: none;
+  opacity: 1;
+}
+.js [data-reveal].on > * {
+  opacity: 1;
+}
+
+/* 息をする光（紋章の瞳・主役の窓の角）。ごく ゆっくり */
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .js [data-reveal],
+  .js [data-reveal] > * {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* ---------- 操作 ---------- */
+
+.cta {
+  --c: var(--cut-s);
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 0.1rem;
+  min-height: 3.5rem;
+  min-width: 14rem;
+  padding: 0.55rem 1.4rem 0.6rem;
+  position: relative;
+  isolation: isolate;
+  text-decoration: none;
+  color: var(--light);
+}
+.cta::before,
+.cta::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  clip-path: polygon(
+    var(--c) 0,
+    calc(100% - var(--c)) 0,
+    100% var(--c),
+    100% calc(100% - var(--c)),
+    calc(100% - var(--c)) 100%,
+    var(--c) 100%,
+    0 calc(100% - var(--c)),
+    0 var(--c)
+  );
+}
+.cta::before {
+  inset: 0;
+  background: var(--aether);
+}
+.cta::after {
+  inset: 1px;
+  background: linear-gradient(180deg, rgba(155, 201, 230, 0.16), rgba(155, 201, 230, 0.06)), var(--obsidian);
+}
+.cta__main {
+  font-family: var(--font-label);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  font-size: 0.9375rem;
+}
+.cta__sub {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+a.cta {
+  transition: transform var(--d-quick) var(--ease);
+}
+a.cta:hover::after {
+  background: linear-gradient(180deg, rgba(155, 201, 230, 0.26), rgba(155, 201, 230, 0.1)), var(--obsidian);
+}
+a.cta:active {
+  transform: scale(0.97);
+  transition: none;
+}
+/* 準備中: 押せない。枠は 一段 暗く、角の光も 無し */
+.cta--soon::before {
+  background: var(--control);
+}
+.cta--soon::after {
+  background: var(--obsidian);
+}
+.cta--soon .cta__main {
+  color: var(--aether);
+}
