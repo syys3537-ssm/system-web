@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://syys3537-ssm.github.io/system-web/sitemap.xml

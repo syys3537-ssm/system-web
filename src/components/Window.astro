@@ -1,0 +1,40 @@
+---
+/**
+ * SYSTEM WINDOW の枠。角を 切り落とした面・全周の細線・角の光・タイトルバー。
+ * `reveal` を付けると、画面に入ったときに 1 本の線から 開く（main.ts。JS なし・動きを減らす設定では 最初から開いている）。
+ */
+interface Props {
+  /** タイトルバーの 英字の題（無ければ バーを 出さない） */
+  title?: string;
+  /** タイトルバーの 右の 小さな値（数字など） */
+  value?: string;
+  variant?: 'primary' | 'standard' | 'quiet';
+  reveal?: boolean;
+  class?: string;
+  /** 窓を section / article / div のどれで 出すか */
+  as?: 'section' | 'article' | 'div';
+  labelledby?: string;
+}
+const { title, value, variant = 'standard', reveal = true, class: cls = '', as = 'div', labelledby } = Astro.props as Props;
+const Tag = as;
+---
+
+<Tag
+  class:list={['win', variant !== 'standard' && `win--${variant}`, cls]}
+  data-reveal={reveal ? '' : undefined}
+  aria-labelledby={labelledby}
+>
+  <span class="win__glint" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></span>
+  {
+    title && (
+      <div class="win__bar">
+        <span class="win__title lbl">{title}</span>
+        {value && <span class="win__value">{value}</span>}
+        <span class="win__node" aria-hidden="true" />
+      </div>
+    )
+  }
+  <div class="win__body">
+    <slot />
+  </div>
+</Tag>

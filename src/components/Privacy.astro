@@ -1,0 +1,69 @@
+---
+/**
+ * 6. 記録は 端末の中。アカウントなし・広告と追跡なし・AI は 手助け役。
+ * 外部の AI を使うときに 何が 送られるかを 1〜2 文で はっきり書く（大げさに 言わない）。
+ * アプリ側の 事実の出どころ: ../SYSTEM/docs/SECURITY.md・AI_ARCHITECTURE.md・DECISIONS D-176
+ */
+import Window from './Window.astro';
+import Phrased from './Phrased.astro';
+import { COPY, type Lang } from '../lib/copy';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const p = COPY[lang].privacy;
+---
+
+<section class="scene privacy wrap" aria-labelledby="privacy-h">
+  <Window title="PRIVACY">
+    <h2 id="privacy-h" class="h2"><Phrased phrases={p.heading} lang={lang} /></h2>
+    <dl class="facts">
+      {
+        p.items.map((item) => (
+          <div class="fact">
+            <dt class="lbl">{item.label}</dt>
+            <dd class="body">{item.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <div class="divider" aria-hidden="true"></div>
+    <div class="honest">
+      <h3 class="honest__h">{p.honestyHeading}</h3>
+      <p class="body honest__p">{p.honesty}</p>
+    </div>
+  </Window>
+</section>
+
+<style>
+  .facts {
+    margin-top: 1.75rem;
+    display: grid;
+    gap: 1.5rem;
+  }
+  .fact {
+    display: grid;
+    gap: 0.35rem;
+    padding-left: 1rem;
+    border-left: 1px solid var(--frame);
+  }
+  .fact dt {
+    color: var(--aether);
+  }
+  .honest__h {
+    font-weight: 500;
+    font-size: 1.125rem;
+    line-height: 1.6;
+  }
+  .honest__p {
+    margin-top: 0.5rem;
+    max-width: 40em;
+  }
+
+  @media (min-width: 900px) {
+    .facts {
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem 3rem;
+    }
+  }
+</style>

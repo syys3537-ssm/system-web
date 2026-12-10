@@ -1,0 +1,84 @@
+---
+/**
+ * アプリの画面（シミュレーターの撮影）。端末の枠は 付けず、面取りした 細い枠の中に 置く。
+ * AVIF を先に、読めないブラウザには JPEG（scripts/prepare-assets.sh が作る。寸法は media.json）。
+ * **画面は 仮**（公開前に UI が変わる。README）。
+ */
+import media from '../lib/media.json';
+import { withBase } from '../lib/site';
+
+type Name = keyof typeof media;
+interface Props {
+  name: Name;
+  alt: string;
+  /** 表示の 最大幅（CSS の長さ） */
+  max?: string;
+  eager?: boolean;
+  class?: string;
+}
+const { name, alt, max = '20rem', eager = false, class: cls = '' } = Astro.props;
+const [w, h] = media[name] as [number, number];
+---
+
+<figure class:list={['shot', cls]} style={`--max:${max}`}>
+  <picture>
+    <source srcset={withBase(`media/${name}.avif`)} type="image/avif" />
+    <img
+      src={withBase(`media/${name}.jpg`)}
+      width={w}
+      height={h}
+      alt={alt}
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={eager ? 'high' : undefined}
+    />
+  </picture>
+  <slot />
+</figure>
+
+<style>
+  .shot {
+    --c: 10px;
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+  }
+  /* 枠は 画面の撮影だけを 囲む（下に 付く 説明は 枠の外） */
+  .shot picture {
+    display: block;
+    position: relative;
+    padding: 1px;
+    isolation: isolate;
+  }
+  .shot picture::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, var(--control), var(--frame) 40%, var(--frame));
+    clip-path: polygon(
+      var(--c) 0,
+      calc(100% - var(--c)) 0,
+      100% var(--c),
+      100% calc(100% - var(--c)),
+      calc(100% - var(--c)) 100%,
+      var(--c) 100%,
+      0 calc(100% - var(--c)),
+      0 var(--c)
+    );
+  }
+  .shot img {
+    width: 100%;
+    background: var(--void);
+    clip-path: polygon(
+      calc(var(--c) - 0.4px) 0,
+      calc(100% - var(--c) + 0.4px) 0,
+      100% calc(var(--c) - 0.4px),
+      100% calc(100% - var(--c) + 0.4px),
+      calc(100% - var(--c) + 0.4px) 100%,
+      calc(var(--c) - 0.4px) 100%,
+      0 calc(100% - var(--c) + 0.4px),
+      0 calc(var(--c) - 0.4px)
+    );
+  }
+</style>

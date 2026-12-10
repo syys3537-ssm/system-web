@@ -1,0 +1,94 @@
+---
+import '../styles/global.css';
+import { APP_NAME, APP_NAME_LONG, APP_STORE_URL, hasUrl, withBase } from '../lib/site';
+import { COPY, type Lang } from '../lib/copy';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'ja' } = Astro.props;
+const t = COPY[lang];
+
+const urlJa = new URL(withBase('/'), Astro.site).href;
+const urlEn = new URL(withBase('en/'), Astro.site).href;
+const canonical = lang === 'ja' ? urlJa : urlEn;
+const ogImage = new URL(withBase('ogp.png'), Astro.site).href;
+
+// 価格・評価・配布先は 書かない（未定）。App Store の URL が入ったら installUrl を足す
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: APP_NAME,
+  alternateName: APP_NAME_LONG,
+  description: t.meta.description,
+  operatingSystem: 'iOS',
+  applicationCategory: 'LifestyleApplication',
+  inLanguage: lang,
+  url: canonical,
+  image: new URL(withBase('media/app-icon-512.png'), Astro.site).href,
+};
+if (hasUrl(APP_STORE_URL)) jsonLd.installUrl = APP_STORE_URL;
+
+// 書体（3 書体とも SIL OFL。scripts/subset-fonts.sh が サイトで使う字だけに 絞った 可変書体）
+const fonts = [
+  { family: 'SYS Text', file: 'mplus1-subset.woff2', weight: '300 600' },
+  { family: 'SYS Label', file: 'jura-subset.woff2', weight: '400 600' },
+  { family: 'SYS Number', file: 'oxanium-subset.woff2', weight: '200 400' },
+];
+const fontFace = fonts
+  .map(
+    (f) =>
+      `@font-face{font-family:'${f.family}';src:url('${withBase(`fonts/${f.file}`)}') format('woff2');font-weight:${f.weight};font-style:normal;font-display:swap}`,
+  )
+  .join('');
+---
+
+<!doctype html>
+<html lang={lang} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{t.meta.title}</title>
+    <meta name="description" content={t.meta.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ja" href={urlJa} />
+    <link rel="alternate" hreflang="en" href={urlEn} />
+    <link rel="alternate" hreflang="x-default" href={urlJa} />
+    <meta name="theme-color" content="#05080E" />
+    <meta name="color-scheme" content="dark" />
+
+    <link rel="icon" href={withBase('favicon.png')} type="image/png" />
+    <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={APP_NAME} />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
+    <meta property="og:locale" content={lang === 'ja' ? 'ja_JP' : 'en_US'} />
+    <meta property="og:locale:alternate" content={lang === 'ja' ? 'en_US' : 'ja_JP'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.meta.title} />
+    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {/* 本文の書体だけ 先に読む（見出し・本文の ほぼ全部が この書体） */}
+    <link rel="preload" href={withBase('fonts/mplus1-subset.woff2')} as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href={withBase('sitemap.xml')} />
+    <style set:html={fontFace} />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      // no-js の解除は 最速で（窓が 開く前の 一瞬の 見え方を そろえる）
+      document.documentElement.classList.replace('no-js', 'js');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.skipLink}</a>
+    <div class="dust" aria-hidden="true"></div>
+    <slot />
+  </body>
+</html>

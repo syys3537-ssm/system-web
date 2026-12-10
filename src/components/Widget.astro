@@ -1,0 +1,82 @@
+---
+/** 4. 今日の試練は ホーム画面から。ウィジェットの ボタンで アプリを 開かずに 報告できる */
+import Window from './Window.astro';
+import Shot from './Shot.astro';
+import Phrased from './Phrased.astro';
+import { COPY, type Lang } from '../lib/copy';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = COPY[lang];
+const w = t.widget;
+---
+
+<section class="scene widget wrap" aria-labelledby="widget-h">
+  <Window title="DAILY QUEST" value="02 / 03">
+    <div class="widget__grid">
+      <div>
+        <h2 id="widget-h" class="h2"><Phrased phrases={w.heading} lang={lang} /></h2>
+        <p class="body widget__body">{w.body}</p>
+        <p class="note widget__note">{w.note}</p>
+        <div class="report" aria-hidden="true">
+          <span class="report__mark"></span>
+          <span class="num report__exp">+20</span>
+        </div>
+      </div>
+      <Shot name="widgets" alt={t.alt.widgets} max="19rem" />
+    </div>
+  </Window>
+</section>
+
+<style>
+  .widget__grid {
+    display: grid;
+    gap: 2.25rem;
+  }
+  .widget__body {
+    margin-top: 1rem;
+  }
+  .widget__note {
+    margin-top: 0.5rem;
+  }
+  /* 達成の印（塗った菱形 + チェック。アプリの QuestCheck の 達成）と 得た EXP */
+  .report {
+    margin-top: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .report__mark {
+    position: relative;
+    width: 22px;
+    height: 22px;
+    border: 1.5px solid var(--aether);
+    background: rgba(155, 201, 230, 0.22);
+    transform: rotate(45deg);
+    box-shadow: 0 0 10px rgba(155, 201, 230, 0.5);
+    animation: breathe var(--d-breath) ease-in-out infinite;
+  }
+  .report__mark::after {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 4px;
+    width: 5px;
+    height: 9px;
+    border-right: 1.5px solid var(--luminous);
+    border-bottom: 1.5px solid var(--luminous);
+  }
+  .report__exp {
+    font-size: 1.75rem;
+    color: var(--aether);
+  }
+
+  @media (min-width: 900px) {
+    .widget__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 3rem;
+    }
+  }
+</style>

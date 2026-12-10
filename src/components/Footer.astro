@@ -1,0 +1,88 @@
+---
+/**
+ * 足元。プライバシーポリシーと サポートは site.ts の URL が 空のあいだ「準備中」の文字だけ（リンクにしない）。
+ * 著作権表示に 名前は 入れない（COPYRIGHT_HOLDER が 空なら「© 2026」だけ）。
+ */
+import { COPY, type Lang } from '../lib/copy';
+import { COPYRIGHT_HOLDER, COPYRIGHT_YEAR, PRIVACY_URL, SUPPORT_URL, hasUrl, withBase } from '../lib/site';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = COPY[lang];
+const f = t.footer;
+const other = lang === 'ja' ? 'en' : 'ja';
+const otherHref = other === 'ja' ? withBase('/') : withBase('en/');
+const links = [
+  { label: f.privacy, url: PRIVACY_URL },
+  { label: f.support, url: SUPPORT_URL },
+];
+const holder = COPYRIGHT_HOLDER.trim();
+---
+
+<footer class="foot wrap">
+  <nav aria-label={f.navAria}>
+    <ul class="foot__links">
+      {
+        links.map((l) => (
+          <li>
+            {hasUrl(l.url) ? (
+              <a href={l.url}>{l.label}</a>
+            ) : (
+              <span class="foot__soon">
+                {l.label}
+                <span class="lbl foot__tag">{f.soon}</span>
+              </span>
+            )}
+          </li>
+        ))
+      }
+      <li>
+        <a href={otherHref} hreflang={other} lang={other}>{t.header.langName}</a>
+      </li>
+    </ul>
+  </nav>
+  <p class="num foot__copy">© {COPYRIGHT_YEAR}{holder && ` ${holder}`}</p>
+</footer>
+
+<style>
+  .foot {
+    padding-block: 2rem 3rem;
+    border-top: 1px solid rgba(66, 101, 125, 0.5);
+    display: grid;
+    gap: 1rem;
+  }
+  .foot__links {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.75rem;
+  }
+  .foot__links a,
+  .foot__soon {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    min-width: 44px;
+    font-size: 0.875rem;
+  }
+  .foot__links a {
+    color: var(--aether);
+  }
+  .foot__soon {
+    color: var(--muted);
+  }
+  .foot__tag {
+    font-size: 0.6875rem;
+    letter-spacing: 0.12em;
+    text-transform: none;
+    border: 1px solid rgba(66, 101, 125, 0.8);
+    padding: 0.1rem 0.45rem;
+  }
+  .foot__copy {
+    font-size: 0.8125rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+</style>

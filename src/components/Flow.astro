@@ -1,0 +1,217 @@
+---
+/**
+ * 2. 6 つの段階（宣言 → 鑑定 → 契約 → 試練 → 査定 → 昇格）。
+ * 段階ごとに 小さな窓が 1 枚ずつ開き、窓と窓は 細い線と 菱形の節で つながる（アプリの 進みの線と同じ部品）。
+ * 画面の撮影を 付けるのは 鑑定・契約・試練・昇格の 4 つ（宣言は 例の文、査定は 日数の数字で見せる）。
+ */
+import Window from './Window.astro';
+import Shot from './Shot.astro';
+import Phrased from './Phrased.astro';
+import { COPY, type Lang } from '../lib/copy';
+import type media from '../lib/media.json';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = COPY[lang];
+const f = t.flow;
+
+type Name = keyof typeof media;
+const shots: (Name | null)[] = [null, 'appraisal', 'contract', 'trial', null, 'rankup'];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+
+<section class="scene flow" aria-labelledby="flow-h">
+  <div class="wrap flow__layout">
+    <div class="flow__head">
+      <p class="lbl">SEQUENCE</p>
+      <h2 id="flow-h" class="h2"><Phrased phrases={f.heading} lang={lang} /></h2>
+      <p class="body flow__intro">{f.intro}</p>
+    </div>
+
+    <ol class="stages">
+      {
+        f.stages.map((s, i) => {
+          const shot = shots[i];
+          return (
+            <li class:list={['stage', shot && 'stage--shot', shot === 'rankup' && 'stage--wide']}>
+              <Window title={f.stageLabel} value={`${pad(i + 1)} / 06`} class="stage__win" as="article" labelledby={`stage-${i + 1}`}>
+                <div class="stage__grid">
+                  <div class="stage__text">
+                    <p class="num stage__no" aria-hidden="true">
+                      {pad(i + 1)}
+                    </p>
+                    <h3 id={`stage-${i + 1}`} class="stage__name">
+                      {s.name}
+                    </h3>
+                    <p class="body stage__line">{s.line}</p>
+                    {i === 0 && (
+                      <p class="declared">
+                        <span class="lbl declared__lbl">{f.exampleLabel}</span>
+                        <span class="declared__text">{f.example}</span>
+                      </p>
+                    )}
+                    {i === 4 && (
+                      <p class="days" aria-hidden="true">
+                        <span class="lbl">DAY</span>
+                        <span class="num days__n">30</span>
+                        <span class="num days__of">/ 30</span>
+                      </p>
+                    )}
+                  </div>
+                  {shot && (
+                    <Shot
+                      name={shot}
+                      alt={t.alt[shot as keyof typeof t.alt]}
+                      max={shot === 'rankup' ? '16rem' : '13.5rem'}
+                      class="stage__shot"
+                    />
+                  )}
+                </div>
+              </Window>
+            </li>
+          );
+        })
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .flow__head {
+    max-width: 36rem;
+    margin-bottom: 2.25rem;
+  }
+  .flow__head .lbl {
+    margin-bottom: 0.6rem;
+  }
+  .flow__intro {
+    margin-top: 1rem;
+  }
+
+  .stages {
+    list-style: none;
+    display: grid;
+    gap: 2.25rem;
+  }
+  /* 窓と窓を つなぐ線と 節（前の窓の下から 次の窓の上へ） */
+  .stage {
+    position: relative;
+  }
+  .stage + .stage::before {
+    content: '';
+    position: absolute;
+    left: 2.1rem;
+    top: -2.25rem;
+    height: 2.25rem;
+    width: 1px;
+    background: linear-gradient(180deg, var(--frame), var(--aether));
+  }
+  .stage + .stage::after {
+    content: '';
+    position: absolute;
+    left: calc(2.1rem - 3px);
+    top: calc(-1.125rem - 3.5px);
+    width: 7px;
+    height: 7px;
+    background: var(--void);
+    border: 1px solid var(--aether);
+    transform: rotate(45deg);
+  }
+
+  .stage__grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .stage__no {
+    font-size: 3rem;
+    color: var(--aether);
+    margin-bottom: 0.4rem;
+    text-shadow: 0 0 14px rgba(155, 201, 230, 0.35);
+  }
+  .stage__name {
+    font-weight: 500;
+    font-size: 1.375rem;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+  }
+  :global(:lang(en)) .stage__name {
+    letter-spacing: 0.01em;
+  }
+  .stage__line {
+    margin-top: 0.5rem;
+  }
+
+  /* 01 宣言: 宣言された 目標の文（アプリの 宣言の欄と 同じ 下線） */
+  .declared {
+    margin-top: 1.25rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .declared__lbl {
+    font-size: 0.6875rem;
+  }
+  .declared__text {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--control);
+    color: var(--light);
+  }
+
+  /* 05 査定: 30 日が 満ちた */
+  .days {
+    margin-top: 1.25rem;
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+  }
+  .days__n {
+    font-size: 3.25rem;
+    color: var(--light);
+  }
+  .days__of {
+    font-size: 1.25rem;
+    color: var(--muted);
+  }
+
+  @media (min-width: 900px) {
+    /* 見出しは 左に 留まり、右で 窓が 1 枚ずつ 開いていく */
+    .flow__layout {
+      display: grid;
+      grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+      gap: 4rem;
+      align-items: start;
+    }
+    .flow__head {
+      position: sticky;
+      top: 3rem;
+      margin-bottom: 0;
+    }
+    .stages {
+      gap: 2.75rem;
+    }
+    .stage + .stage::before {
+      top: -2.75rem;
+      height: 2.75rem;
+    }
+    .stage + .stage::after {
+      top: calc(-1.375rem - 3.5px);
+    }
+    /* 撮影のある段階は 文と 画面を 横に並べる */
+    .stage--shot .stage__grid {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 2rem;
+    }
+    .stage--shot :global(.shot) {
+      width: 13.5rem;
+    }
+    .stage--wide :global(.shot) {
+      width: 16rem;
+    }
+    .stage__no {
+      font-size: 3.5rem;
+    }
+  }
+</style>

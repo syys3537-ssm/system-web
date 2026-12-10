@@ -1,0 +1,28 @@
+---
+/**
+ * App Store への 入口。`APP_STORE_URL`（src/lib/site.ts）が 空のあいだは 押せない「COMING SOON」の表示、
+ * 入ったら 本物のリンクになる。ここ以外で App Store への リンクを 作らない。
+ */
+import { APP_STORE_URL, hasUrl } from '../lib/site';
+import { COPY, type Lang } from '../lib/copy';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = COPY[lang].cta;
+const live = hasUrl(APP_STORE_URL);
+---
+
+{
+  live ? (
+    <a class="cta" href={APP_STORE_URL} rel="noopener">
+      <span class="cta__main">{t.get}</span>
+      <span class="cta__sub">{t.getNote}</span>
+    </a>
+  ) : (
+    <p class="cta cta--soon">
+      <span class="cta__main">{t.soon}</span>
+      <span class="cta__sub">{t.soonNote}</span>
+    </p>
+  )
+}

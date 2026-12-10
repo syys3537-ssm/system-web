@@ -1,0 +1,25 @@
+{
+  "name": "system-web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "assets": "bash scripts/prepare-assets.sh",
+    "fonts": "bash scripts/subset-fonts.sh",
+    "fonts:check": "bash scripts/subset-fonts.sh --check"
+  },
+  "dependencies": {
+    "astro": "^5.13.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.4",
+    "typescript": "^5.9.3"
+  },
+  "overrides": {
+    "@astrojs/language-server": "2.15.4"
+  }
+}
