@@ -1,16 +1,23 @@
 ---
 import '../styles/global.css';
-import { APP_NAME, APP_NAME_LONG, APP_STORE_URL, hasUrl, withBase } from '../lib/site';
+import { APP_NAME, APP_NAME_LONG, APP_STORE_URL, hasUrl, pageHref, withBase, type PagePath } from '../lib/site';
 import { COPY, type Lang } from '../lib/copy';
 
 interface Props {
   lang?: Lang;
+  /** ページ（'' が トップ）。canonical・hreflang・og:url は この path の ja / en */
+  path?: PagePath;
+  /** トップ以外の ページの 題と 説明（無ければ トップの meta） */
+  title?: string;
+  description?: string;
 }
-const { lang = 'ja' } = Astro.props;
+const { lang = 'ja', path = '', title: pageTitle, description: pageDescription } = Astro.props;
 const t = COPY[lang];
+const title = pageTitle ?? t.meta.title;
+const description = pageDescription ?? t.meta.description;
 
-const urlJa = new URL(withBase('/'), Astro.site).href;
-const urlEn = new URL(withBase('en/'), Astro.site).href;
+const urlJa = new URL(pageHref('ja', path), Astro.site).href;
+const urlEn = new URL(pageHref('en', path), Astro.site).href;
 const canonical = lang === 'ja' ? urlJa : urlEn;
 const ogImage = new URL(withBase('ogp.png'), Astro.site).href;
 
@@ -48,8 +55,8 @@ const fontFace = fonts
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t.meta.title}</title>
-    <meta name="description" content={t.meta.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="ja" href={urlJa} />
     <link rel="alternate" hreflang="en" href={urlEn} />
@@ -62,8 +69,8 @@ const fontFace = fonts
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={APP_NAME} />
-    <meta property="og:title" content={t.meta.title} />
-    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
@@ -72,15 +79,16 @@ const fontFace = fonts
     <meta property="og:locale" content={lang === 'ja' ? 'ja_JP' : 'en_US'} />
     <meta property="og:locale:alternate" content={lang === 'ja' ? 'en_US' : 'ja_JP'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={t.meta.title} />
-    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
     {/* 本文の書体だけ 先に読む（見出し・本文の ほぼ全部が この書体） */}
     <link rel="preload" href={withBase('fonts/mplus1-subset.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="sitemap" href={withBase('sitemap.xml')} />
     <style set:html={fontFace} />
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    {/* アプリの 説明（JSON-LD）は トップだけ */}
+    {path === '' && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <script is:inline>
       // no-js の解除は 最速で（窓が 開く前の 一瞬の 見え方を そろえる）
       document.documentElement.classList.replace('no-js', 'js');

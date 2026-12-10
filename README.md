@@ -5,6 +5,8 @@ iOS アプリ「SYSTEM」（仮の名前。正式名は 未定。リポジトリ
 **ページそのものが SYSTEM WINDOW が 1 枚ずつ 開いていく 流れ**として 見せる 1 ページ構成。
 
 - 日本語（`/`）と 英語（`/en/`）の 2 言語。文言は `src/lib/copy.ts` に 集約（日本語が正。英語は 自然な英語で 書く）
+- ほかに 利用規約（`/terms/`・`/en/terms/`）・プライバシーポリシー（`/privacy/`・`/en/privacy/`）・サポート（`/support/`・`/en/support/`）の
+  ページ（`src/components/LegalPage.astro`。文言は `copy.ts` の `legal`、最終更新日は `site.ts` の `LEGAL_UPDATED`）
 - 見た目は アプリと 同じ「ARCANE MINIMALISM」: 深い濃紺・水色の細い罫線・角を 切り落とした窓・英字の小見出し・細い数字・独自の紋章。
   色は `../SYSTEM/Shared/Theme.swift` と同じ値、紋章は `../SYSTEM/Shared/Emblems.swift` を SVG に 移したもの
 - **アプリは 公開前**。名前・価格・公開日は 未定で、サイトには 書いていない。入口は「COMING SOON」（押せない表示）
@@ -42,8 +44,9 @@ npx astro preview --port 4329 &
 PW_PATH="$PW" BROWSER_PATH="$BR" node scripts/verify-site.cjs http://localhost:4329/system-web/ docs/screenshots
 ```
 
-`verify-site.cjs` が 見るもの: 7 つの幅で 横に はみ出さない・文節や画面が 窓から はみ出さない・404 と JS のエラーが 無い・
-外部への リクエストが 無い・3 書体が 読み込まれる・押せる所が 44px 以上・JS なしと 動きを減らす設定で 全部の窓が 見える・canonical / hreflang / OGP。
+`verify-site.cjs` が 見るもの（トップ・規約・ポリシー・サポートの ja / en の 8 ページ）: 7 つの幅で 横に はみ出さない・文節や画面が 窓から はみ出さない・404 と JS のエラーが 無い・
+外部への リクエストが 無い・3 書体が 読み込まれる・押せる所が 44px 以上（文の中の リンクは 除く）・JS なしと 動きを減らす設定で 全部の窓が 見える・canonical / hreflang / OGP。
+`OPERATOR_NAME`・`CONTACT_EMAIL` が 空なら `WARN` を 出す（失敗には 数えない）。
 
 ## 素材（すべて 仮）
 
@@ -69,20 +72,23 @@ OGP 画像（`public/ogp.png`）は 名前・ひとこと（`src/lib/site.ts`）
 
 1. **決める**: 正式な アプリ名（`src/lib/site.ts` の `APP_NAME` / `APP_NAME_LONG` / `TAGLINE`）→ `npm run fonts` → OGP を 作り直す
 2. **著作権表示の 名前**: `COPYRIGHT_HOLDER`（いまは 空 =「© 2026」だけ。Claude は 名前を 入れていない）
-3. **URL を 入れる**（空のあいだは「準備中」「COMING SOON」と 表示される）:
-   - `APP_STORE_URL` — 公開後の App Store の URL（入れると 入口が 本物のリンクに なる）
-   - `PRIVACY_URL` — プライバシーポリシー
-   - `SUPPORT_URL` — サポート（問い合わせ）
-4. **アプリ側の 事実と 合っているか 確かめる**: とくに プライバシーの 節の「外部の AI を 使うかどうかは 最初に 起動したときに 選べる」は
-   **アプリで いま 実装中の 内容**。公開する前に アプリの 実装と 一致していることを 確かめる（違えば `copy.ts` を 直す）
-5. **画面を 最終版に**: UI が 固まったら アプリ側で 撮り直し → `npm run assets` → `npm run build` → `verify-site.cjs` で 撮影
-6. **GitHub に 出す**:
+3. **URL を 入れる**: `APP_STORE_URL` — 公開後の App Store の URL（空のあいだは「COMING SOON」。入れると 入口が 本物のリンクに なる）
+4. **運営者の 名前と 問い合わせ先を 入れる**（Claude は 名前・メールを 入れていない）:
+   - `OPERATOR_NAME` — 利用規約・プライバシーポリシーに 出る 運営者（開発者）の名前
+   - `CONTACT_EMAIL` — 規約・ポリシー・サポートに 出る 問い合わせの メールアドレス
+   - 空のあいだは ページに「（公開前に 記入）」が 琥珀で 出て、`verify-site.cjs` が `WARN 公開前に 記入` を 出す（失敗には 数えない）
+   - App Store Connect の プライバシーポリシーの URL・サポートの URL には `https://<公開先>/privacy/`・`/support/` を 入れる
+5. **アプリ側の 事実と 合っているか 確かめる**: トップの プライバシーの 節と プライバシーポリシー・利用規約（`copy.ts` の `privacy`・`legal`）が
+   アプリの 実装（`../SYSTEM/docs/SECURITY.md`・SYSTEM MENU の文言）と 一致していること。とくに 外部の AI に 送る内容・最初の起動での 選択・
+   SYSTEM PRO（課金を 有効に した版だけ）。違えば `copy.ts` を 直し、`LEGAL_UPDATED` を 替える
+6. **画面を 最終版に**: UI が 固まったら アプリ側で 撮り直し → `npm run assets` → `npm run build` → `verify-site.cjs` で 撮影
+7. **GitHub に 出す**:
    1. GitHub に `system-web` という名前で リポジトリを 作る（名前を 変えるなら `astro.config.mjs` の `base` 既定値か workflow の `BASE_PATH` を 合わせる）
    2. **Settings → Pages → Source** を **GitHub Actions** に する
    3. `main` を push する → `.github/workflows/deploy.yml` が ビルドして 公開（公開 URL: `https://<ユーザー名>.github.io/system-web/`）
    4. 公開後、OGP の カード表示（X・LINE など）を 確かめる
-7. 独自ドメインへ 移すときは、workflow の env で `SITE_URL`（例 `https://example.app`）と `BASE_PATH=''` を 渡し、
-   `public/robots.txt` と `public/sitemap.xml` の URL を 差し替える
+8. 独自ドメインへ 移すときは、workflow の env で `SITE_URL`（例 `https://example.app`）と `BASE_PATH=''` を 渡し、
+   `public/robots.txt` と `public/sitemap.xml` の URL を 差し替える（ページを 足したら sitemap.xml と `verify-site.cjs` の `PAGES` にも 足す）
 
 ## アクセシビリティ
 

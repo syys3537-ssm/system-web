@@ -1,5 +1,6 @@
 /**
- * サイト全体の定数。**公開前に 持ち主が 埋める値は すべて ここ**（README「公開までに 持ち主が やること」）。
+ * サイト全体の定数。**公開前に 持ち主が 埋める値は すべて ここ**（README「公開までに 持ち主が やること」）:
+ * APP_STORE_URL・COPYRIGHT_HOLDER・OPERATOR_NAME・CONTACT_EMAIL（名前・ひとことも 正式名が 決まったら）。
  * 文言（2 言語）は src/lib/copy.ts。
  */
 
@@ -23,12 +24,6 @@ export const TAGLINE = {
  */
 export const APP_STORE_URL = '';
 
-/** プライバシーポリシーの URL。空のあいだは「準備中」の文字だけ出る */
-export const PRIVACY_URL = '';
-
-/** サポート（問い合わせ）の URL。空のあいだは「準備中」の文字だけ出る */
-export const SUPPORT_URL = '';
-
 /**
  * 著作権表示の名前。空なら「© 2026」だけ。
  * **持ち主が 自分で 決めて 入れる**（Claude は 名前を 入れない）。
@@ -36,9 +31,41 @@ export const SUPPORT_URL = '';
 export const COPYRIGHT_HOLDER = '';
 export const COPYRIGHT_YEAR = '2026';
 
+/**
+ * 運営者（開発者）の名前。利用規約・プライバシーポリシーに 出る。
+ * **持ち主が 自分で 入れる**（Claude は 名前を 入れない）。空のあいだは
+ * 「（公開前に 記入）」と はっきり 出る（verify-site.cjs が 警告する）。
+ */
+export const OPERATOR_NAME = '';
+
+/**
+ * 問い合わせの メールアドレス。規約・ポリシー・サポートに 出る（入れると mailto: の リンクになる）。
+ * **持ち主が 自分で 入れる**。空のあいだは「（公開前に 記入）」（verify-site.cjs が 警告する）。
+ */
+export const CONTACT_EMAIL = '';
+
+/** 規約・ポリシー・サポートの 最終更新日（文面を 変えたら ここを 替える） */
+export const LEGAL_UPDATED = '2026-12-10';
+
+/** プライバシーポリシーから 案内する 外部の方針（ふつうの リンク。ページが 読み込むものではない） */
+export const OPENAI_POLICIES_URL = 'https://openai.com/policies/';
+export const APPLE_PRIVACY_URL = 'https://www.apple.com/legal/privacy/';
+
 /** base（サブパス配信）を考慮したURLを作る */
 export const withBase = (path: string): string =>
   `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
 
-/** 空でない URL だけを 「ある」と みなす（空白だけの 入れ間違いも 空として 扱う） */
-export const hasUrl = (url: string): boolean => url.trim().length > 0;
+/**
+ * サイトの ページ。`''` が トップ。日本語は `/<path>`、英語は `/en/<path>`
+ * （sitemap.xml と verify-site.cjs の 一覧も これと そろえる）。
+ */
+export type PagePath = '' | 'terms/' | 'privacy/' | 'support/';
+
+/** ページの URL（base 込み）。言語の 切り替えは 同じ path の もう片方 */
+export const pageHref = (lang: 'ja' | 'en', path: PagePath = ''): string =>
+  withBase(`${lang === 'en' ? 'en/' : ''}${path}`);
+
+/** 空でない値だけを 「ある」と みなす（空白だけの 入れ間違いも 空として 扱う） */
+export const isFilled = (value: string): boolean => value.trim().length > 0;
+/** 空でない URL だけを 「ある」と みなす */
+export const hasUrl = isFilled;

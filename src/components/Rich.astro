@@ -1,0 +1,93 @@
+---
+/**
+ * 規約・ポリシーの 1 文を 出す。文の中の `{…}` を 差し込みに 置き換える（copy.ts の LegalBlock）:
+ *   {operator} OPERATOR_NAME / {email} CONTACT_EMAIL（入っていれば mailto: の リンク）
+ *   {openai} {apple} 各社の方針への リンク / {privacy} {terms} サイト内の ページへの リンク
+ * OPERATOR_NAME / CONTACT_EMAIL が 空のあいだは「（公開前に 記入）」を 琥珀で 出し、
+ * `data-unfilled` に 定数の名前を 付ける（verify-site.cjs が 数えて 警告する）。
+ * 知らない `{…}` は 打ち間違いなので build を 落とす。
+ */
+import { COPY, type Lang } from '../lib/copy';
+import {
+  APPLE_PRIVACY_URL,
+  CONTACT_EMAIL,
+  OPENAI_POLICIES_URL,
+  OPERATOR_NAME,
+  isFilled,
+  pageHref,
+} from '../lib/site';
+interface Props {
+  text: string;
+  lang: Lang;
+}
+const { text, lang } = Astro.props;
+const t = COPY[lang];
+const operator = OPERATOR_NAME.trim();
+const email = CONTACT_EMAIL.trim();
+
+type Part =
+  | { kind: 'text'; value: string }
+  | { kind: 'link'; value: string; href: string; external?: boolean }
+  | { kind: 'unfilled'; name: string };
+
+const parts: Part[] = text
+  .split(/(\{[a-z]+\})/)
+  .filter((s) => s !== '')
+  .map((s): Part => {
+    switch (s) {
+      case '{operator}':
+        return isFilled(operator) ? { kind: 'text', value: operator } : { kind: 'unfilled', name: 'OPERATOR_NAME' };
+      case '{email}':
+        return isFilled(email)
+          ? { kind: 'link', value: email, href: `mailto:${email}` }
+          : { kind: 'unfilled', name: 'CONTACT_EMAIL' };
+      case '{openai}':
+        return { kind: 'link', value: 'OpenAI', href: OPENAI_POLICIES_URL, external: true };
+      case '{apple}':
+        return { kind: 'link', value: 'Apple', href: APPLE_PRIVACY_URL, external: true };
+      case '{privacy}':
+        return { kind: 'link', value: t.footer.privacy, href: pageHref(lang, 'privacy/') };
+      case '{terms}':
+        return { kind: 'link', value: t.footer.terms, href: pageHref(lang, 'terms/') };
+      default:
+        if (/^\{[a-z]+\}$/.test(s)) throw new Error(`copy.ts: 知らない差し込み ${s}（${text.slice(0, 30)}…）`);
+        return { kind: 'text', value: s };
+    }
+  });
+// リンクだけの 1 行（例: {openai}）は 押せる所を 44px 以上にする。文の中の リンクは 行の高さのまま
+// （WCAG 2.5.8 の「文の中の リンク」。verify-site.cjs も 同じ決まりで 数える）
+const solo = parts.length === 1;
+---
+
+{
+  parts.map((p) =>
+    p.kind === 'text' ? (
+      p.value
+    ) : p.kind === 'link' ? (
+      <a class:list={['rich__link', solo && 'rich__link--solo']} href={p.href} rel={p.external ? 'noopener' : undefined}>
+        {p.value}
+      </a>
+    ) : (
+      <span class="rich__unfilled" data-unfilled={p.name}>
+        {t.legal.unfilled}
+      </span>
+    ),
+  )
+}
+
+<style>
+  .rich__link {
+    overflow-wrap: anywhere;
+  }
+  .rich__link--solo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    min-width: 44px;
+  }
+  /* 公開前に 埋める所。赤は 使わない（注意は 琥珀） */
+  .rich__unfilled {
+    color: var(--caution);
+    border-bottom: 1px dashed var(--caution);
+  }
+</style>
