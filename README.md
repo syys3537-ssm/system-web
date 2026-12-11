@@ -1,6 +1,6 @@
-# SYSTEM 公式サイト（仮）
+# LV1 公式サイト
 
-iOS アプリ「SYSTEM」（仮の名前。正式名は 未定。リポジトリ `../SYSTEM`）の 紹介サイト。
+iOS アプリ「LV1 - AI LV UPシステム」（ホーム画面の名前は LV1。アプリの中の AI の名前は SYSTEM。リポジトリ `../SYSTEM`）の 紹介サイト。
 現実世界の 自己成長 RPG ── 目標を宣言 → 鑑定 → 30 日の契約 → 毎日の試練 → 査定 → 昇格 ── を、
 **ページそのものが SYSTEM WINDOW が 1 枚ずつ 開いていく 流れ**として 見せる 1 ページ構成。
 
@@ -70,7 +70,7 @@ OGP 画像（`public/ogp.png`）は 名前・ひとこと（`src/lib/site.ts`）
 
 ## 公開までに 持ち主が やること
 
-1. **決める**: 正式な アプリ名（`src/lib/site.ts` の `APP_NAME` / `APP_NAME_LONG` / `TAGLINE`）→ `npm run fonts` → OGP を 作り直す
+1. **済（2026-12-11）**: 正式な アプリ名（`src/lib/site.ts` の `APP_NAME` / `APP_NAME_LONG`）。ひとこと（`TAGLINE`）は 変えていない
 2. **著作権表示の 名前**: `COPYRIGHT_HOLDER`（いまは 空 =「© 2026」だけ。Claude は 名前を 入れていない）
 3. **URL を 入れる**: `APP_STORE_URL` — 公開後の App Store の URL（空のあいだは「COMING SOON」。入れると 入口が 本物のリンクに なる）
 4. **運営者の 名前と 問い合わせ先を 入れる**（Claude は 名前・メールを 入れていない）:
@@ -80,7 +80,7 @@ OGP 画像（`public/ogp.png`）は 名前・ひとこと（`src/lib/site.ts`）
    - App Store Connect の プライバシーポリシーの URL・サポートの URL には `https://<公開先>/privacy/`・`/support/` を 入れる
 5. **アプリ側の 事実と 合っているか 確かめる**: トップの プライバシーの 節と プライバシーポリシー・利用規約（`copy.ts` の `privacy`・`legal`）が
    アプリの 実装（`../SYSTEM/docs/SECURITY.md`・SYSTEM MENU の文言）と 一致していること。とくに 外部の AI に 送る内容・最初の起動での 選択・
-   SYSTEM PRO（課金を 有効に した版だけ）。違えば `copy.ts` を 直し、`LEGAL_UPDATED` を 替える
+   LV1 PRO（課金を 有効に した版だけ）。違えば `copy.ts` を 直し、`LEGAL_UPDATED` を 替える
 6. **画面を 最終版に**: UI が 固まったら アプリ側で 撮り直し → `npm run assets` → `npm run build` → `verify-site.cjs` で 撮影
 7. **GitHub に 出す**:
    1. GitHub に `system-web` という名前で リポジトリを 作る（名前を 変えるなら `astro.config.mjs` の `base` 既定値か workflow の `BASE_PATH` を 合わせる）
