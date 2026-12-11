@@ -1,6 +1,6 @@
-# system-web — SYSTEM 紹介サイトの CLAUDE.md
+# system-web — LV1 紹介サイトの CLAUDE.md
 
-iOS アプリ「SYSTEM」（仮の名前。本体は `../SYSTEM`。その CLAUDE.md と docs/HANDOVER.md が アプリの正）の 紹介サイト。
+iOS アプリ「LV1 - AI LV UPシステム」（ホーム画面の名前は LV1。アプリの中の AI の名前は SYSTEM の まま。本体は `../SYSTEM`。その CLAUDE.md と docs/HANDOVER.md が アプリの正）の 紹介サイト。
 手順・素材・公開の段取りは `README.md`。
 
 ## 公開（いちばん大事）

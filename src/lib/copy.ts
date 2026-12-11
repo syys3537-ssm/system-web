@@ -12,7 +12,7 @@
  * ja / en の 片方の 入れ忘れ・数の 食い違いを 落とす）。
  * 見出しは 文節の配列（`Phrases`）。各要素は 途中で 折り返さない（ja は 詰めて、en は 空白で つなぐ）。
  */
-import { APP_NAME, TAGLINE } from './site';
+import { APP_NAME, APP_NAME_LONG, TAGLINE } from './site';
 
 export type Lang = 'ja' | 'en';
 
@@ -157,10 +157,10 @@ export const COPY: Record<Lang, Copy> = {
       title: `${APP_NAME} — ${TAGLINE.ja}`,
       description:
         '目標を宣言すると、SYSTEM があなたを鑑定し、30日の契約と毎日の試練を用意します。ランクが上がるのは、測った結果が条件に届いたときだけ。iPhone 向けに開発中です。',
-      ogAlt: 'SYSTEM — 現実世界の、自己成長 RPG',
+      ogAlt: `${APP_NAME} — ${TAGLINE.ja}`,
     },
     skipLink: '本文へ移動',
-    header: { home: 'SYSTEM トップ', langName: 'English', langAria: 'English version' },
+    header: { home: `${APP_NAME} トップ`, langName: 'English', langAria: 'English version' },
     cta: {
       soon: 'COMING SOON',
       soonNote: 'App Store 公開準備中',
@@ -258,8 +258,8 @@ export const COPY: Record<Lang, Copy> = {
       terms: {
         label: 'TERMS OF USE',
         title: '利用規約',
-        description: `iPhone アプリ「${APP_NAME}」の利用規約。サブスクリプション、AI の機能、健康と安全、免責について。`,
-        intro: `この利用規約（以下「本規約」）は、{operator}（以下「運営者」）が提供する iPhone 向けアプリ「${APP_NAME}」（以下「本アプリ」）の利用条件を定めるものです。本アプリを利用する前に、お読みください。`,
+        description: `iPhone アプリ「${APP_NAME_LONG.ja}」の利用規約。サブスクリプション、AI の機能、健康と安全、免責について。`,
+        intro: `この利用規約（以下「本規約」）は、{operator}（以下「運営者」）が提供する iPhone 向けアプリ「${APP_NAME_LONG.ja}」（以下「本アプリ」）の利用条件を定めるものです。本アプリを利用する前に、お読みください。`,
         sections: [
           {
             heading: 'この規約について',
@@ -302,12 +302,12 @@ export const COPY: Record<Lang, Copy> = {
             ],
           },
           {
-            heading: 'SYSTEM PRO（サブスクリプション）',
+            heading: 'LV1 PRO（サブスクリプション）',
             blocks: [
-              '本アプリで SYSTEM PRO を提供する場合、次のとおりとします。',
+              '本アプリで LV1 PRO を提供する場合、次のとおりとします。',
               {
                 list: [
-                  'SYSTEM PRO は、Apple の App 内課金による、自動更新のサブスクリプション（月額または年額）です。代金は Apple アカウントに請求されます。',
+                  'LV1 PRO は、Apple の App 内課金による、自動更新のサブスクリプション（月額または年額）です。代金は Apple アカウントに請求されます。',
                   '価格は、購入するときにアプリ内に表示されます。',
                   '無料の体験期間を設けることがあります。その場合、体験期間が終わった時点で最初の請求が行われます。',
                   '期間が終わる 24 時間前までに解約しない限り、自動で更新されます。',
@@ -367,8 +367,8 @@ export const COPY: Record<Lang, Copy> = {
       privacy: {
         label: 'PRIVACY POLICY',
         title: 'プライバシーポリシー',
-        description: `iPhone アプリ「${APP_NAME}」のプライバシーポリシー。記録は端末の中に。外部に送る情報と、送らない情報。`,
-        intro: `このプライバシーポリシーは、{operator}（以下「運営者」）が提供する iPhone 向けアプリ「${APP_NAME}」（以下「本アプリ」）で、情報をどう扱うかを説明するものです。`,
+        description: `iPhone アプリ「${APP_NAME_LONG.ja}」のプライバシーポリシー。記録は端末の中に。外部に送る情報と、送らない情報。`,
+        intro: `このプライバシーポリシーは、{operator}（以下「運営者」）が提供する iPhone 向けアプリ「${APP_NAME_LONG.ja}」（以下「本アプリ」）で、情報をどう扱うかを説明するものです。`,
         sections: [
           {
             heading: '集めない情報',
@@ -437,7 +437,7 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: '購入',
             blocks: [
-              'SYSTEM PRO（サブスクリプション）を提供する場合、購入の手続きは Apple が行います。運営者は、カード番号などの支払いの情報を受け取りません。加入の状態は、端末の中から Apple に確かめます。',
+              'LV1 PRO（サブスクリプション）を提供する場合、購入の手続きは Apple が行います。運営者は、カード番号などの支払いの情報を受け取りません。加入の状態は、端末の中から Apple に確かめます。',
             ],
           },
           {
@@ -461,7 +461,7 @@ export const COPY: Record<Lang, Copy> = {
       support: {
         label: 'SUPPORT',
         title: 'サポート',
-        description: `iPhone アプリ「${APP_NAME}」のサポート。お問い合わせ、記録の書き出しと削除、サブスクリプションの解約。`,
+        description: `iPhone アプリ「${APP_NAME_LONG.ja}」のサポート。お問い合わせ、記録の書き出しと削除、サブスクリプションの解約。`,
         intro: '困ったときは、まずここをご覧ください。',
         sections: [
           {
@@ -492,7 +492,7 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: 'サブスクリプションの解約',
             blocks: [
-              'SYSTEM PRO の解約は、iPhone の「設定」→「Apple アカウント」（いちばん上のお名前）→「サブスクリプション」から行えます。期間が終わる 24 時間前までに解約すると、次の更新は行われません。',
+              'LV1 PRO の解約は、iPhone の「設定」→「Apple アカウント」（いちばん上のお名前）→「サブスクリプション」から行えます。期間が終わる 24 時間前までに解約すると、次の更新は行われません。',
               '解約しても、記録と締結済みの契約は残ります。返金は、Apple が Apple の規定に従って扱います。',
             ],
           },
@@ -519,10 +519,10 @@ export const COPY: Record<Lang, Copy> = {
       title: `${APP_NAME} — ${TAGLINE.en}`,
       description:
         'Declare a real goal. The SYSTEM appraises you, then sets a 30-day contract and a trial for every day. Your rank only rises when a measured result meets the bar. In development for iPhone.',
-      ogAlt: 'SYSTEM — A self-growth RPG for the real world',
+      ogAlt: `${APP_NAME} — ${TAGLINE.en}`,
     },
     skipLink: 'Skip to content',
-    header: { home: 'SYSTEM home', langName: '日本語', langAria: '日本語版' },
+    header: { home: `${APP_NAME} home`, langName: '日本語', langAria: '日本語版' },
     cta: {
       soon: 'COMING SOON',
       soonNote: 'Not on the App Store yet',
@@ -624,8 +624,8 @@ export const COPY: Record<Lang, Copy> = {
       terms: {
         label: 'TERMS OF USE',
         title: 'Terms of Use',
-        description: `Terms of Use for ${APP_NAME}, an iPhone app: subscriptions, AI features, health and safety, and liability.`,
-        intro: `These Terms of Use (the “Terms”) set out the conditions for using ${APP_NAME} (the “App”), an iPhone app provided by {operator} (the “Operator”). Please read them before using the App.`,
+        description: `Terms of Use for ${APP_NAME_LONG.en}, an iPhone app: subscriptions, AI features, health and safety, and liability.`,
+        intro: `These Terms of Use (the “Terms”) set out the conditions for using ${APP_NAME_LONG.en} (the “App”), an iPhone app provided by {operator} (the “Operator”). Please read them before using the App.`,
         sections: [
           {
             heading: 'About these Terms',
@@ -668,12 +668,12 @@ export const COPY: Record<Lang, Copy> = {
             ],
           },
           {
-            heading: 'SYSTEM PRO (subscription)',
+            heading: 'LV1 PRO (subscription)',
             blocks: [
-              'If SYSTEM PRO is offered in the App, the following applies.',
+              'If LV1 PRO is offered in the App, the following applies.',
               {
                 list: [
-                  'SYSTEM PRO is an auto-renewing subscription (monthly or yearly) sold through Apple’s in-app purchase. Payment is charged to your Apple Account.',
+                  'LV1 PRO is an auto-renewing subscription (monthly or yearly) sold through Apple’s in-app purchase. Payment is charged to your Apple Account.',
                   'The price is shown in the App at the time of purchase.',
                   'A free trial may be offered. If so, the first charge occurs when the trial ends.',
                   'The subscription renews automatically unless you cancel at least 24 hours before the end of the current period.',
@@ -733,8 +733,8 @@ export const COPY: Record<Lang, Copy> = {
       privacy: {
         label: 'PRIVACY POLICY',
         title: 'Privacy Policy',
-        description: `Privacy Policy for ${APP_NAME}, an iPhone app. Your records stay on your device. What is sent, and what never is.`,
-        intro: `This Privacy Policy explains how information is handled in ${APP_NAME} (the “App”), an iPhone app provided by {operator} (the “Operator”).`,
+        description: `Privacy Policy for ${APP_NAME_LONG.en}, an iPhone app. Your records stay on your device. What is sent, and what never is.`,
+        intro: `This Privacy Policy explains how information is handled in ${APP_NAME_LONG.en} (the “App”), an iPhone app provided by {operator} (the “Operator”).`,
         sections: [
           {
             heading: 'What is not collected',
@@ -803,7 +803,7 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: 'Purchases',
             blocks: [
-              'If SYSTEM PRO (a subscription) is offered, purchases are processed by Apple. The Operator does not receive your payment card information. The App checks your subscription status with Apple from your device.',
+              'If LV1 PRO (a subscription) is offered, purchases are processed by Apple. The Operator does not receive your payment card information. The App checks your subscription status with Apple from your device.',
             ],
           },
           {
@@ -827,7 +827,7 @@ export const COPY: Record<Lang, Copy> = {
       support: {
         label: 'SUPPORT',
         title: 'Support',
-        description: `Support for ${APP_NAME}, an iPhone app: contact, exporting and deleting your records, and cancelling a subscription.`,
+        description: `Support for ${APP_NAME_LONG.en}, an iPhone app: contact, exporting and deleting your records, and cancelling a subscription.`,
         intro: 'If something isn’t working, start here.',
         sections: [
           {
@@ -858,7 +858,7 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: 'Cancelling a subscription',
             blocks: [
-              'To cancel SYSTEM PRO, go to Settings on your iPhone → Apple Account (your name at the top) → Subscriptions. Cancel at least 24 hours before the current period ends, and it won’t renew.',
+              'To cancel LV1 PRO, go to Settings on your iPhone → Apple Account (your name at the top) → Subscriptions. Cancel at least 24 hours before the current period ends, and it won’t renew.',
               'If you cancel, your records and sealed contracts stay. Refunds are handled by Apple under Apple’s rules.',
             ],
           },

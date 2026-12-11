@@ -1,15 +1,18 @@
 /**
  * サイト全体の定数。**公開前に 持ち主が 埋める値は すべて ここ**（README「公開までに 持ち主が やること」）:
- * APP_STORE_URL・COPYRIGHT_HOLDER・OPERATOR_NAME・CONTACT_EMAIL（名前・ひとことも 正式名が 決まったら）。
+ * APP_STORE_URL・COPYRIGHT_HOLDER・OPERATOR_NAME・CONTACT_EMAIL。
  * 文言（2 言語）は src/lib/copy.ts。
  */
 
 /**
- * アプリの名前。**仮の名前**（正式名は 未定。決まったら ここだけ 替える）。
- * `APP_NAME` は 見出し・タイトル・OGP に、`APP_NAME_LONG` は 正式な 呼び方を 出す所（JSON-LD など）に使う。
+ * アプリの名前（2026-12-11 に 確定。アプリ側の DECISIONS D-200）。
+ * `APP_NAME` は ホーム画面の名前（見出し・タイトル・OGP）、`APP_NAME_LONG` は App Store の名前
+ * （規約・ポリシー・サポートの 書き出しと JSON-LD）。アプリの中の AI（語り手）の名前は「SYSTEM」の まま。
  */
-export const APP_NAME = 'SYSTEM';
-export const APP_NAME_LONG = 'PROJECT SYSTEM';
+export const APP_NAME = 'LV1';
+export const APP_NAME_LONG_JA = 'LV1 - AI LV UPシステム';
+export const APP_NAME_LONG_EN = 'LV1 - AI Level Up System';
+export const APP_NAME_LONG = { ja: APP_NAME_LONG_JA, en: APP_NAME_LONG_EN } as const;
 
 /** ひとことの説明（タイトルの後ろ・OGP）。名前と 一緒に 差し替えられるよう ここに置く */
 export const TAGLINE = {
@@ -45,7 +48,7 @@ export const OPERATOR_NAME = 'Susumu Yamane';
 export const CONTACT_EMAIL = 'ayu3.app@gmail.com';
 
 /** 規約・ポリシー・サポートの 最終更新日（文面を 変えたら ここを 替える） */
-export const LEGAL_UPDATED = '2026-12-10';
+export const LEGAL_UPDATED = '2026-12-11';
 
 /** プライバシーポリシーから 案内する 外部の方針（ふつうの リンク。ページが 読み込むものではない） */
 export const OPENAI_POLICIES_URL = 'https://openai.com/policies/';
