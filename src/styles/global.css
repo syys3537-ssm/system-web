@@ -442,6 +442,67 @@ body:lang(en) {
   opacity: 1;
 }
 
+/* ---------- 起動の演出（トップだけ。Boot.astro・boot.ts）----------
+   演出の 間は 本文を 見せない（読み上げ・検索には そのまま ある）。終わると 見出しの行 → 窓の 順に 現れる。
+   途中で JS が 止まっても、7 秒後には CSS だけで 本文が 出る（boot-failsafe）。 */
+html.boot body > :not(.boot-layer):not(.field) {
+  opacity: 0;
+  animation: boot-failsafe 0.01s linear 7s forwards;
+}
+html.boot .boot-layer {
+  animation: boot-failsafe-out 0.01s linear 7s forwards;
+}
+@keyframes boot-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes boot-failsafe-out {
+  to {
+    visibility: hidden;
+  }
+}
+html.booted body > .top,
+html.booted body > footer {
+  animation: boot-rise 0.7s var(--ease) both;
+}
+html.booted .hero__shot {
+  animation: boot-rise 0.8s var(--ease) 0.35s both;
+}
+@keyframes boot-rise {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+/* 起動の 直後: SYSTEM の声が 文節ごとに 打たれ、ONLINE の線が 引かれる（順番 --i は boot.ts が 入れる） */
+html.booted .hero__voice .ph {
+  animation: boot-type 0.3s steps(3, end) both;
+  animation-delay: calc(0.62s + var(--i, 0) * 0.16s);
+}
+html.booted .hero__await {
+  animation-delay: 1.6s;
+}
+@keyframes boot-type {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+html.booted .hero__online-line {
+  transform-origin: 0 50%;
+  animation: boot-draw 0.5s var(--ease) 0.5s both;
+}
+@keyframes boot-draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
 /* 息をする光（紋章の瞳・主役の窓の角）。ごく ゆっくり */
 @keyframes breathe {
   0%,

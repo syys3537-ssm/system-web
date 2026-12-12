@@ -51,7 +51,7 @@ const fontFace = fonts
 ---
 
 <!doctype html>
-<html lang={lang} class="no-js">
+<html lang={lang} class="no-js" data-boot={path === '' ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -92,6 +92,19 @@ const fontFace = fonts
     <script is:inline>
       // no-js の解除は 最速で（窓が 開く前の 一瞬の 見え方を そろえる）
       document.documentElement.classList.replace('no-js', 'js');
+      // 起動の演出（トップだけ。Boot.astro）を 出すか。本文が 一瞬 見えてから 隠れない ように、ここで 決める。
+      // 出さない: 動きを 減らす設定・戻る / 進む・サイトの中からの 移動（言語の切り替え・規約からの 戻り）
+      (function () {
+        try {
+          var d = document.documentElement;
+          if (!d.hasAttribute('data-boot')) return;
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          var nav = performance.getEntriesByType('navigation')[0];
+          if (nav && nav.type === 'back_forward') return;
+          if (document.referrer && new URL(document.referrer).origin === location.origin) return;
+          d.classList.add('boot');
+        } catch (e) {}
+      })();
     </script>
   </head>
   <body>
