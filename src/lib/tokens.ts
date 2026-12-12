@@ -15,6 +15,8 @@ export const COLOR = {
   light: '#E7F5FF',
   muted: '#819AAF',
   caution: '#D9B37A',
+  /** アイコンの「1」の水色。大事な 1 点だけ（global.css の --signal） */
+  signal: '#10C8F5',
 } as const;
 
 export type Rank = 'E' | 'D' | 'C' | 'B' | 'A' | 'S';

@@ -26,6 +26,10 @@ iOS アプリ「LV1 - AI LV UPシステム」（ホーム画面の名前は LV1�
 - アプリと 同じ ARCANE MINIMALISM（`../SYSTEM/docs/DESIGN_PHILOSOPHY.md`）。色は `Theme.swift` と同じ値（`src/styles/global.css` と `src/lib/tokens.ts` の 2 か所）
 - 窓は `Window.astro`（面取り・細線・角の光・タイトルバー）。角を 丸めない。赤を 使わない（注意は 琥珀）。金は S 級だけ。絵文字・グラデーションの塊・汎用カードの 3 列 を 使わない
 - 紋章は `src/lib/emblems.ts`（`Emblems.swift` の 移植）。既存作品の 意匠を 使わない
+- **ロゴは アプリアイコンと 同じ「LV1」**（`Wordmark.astro`。画像は `prepare-assets.sh` が アプリの `BootLogo` から 作る）。見出しの左と ヒーロー・OGP に 置く。SYSTEM の紋章は 語り手の印として 終わりの窓に 残す
+- **水色 `--signal`（`#10C8F5`。アイコンの「1」の色）は 大事な 1 点だけ**: ロゴの 1・ヒーローの `ONLINE` と その線・EXP の線の 先端（アプリの D-206 と 同じ決まり）。見出し・枠・本文・リンクは `aether` の まま。使う所を 足したら ここに 書く
+- 飾りは 絞る（アプリの D-203）: タイトル帯の 中央の菱形は 主役の窓（`primary`）だけ・区切り線は 両端が 消える 1 本の線・背景に 動かない 粒状感（`body::after`。画像を 読み込まない）
+- ヒーローの声の 最後の 1 文字は 点滅する（答えを 待つ印。アプリの 問いの窓と 同じ。動きを減らす設定では 止まる）
 - 動きは 窓が 開く（main.ts + CSS）と 息をする光だけ。`prefers-reduced-motion` と JS なしで 全部 見えること
 
 ## 外部への リクエストを 出さない
@@ -37,5 +41,5 @@ iOS アプリ「LV1 - AI LV UPシステム」（ホーム画面の名前は LV1�
 ## 素材
 
 - 画像は `scripts/prepare-assets.sh` が `../SYSTEM/build/shots/review/` と アイコンから 作る（生成物は コミット）。**`public/media` に 手で 画像を 置かない**
-- 画面の撮影・アイコン・OGP は **仮**（アプリの UI が 公開前に 変わる）
+- 画面の撮影は **仮**（アプリの UI が 公開前に 変わる。2026-12-12 に 撮り直した）。アイコン・ロゴ・OGP は アプリの「LV1」（D-204）
 - `../SYSTEM` は 読むだけ。そこで make / xcodebuild を 走らせない・ファイルを 変えない

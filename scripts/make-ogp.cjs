@@ -1,4 +1,4 @@
-// OGP 画像（1200×630）を 作り直す: scripts/ogp.html に 名前・ひとこと・紋章を 差し込んで 撮り、public/ogp.png に置く（生成物はコミットする）。
+// OGP 画像（1200×630）を 作り直す: scripts/ogp.html に 名前・ひとこと・ランクの紋章を 差し込んで 撮り（ロゴは public/media/wordmark.png）、public/ogp.png に置く（生成物はコミットする）。
 // 名前とひとことは src/lib/site.ts（APP_NAME・TAGLINE）、紋章は ビルドした dist/index.html から 取る（サイトと同じ SVG）。
 // 先に `npm run build` と `npm run fonts` を済ませておく。
 //
@@ -22,14 +22,11 @@ const tagJa = pick(/ja: '([^']*)'/, 'TAGLINE.ja');
 const tagEn = pick(/en: '([^']*)'/, 'TAGLINE.en');
 
 const dist = fs.readFileSync(path.join(root, 'dist/index.html'), 'utf8');
-const emblem = dist.match(/class="hero__emblem[^"]*"[^>]*>(<svg[\s\S]*?<\/svg>)/);
-if (!emblem) throw new Error('dist/index.html に 紋章が 見つかりません（先に npm run build）');
 const ranks = [...dist.matchAll(/class="rung__emblem[^"]*"[^>]*>\s*(<svg[\s\S]*?<\/svg>)/g)].map((m) => m[1]).reverse();
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const html = fs
   .readFileSync(path.join(root, 'scripts/ogp.html'), 'utf8')
-  .replace('<!--EMBLEM-->', emblem[1])
   .replace('<!--APP_NAME-->', esc(appName))
   .replace('<!--TAGLINE_JA-->', esc(tagJa))
   .replace('<!--TAGLINE_EN-->', esc(tagEn))

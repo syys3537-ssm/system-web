@@ -1,8 +1,8 @@
 ---
-/** 画面の上の 1 行（アプリの「— SYSTEM ——— 日付 —」と 同じ構え）。右は 言語の切り替え（同じページの もう片方の言語へ） */
-import { APP_NAME, pageHref, type PagePath } from '../lib/site';
+/** 画面の上の 1 行（アプリの「— SYSTEM ——— 日付 —」と 同じ構え）。左は アイコンと 同じ「LV1」の ロゴ、右は 言語の切り替え（同じページの もう片方の言語へ） */
+import { pageHref, type PagePath } from '../lib/site';
 import { COPY, type Lang } from '../lib/copy';
-import { systemEmblemSvg } from '../lib/emblems';
+import Wordmark from './Wordmark.astro';
 interface Props {
   lang: Lang;
   path?: PagePath;
@@ -16,8 +16,7 @@ const otherHref = pageHref(other, path);
 
 <header class="top wrap">
   <a class="top__home" href={home} aria-label={t.home}>
-    <span class="top__mark" set:html={systemEmblemSvg(40)} />
-    <span class="lbl top__name">{APP_NAME}</span>
+    <Wordmark eager class="top__mark" />
   </a>
   <span class="top__rule" aria-hidden="true"></span>
   <a class="top__lang" href={otherHref} hreflang={other} lang={other} aria-label={t.langAria}>{t.langName}</a>
@@ -35,15 +34,12 @@ const otherHref = pageHref(other, path);
     align-items: center;
     gap: 0.55rem;
     min-height: 44px;
+    min-width: 44px;
     text-decoration: none;
   }
-  .top__mark {
-    width: 26px;
-    height: 26px;
-  }
-  .top__name {
-    color: var(--aether);
-    letter-spacing: 0.32em;
+  .top__home :global(.top__mark) {
+    width: auto;
+    height: 17px;
   }
   .top__rule {
     flex: 1;
