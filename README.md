@@ -55,7 +55,7 @@ AVIF（ffmpeg の libsvtav1）と JPEG の予備。寸法は `src/lib/media.json
 
 | サイトでの用途 | 元（../SYSTEM/build/shots/review/） |
 |---|---|
-| ヒーロー（メインの SYSTEM WINDOW） | `10_main.png` |
+| ヒーロー（メインの SYSTEM WINDOW。観測の知らせを 下げた状態） | `10_main_quiet.png` |
 | 02 鑑定 | `60_intel_question.png` |
 | 03 契約 | `55_v2_contract.png` |
 | 04 試練 | `11_quest.png` |

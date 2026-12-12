@@ -45,7 +45,7 @@ shot() {
 }
 
 TOP="crop=iw:ih-170:0:170"
-shot 10_main          main      "$TOP"                    # ヒーロー: メインの SYSTEM WINDOW
+shot 10_main_quiet    main      "$TOP"                    # ヒーロー: メインの SYSTEM WINDOW（観測の知らせを 下げた状態。-UITestQuiet）
 shot 60_intel_question appraisal "$TOP"                   # 02 鑑定: 問いの窓（答えた窓が 後ろに重なる）
 shot 55_v2_contract   contract  "$TOP"                    # 03 契約: 締結済みの契約（30 日・週の日数・規則）
 shot 11_quest         trial     "$TOP"                    # 04 試練: 試練の詳細（タイマー・達成を報告する）

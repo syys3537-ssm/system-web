@@ -422,7 +422,7 @@ export const COPY: Record<Lang, Copy> = {
               '依頼を確かめ、使いすぎを防ぐために、中継サーバーは次の記録だけを保存します。',
               {
                 list: [
-                  '鍵の ID と、その鍵で確かめるための公開鍵（保存する期間は決めていません）',
+                  '鍵の ID と、その鍵で確かめるための公開鍵（最後に使われてから 400 日で消します）',
                   '鍵の ID ごとの、依頼の日時、機能の名前、処理した量（トークン数）、結果の名前（最長 400 日）',
                 ],
               },
@@ -509,7 +509,7 @@ export const COPY: Record<Lang, Copy> = {
       },
     },
     alt: {
-      main: 'メインの SYSTEM WINDOW。観測できることを知らせる SYSTEM NOTICE、レベル8、称号「挑戦者」、今日の試練3つ（スクワット29回・ヒップリフト22回・プランク58秒）とデイリーボーナス、目標「腕立て伏せを連続30回できるようになる」。',
+      main: 'メインの SYSTEM WINDOW。レベル8、称号「挑戦者」、今日の試練3つ（スクワット29回・ヒップリフト22回・プランク58秒）とデイリーボーナス、目標「腕立て伏せを連続30回できるようになる」と C級の紋章。',
       appraisal:
         '鑑定の問いの窓。「いまの所属に最も近いものを選択してください」と4つの選択肢。答えた問いの窓が後ろに重なっている。',
       contract:
@@ -797,7 +797,7 @@ export const COPY: Record<Lang, Copy> = {
               'To verify requests and prevent overuse, the relay server stores only the following records.',
               {
                 list: [
-                  'The key ID, and the public key used to verify that key (no fixed retention period)',
+                  'The key ID, and the public key used to verify that key (deleted 400 days after it was last used)',
                   'For each key ID: the date and time of each request, the feature name, the amount processed (token counts) and the result name (for up to 400 days)',
                 ],
               },
@@ -884,7 +884,7 @@ export const COPY: Record<Lang, Copy> = {
       },
     },
     alt: {
-      main: 'The main SYSTEM WINDOW (in Japanese): a SYSTEM NOTICE saying an observation is ready, level 8 with the title “Challenger”, three trials for today (29 squats, 22 hip lifts, a 58-second plank) with a daily bonus, and the goal “Do 30 push-ups in a row”.',
+      main: 'The main SYSTEM WINDOW (in Japanese): level 8 with the title “Challenger”, three trials for today (29 squats, 22 hip lifts, a 58-second plank) with a daily bonus, and the goal “Do 30 push-ups in a row” with a rank C emblem.',
       appraisal:
         'An appraisal question window (in Japanese) asking which group you currently belong to, with four choices. Windows for questions already answered are stacked behind it.',
       contract:
