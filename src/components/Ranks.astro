@@ -129,8 +129,9 @@ const rows = RANKS.map((rank, i) => ({ rank, ...r.rows[i]! })).reverse();
     top: -2px;
     width: 3px;
     height: 6px;
-    background: var(--luminous);
-    box-shadow: 0 0 4px var(--aether);
+    /* EXP の線の 先端は 水色（アプリの D-206） */
+    background: var(--signal);
+    box-shadow: 0 0 6px var(--signal);
   }
   /* ランクは 段で 上がる（6 つの 菱形） */
   .meter__steps {

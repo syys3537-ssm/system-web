@@ -19,6 +19,8 @@
   --light: #e7f5ff; /* 主な文字（16.4:1） */
   --muted: #819aaf; /* 補足の文字・小見出し（6.2:1） */
   --caution: #d9b37a; /* 注意。赤の代わり */
+  /* アイコンの「1」の水色。**いま 大事な 1 点だけ**（ロゴの 1・ONLINE と その線・EXP の線の 先端。アプリの D-206）。見出し・枠・本文は aether の まま */
+  --signal: #10c8f5;
 
   /* 書体（3 書体とも SIL OFL・自己ホストのサブセット。@font-face は Base.astro） */
   --font-text: 'SYS Text', 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', 'Noto Sans JP', system-ui,
@@ -74,6 +76,18 @@ body {
     radial-gradient(ellipse 70% 50% at 90% 100%, rgba(14, 34, 60, 0.35), transparent 70%);
   background-attachment: fixed;
   min-height: 100vh;
+}
+
+/* 粒状感（動かない 細かい むら。アプリの 背景と 面に 敷いた Grain と 同じ考え方）。画像を 読み込まず、SVG の 雑音を その場で 描く */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0.055;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* 光の粒（固定の並び。アプリの背景の粒と同じ考え方。読み上げ・操作の対象外） */
@@ -377,8 +391,9 @@ body:lang(en) {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
-/* 線の中央の 節（PanelDivider と同じ 菱形） */
+/* 線の中央の 節（菱形）。**主役の窓だけ**（アプリの D-203: 飾りを 絞る） */
 .win__node {
+  display: none;
   position: absolute;
   left: 50%;
   bottom: -3px;
@@ -390,28 +405,18 @@ body:lang(en) {
   transform: rotate(45deg);
   z-index: 1;
 }
+.win--primary .win__node {
+  display: block;
+}
 .win__body {
   padding: clamp(1.25rem, 4vw, 2rem) clamp(1.1rem, 4vw, 2rem) clamp(1.4rem, 4vw, 2.1rem);
 }
 
-/* 節の区切り（細い線 + 中央の 菱形） */
+/* 節の区切り（両端が 消える 1 本の線。菱形は 付けない。アプリの D-203） */
 .divider {
-  position: relative;
   height: 1px;
   margin-block: 1.5rem;
-  background: linear-gradient(90deg, transparent, var(--frame) 10%, var(--frame) 90%, transparent);
-}
-.divider::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: -3px;
-  width: 7px;
-  height: 7px;
-  margin-left: -3.5px;
-  background: var(--panel);
-  border: 1px solid var(--frame);
-  transform: rotate(45deg);
+  background: linear-gradient(90deg, transparent, var(--frame) 18%, var(--frame) 82%, transparent);
 }
 
 /* ---------- 窓が 開く（1 本の線から 縦に開き、中身が 遅れて 現れる）----------

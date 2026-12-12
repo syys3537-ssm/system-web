@@ -63,6 +63,7 @@ AVIF（ffmpeg の libsvtav1）と JPEG の予備。寸法は `src/lib/media.json
 | ランクの道のり | `51_v2_roadmap.png` |
 | ウィジェット | `40_widgets.png` |
 | favicon・apple-touch-icon・アイコン | `../SYSTEM/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png` |
+| 「LV1」の ロゴ（見出し・ヒーロー・OGP。`media/wordmark.png`） | `../SYSTEM/App/Assets.xcassets/BootLogo.imageset/BootLogo.png` |
 
 **画面の撮影・アイコンは 仮のもの**。アプリの UI は 公開前に 変わる。アプリ側で 撮り直したら `npm run assets` を 回して コミットする
 （撮影の置き場を 変えるときは `SHOTS_DIR=... npm run assets`）。画面を 差し替えたら `src/lib/copy.ts` の `alt`（代替テキスト）も 中身に 合わせる。

@@ -48,7 +48,7 @@ export const OPERATOR_NAME = 'Susumu Yamane';
 export const CONTACT_EMAIL = 'ayu3.app@gmail.com';
 
 /** 規約・ポリシー・サポートの 最終更新日（文面を 変えたら ここを 替える） */
-export const LEGAL_UPDATED = '2026-12-11';
+export const LEGAL_UPDATED = '2026-12-12';
 
 /** プライバシーポリシーから 案内する 外部の方針（ふつうの リンク。ページが 読み込むものではない） */
 export const OPENAI_POLICIES_URL = 'https://openai.com/policies/';

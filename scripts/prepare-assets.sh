@@ -4,7 +4,7 @@
 # Web 用の画像（AVIF + JPEG の予備）とアイコンを public/ に作り、寸法を src/lib/media.json に書く。
 # 生成物はコミットする（ビルドに ffmpeg を要求しないため）。
 #
-# **画面の撮影もアイコンも 仮のもの**（アプリは公開前で、UI はまだ変わる）。
+# **画面の撮影は 仮のもの**（アプリは公開前で、UI はまだ変わる）。アイコンと ロゴは アプリの「LV1」（D-204）。
 # アプリ側で `make shots` などで撮り直したら、この script を もう一度回せば 差し替わる（何度回しても同じ結果）。
 #
 # 必要: ffmpeg（libsvtav1 入り。AVIF を作る）・sips（macOS 標準。寸法を読む）
@@ -20,6 +20,8 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APP="$(cd "$ROOT/../SYSTEM" && pwd)"
 SHOTS="${SHOTS_DIR:-$APP/build/shots/review}"
 ICON="$APP/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
+# 「LV1」の ロゴ（起動の窓の ロゴ。ダークの アイコンから 文字を 切り出した 透過の画像。945×373）
+LOGO="$APP/App/Assets.xcassets/BootLogo.imageset/BootLogo.png"
 OUT="$ROOT/public/media"
 PUB="$ROOT/public"
 TMP="$(mktemp -d)"
@@ -29,6 +31,8 @@ mkdir -p "$OUT"
 export SVT_LOG=1 # 符号器の情報表示を 黙らせる（エラーだけ）
 FF=(ffmpeg -y -hide_banner -loglevel error)
 WIDTH=720 # 表示幅（最大 約 360px）の 2 倍
+# アイコンの元の画像は EXIF（解像度・寸法）を 持つ。ffmpeg は それを PNG の中へ 写すので、フレームの 付随情報ごと 落とす
+CLEAN="sidedata=mode=delete"
 
 # $1=元の名前（拡張子なし） $2=サイトでの名前 $3=切り抜き（ffmpeg の crop=w:h:x:y）
 # 上端の 170px（状態バー: 時刻・電波・電池）は 全部の画面で落とす。端末の枠は 付けない
@@ -49,11 +53,13 @@ shot 21_rankup        rankup    "crop=iw:1260:0:700"      # 06 昇格: ランク
 shot 51_v2_roadmap    roadmap   "$TOP"                    # ランク: RANK ROADMAP
 shot 40_widgets       widgets   "$TOP"                    # ウィジェット（ホーム画面）
 
-# ---- アイコン（仮。アプリのアイコンが決まったら 回し直す）----
-"${FF[@]}" -i "$ICON" -vf "scale=64:64:flags=lanczos" -map_metadata -1 "$PUB/favicon.png"
-"${FF[@]}" -i "$ICON" -vf "scale=180:180:flags=lanczos" -map_metadata -1 "$PUB/apple-touch-icon.png"
-"${FF[@]}" -i "$ICON" -vf "scale=512:512:flags=lanczos" -map_metadata -1 "$OUT/app-icon-512.png"
-"${FF[@]}" -i "$ICON" -vf "scale=192:192:flags=lanczos" -map_metadata -1 "$OUT/app-icon-192.png"
+# ---- アイコンと ロゴ（アプリの アイコン「LV1」。D-204）----
+# ロゴは 透過の PNG の まま 縮める（見出しで 約 176px・その 2 倍強。寸法 480×190 は Wordmark.astro と OGP の型紙が 前提に している）
+"${FF[@]}" -i "$LOGO" -vf "scale=480:190:flags=lanczos,$CLEAN" -map_metadata -1 -frames:v 1 "$OUT/wordmark.png"
+"${FF[@]}" -i "$ICON" -vf "scale=64:64:flags=lanczos,$CLEAN" -map_metadata -1 "$PUB/favicon.png"
+"${FF[@]}" -i "$ICON" -vf "scale=180:180:flags=lanczos,$CLEAN" -map_metadata -1 "$PUB/apple-touch-icon.png"
+"${FF[@]}" -i "$ICON" -vf "scale=512:512:flags=lanczos,$CLEAN" -map_metadata -1 "$OUT/app-icon-512.png"
+"${FF[@]}" -i "$ICON" -vf "scale=192:192:flags=lanczos,$CLEAN" -map_metadata -1 "$OUT/app-icon-192.png"
 
 # ---- 寸法の表（<img> の width/height に使う = 読み込み中に 段がずれない）----
 {

@@ -376,7 +376,7 @@ export const COPY: Record<Lang, Copy> = {
               {
                 list: [
                   'アカウントの登録はありません。',
-                  '運営者は、あなたの名前・メールアドレス・端末の識別子を集めません。',
+                  '運営者は、あなたの名前・メールアドレス・連絡先・広告用の識別子を集めません。',
                   '広告、利用状況の解析（アナリティクス）の SDK、追跡（トラッキング）、そのほかの第三者の SDK は使っていません。',
                 ],
               },
@@ -411,14 +411,22 @@ export const COPY: Record<Lang, Copy> = {
                   'OpenAI：練習メニューを作るために、同じ種類の内容（目標の文、鑑定の答え、それらをもとにした計画の要約）を、運営者の中継サーバーを通して OpenAI の API に送ります。',
                 ],
               },
-              '入力した金額・体重・体脂肪の値は送りません。送る内容に、名前・連絡先・端末の識別子は付けません。',
+              '入力した金額・体重・体脂肪の値は送りません。送る内容に、名前・連絡先は付けません。',
             ],
           },
           {
             heading: '中継サーバー',
             blocks: [
-              '中継サーバーは、依頼と応答の内容を保存せず、ログにも書きません。ログに残すのは、版、件数、処理にかかった時間、エラーの名前だけです。',
-              '中継サーバーは、Apple の App Attest を使って、依頼が正規の本アプリから届いたものであることを確かめます。',
+              '中継サーバーは、依頼と応答の内容を保存せず、ログにも書きません。',
+              '中継サーバーは、Apple の App Attest を使って、依頼が正規の本アプリから届いたものであることを確かめます。このために、インストールごとに作られる鍵の ID が依頼に付きます。この ID は、名前や連絡先とは結び付きません。アプリを入れ直すと、新しいものに変わります。',
+              '依頼を確かめ、使いすぎを防ぐために、中継サーバーは次の記録だけを保存します。',
+              {
+                list: [
+                  '鍵の ID と、その鍵で確かめるための公開鍵（保存する期間は決めていません）',
+                  '鍵の ID ごとの、依頼の日時、機能の名前、処理した量（トークン数）、結果の名前（最長 400 日）',
+                ],
+              },
+              'IP アドレスは保存しません。短い時間の回数を数えるために、メモリの中で一時的に使うだけです。',
             ],
           },
           {
@@ -438,6 +446,7 @@ export const COPY: Record<Lang, Copy> = {
             heading: '購入',
             blocks: [
               'LV1 PRO（サブスクリプション）を提供する場合、購入の手続きは Apple が行います。運営者は、カード番号などの支払いの情報を受け取りません。加入の状態は、端末の中から Apple に確かめます。',
+              'LV1 PRO に加入していて、外部の AI に送ることを選んでいる場合、利用の上限を分けるために、Apple が署名した購入の証明（商品、期限、購入した国や地域などを含みます。名前や Apple アカウントは含みません）を、依頼と一緒に中継サーバーへ送ります。中継サーバーは、証明そのものを保存せず、取引の ID から作った照合用の値だけを、最長 400 日保存します。',
             ],
           },
           {
@@ -500,17 +509,17 @@ export const COPY: Record<Lang, Copy> = {
       },
     },
     alt: {
-      main: 'メインの SYSTEM WINDOW。レベル9、称号「挑戦者」、今日の試練3つ（腕立て伏せ17回・プランク58秒・ストレッチ7分）、目標「腕立て伏せを連続30回できるようになる」と C級の紋章。',
+      main: 'メインの SYSTEM WINDOW。観測できることを知らせる SYSTEM NOTICE、レベル8、称号「挑戦者」、今日の試練3つ（スクワット29回・ヒップリフト22回・プランク58秒）とデイリーボーナス、目標「腕立て伏せを連続30回できるようになる」。',
       appraisal:
         '鑑定の問いの窓。「いまの所属に最も近いものを選択してください」と4つの選択肢。答えた問いの窓が後ろに重なっている。',
       contract:
-        '締結済みの契約の窓。目標「腕立て伏せを連続30回できるようになる」、E級からD級へ、30日間・週4日・1日6分。規則として、締結後30日間は内容を変更できないこと、休止・中止はいつでも理由なしでできること、未達成でもEXPとレベルは失われないことが書かれている。',
-      trial: '試練の詳細の窓。「ストレッチ 7分」、やり方の説明、7分のタイマー、「達成を報告する」ボタン。',
+        '締結済みの契約の窓。目標「腕立て伏せを連続30回できるようになる」、E級からD級へ、30日間・週4日・1日6分。試練は「膝つき腕立て伏せ」と「1週間を振り返る」。規則として、締結後30日間は内容を変更できないこと、休止・中止はいつでも理由なしでできること、未達成でもEXPとレベルは失われないことが書かれている。',
+      trial: '試練の詳細の窓。「プランク 58秒」、やり方と注意の説明、58秒のタイマー、「達成を報告する」ボタン。',
       rankup: 'ランクアップの演出。紫の B級の紋章と「明確な能力・成果の向上」の文字。',
       roadmap:
-        'RANK ROADMAP の窓。S級からE級まで6段の条件が、続けてできる腕立て伏せの回数で並び、いまはD級。',
+        'RANK ROADMAP の窓。S級からE級まで6段の条件が、続けてできる腕立て伏せの回数で並び、いまはD級、次はC級。',
       widgets:
-        'ホーム画面のウィジェット。小（STATUS と NEXT QUEST の達成ボタン）、中（今日の試練2つ）、大（レベルと今日の試練3つ）。',
+        'ホーム画面のウィジェット。小（レベル8の STATUS と、NEXT QUEST の達成ボタン）、中（レベルと今日の試練2つ）、大（レベルと今日の試練3つ）。',
     },
   },
 
@@ -742,7 +751,7 @@ export const COPY: Record<Lang, Copy> = {
               {
                 list: [
                   'There is no account and no sign-up.',
-                  'The Operator does not collect your name, email address or device identifiers.',
+                  'The Operator does not collect your name, email address, contact details or advertising identifiers.',
                   'There are no ads, no analytics SDKs, no tracking, and no other third-party SDKs.',
                 ],
               },
@@ -777,14 +786,22 @@ export const COPY: Record<Lang, Copy> = {
                   'OpenAI: to build your practice menu, the App sends the same kind of content (your goal text, appraisal answers and a summary of the plan based on them) through the Operator’s relay server to OpenAI’s API.',
                 ],
               },
-              'Amounts of money, body weight and body-fat values you entered are not sent. No name, contact details or device identifier is attached to what is sent.',
+              'Amounts of money, body weight and body-fat values you entered are not sent. No name or contact details are attached to what is sent.',
             ],
           },
           {
             heading: 'The relay server',
             blocks: [
-              'The relay server does not store the content of requests or responses, and does not write it to its logs. It logs only the version, counts, duration and error names.',
-              'The relay server uses Apple’s App Attest to verify that each request comes from a genuine copy of the App.',
+              'The relay server does not store the content of requests or responses, and does not write it to its logs.',
+              'The relay server uses Apple’s App Attest to verify that each request comes from a genuine copy of the App. For this, the ID of a key created for each installation is attached to requests. This ID is not linked to your name or contact details, and it changes if you reinstall the App.',
+              'To verify requests and prevent overuse, the relay server stores only the following records.',
+              {
+                list: [
+                  'The key ID, and the public key used to verify that key (no fixed retention period)',
+                  'For each key ID: the date and time of each request, the feature name, the amount processed (token counts) and the result name (for up to 400 days)',
+                ],
+              },
+              'IP addresses are not stored. They are used only temporarily, in memory, to count requests over a short period.',
             ],
           },
           {
@@ -804,6 +821,7 @@ export const COPY: Record<Lang, Copy> = {
             heading: 'Purchases',
             blocks: [
               'If LV1 PRO (a subscription) is offered, purchases are processed by Apple. The Operator does not receive your payment card information. The App checks your subscription status with Apple from your device.',
+              'If you subscribe to LV1 PRO and have chosen to send data to the external AI, the App sends a proof of purchase signed by Apple (including the product, its expiry and the country or region of purchase, but not your name or Apple Account) to the relay server with each request, so that usage limits can be set by plan. The relay server does not store the proof itself. It stores only a matching value derived from the transaction ID, for up to 400 days.',
             ],
           },
           {
@@ -866,17 +884,17 @@ export const COPY: Record<Lang, Copy> = {
       },
     },
     alt: {
-      main: 'The main SYSTEM WINDOW (in Japanese): level 9 with the title “Challenger”, three trials for today (17 push-ups, a 58-second plank, 7 minutes of stretching), and the goal “Do 30 push-ups in a row” with a rank C emblem.',
+      main: 'The main SYSTEM WINDOW (in Japanese): a SYSTEM NOTICE saying an observation is ready, level 8 with the title “Challenger”, three trials for today (29 squats, 22 hip lifts, a 58-second plank) with a daily bonus, and the goal “Do 30 push-ups in a row”.',
       appraisal:
         'An appraisal question window (in Japanese) asking which group you currently belong to, with four choices. Windows for questions already answered are stacked behind it.',
       contract:
-        'A sealed contract window (in Japanese): the goal “Do 30 push-ups in a row”, rank E to D, 30 days, 4 days a week, 6 minutes a day. Its rules: the contract can’t be changed for 30 days once sealed, you can pause or end it any time without a reason, and missed trials never cost EXP or levels.',
-      trial: 'A trial detail window (in Japanese): “Stretch, 7 minutes”, how to do it, a 7-minute timer and a “Report done” button.',
+        'A sealed contract window (in Japanese): the goal “Do 30 push-ups in a row”, rank E to D, 30 days, 4 days a week, 6 minutes a day. Its trials are knee push-ups and a weekly review. Its rules: the contract can’t be changed for 30 days once sealed, you can pause or end it any time without a reason, and missed trials never cost EXP or levels.',
+      trial: 'A trial detail window (in Japanese): “Plank, 58 seconds”, how to do it and what to watch for, a 58-second timer and a “Report done” button.',
       rankup: 'The rank-up moment: a violet rank B emblem and the words “Clear progress in ability and results” (in Japanese).',
       roadmap:
-        'The RANK ROADMAP window (in Japanese): six steps from S down to E, each set as a number of push-ups in a row. The current rank is D.',
+        'The RANK ROADMAP window (in Japanese): six steps from S down to E, each set as a number of push-ups in a row. The current rank is D and the next is C.',
       widgets:
-        'Home Screen widgets (in Japanese): small ones for status and the next trial with a Done button, a medium one with two trials, and a large one with the level and three trials.',
+        'Home Screen widgets (in Japanese): small ones for status (level 8) and the next trial with a Done button, a medium one with the level and two trials, and a large one with the level and three trials.',
     },
   },
 };

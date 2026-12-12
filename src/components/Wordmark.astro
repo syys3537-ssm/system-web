@@ -1,0 +1,23 @@
+---
+/**
+ * 「LV1」の ロゴ（アプリアイコンと 起動の窓の ロゴと 同じ絵。白い 斜めの LV + 水色の 1）。
+ * 画像は `scripts/prepare-assets.sh` が アプリの `BootLogo` から 作る（寸法は そこで 決まる 480×190）。
+ * 絵が 名前そのものなので、代替テキストは アプリの名前。
+ */
+import { APP_NAME, withBase } from '../lib/site';
+interface Props {
+  eager?: boolean;
+  class?: string;
+}
+const { eager = false, class: cls = '' } = Astro.props;
+---
+
+<img
+  class:list={['wordmark', cls]}
+  src={withBase('media/wordmark.png')}
+  width="480"
+  height="190"
+  alt={APP_NAME}
+  loading={eager ? 'eager' : 'lazy'}
+  decoding="async"
+/>
