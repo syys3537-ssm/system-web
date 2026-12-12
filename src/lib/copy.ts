@@ -439,6 +439,7 @@ export const COPY: Record<Lang, Copy> = {
             heading: 'Apple と OpenAI での扱い',
             blocks: [
               '送られた情報が Apple と OpenAI の側でどう扱われるかは、それぞれの方針に従います。',
+              'OpenAI の公開している説明によると、API に送られた内容は、不正利用を監視するために最長 30 日間 OpenAI に保持されることがあり、OpenAI のモデルの学習には使われません（2026 年 12 月に確認）。運営者は、OpenAI に内容を保存させる設定を使っていません。',
               { list: ['{openai}', '{apple}'] },
             ],
           },
@@ -460,7 +461,7 @@ export const COPY: Record<Lang, Copy> = {
             blocks: [
               '未成年の方は、保護者の方と一緒にこのポリシーを読み、同意を得たうえで使ってください。',
               'アプリは、鑑定の中で年代（小学生、中学生、高校生など）を確かめます。生年月日や名前は聞きません。',
-              '年代が小学生または中学生のとき、および年代が分からないときは、外部の AI に送ることを選んでいても、目標と答えを OpenAI には送りません。この場合、練習メニューは Apple の AI だけで作ります。',
+              '年代が未成年（小学生・中学生・高校生）のとき、および年代が分からないときは、外部の AI に送ることを選んでいても、目標と答えを OpenAI には送りません。この場合、練習メニューは Apple の AI だけで作ります。',
               '保護者の方で、お子さまの利用についてご質問があるときは、サポートのページの連絡先までお知らせください。',
             ],
           },
@@ -820,6 +821,7 @@ export const COPY: Record<Lang, Copy> = {
             heading: 'How Apple and OpenAI handle data',
             blocks: [
               'How the information is handled on Apple’s and OpenAI’s side is governed by their own policies.',
+              'According to OpenAI’s published documentation, content sent to its API may be retained by OpenAI for up to 30 days to monitor for abuse, and is not used to train OpenAI’s models (checked in December 2026). The Operator does not use the setting that asks OpenAI to store the content.',
               { list: ['{openai}', '{apple}'] },
             ],
           },
@@ -841,7 +843,7 @@ export const COPY: Record<Lang, Copy> = {
             blocks: [
               'If you are a minor, please read this policy with a parent or guardian and use the App with their consent.',
               'During the appraisal the App asks for an age group (elementary school, middle school, high school and so on). It does not ask for a date of birth or a name.',
-              'When the age group is elementary or middle school, or is not known, the goal and answers are not sent to OpenAI, even if sending to the external AI has been chosen. In that case practice plans are built with Apple\'s AI only.',
+              'When the age group is under 18 (elementary, middle or high school age), or is not known, the goal and answers are not sent to OpenAI, even if sending to the external AI has been chosen. In that case practice plans are built with Apple\'s AI only.',
               'Parents and guardians who have questions about a child\'s use can reach us through the contact on the Support page.',
             ],
           },
