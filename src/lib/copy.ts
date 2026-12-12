@@ -450,8 +450,13 @@ export const COPY: Record<Lang, Copy> = {
             ],
           },
           {
-            heading: '13 歳未満の方について',
-            blocks: ['本アプリは、13 歳未満の方を対象としていません。'],
+            heading: '未成年の方について',
+            blocks: [
+              '未成年の方は、保護者の方と一緒にこのポリシーを読み、同意を得たうえで使ってください。',
+              'アプリは、鑑定の中で年代（小学生、中学生、高校生など）を確かめます。生年月日や名前は聞きません。',
+              '年代が小学生または中学生のとき、および年代が分からないときは、外部の AI に送ることを選んでいても、目標と答えを OpenAI には送りません。この場合、練習メニューは Apple の AI だけで作ります。',
+              '保護者の方で、お子さまの利用についてご質問があるときは、サポートのページの連絡先までお知らせください。',
+            ],
           },
           {
             heading: 'このポリシーの変更',
@@ -825,8 +830,13 @@ export const COPY: Record<Lang, Copy> = {
             ],
           },
           {
-            heading: 'Children under 13',
-            blocks: ['The App is not directed at children under 13.'],
+            heading: 'Minors',
+            blocks: [
+              'If you are a minor, please read this policy with a parent or guardian and use the App with their consent.',
+              'During the appraisal the App asks for an age group (elementary school, middle school, high school and so on). It does not ask for a date of birth or a name.',
+              'When the age group is elementary or middle school, or is not known, the goal and answers are not sent to OpenAI, even if sending to the external AI has been chosen. In that case practice plans are built with Apple\'s AI only.',
+              'Parents and guardians who have questions about a child\'s use can reach us through the contact on the Support page.',
+            ],
           },
           {
             heading: 'Changes to this policy',
