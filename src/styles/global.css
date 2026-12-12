@@ -464,10 +464,10 @@ html.boot .boot-layer {
 }
 html.booted body > .top,
 html.booted body > footer {
-  animation: boot-rise 0.7s var(--ease) both;
+  animation: boot-rise 0.7s var(--ease) backwards;
 }
 html.booted .hero__shot {
-  animation: boot-rise 0.8s var(--ease) 0.35s both;
+  animation: boot-rise 0.8s var(--ease) 0.35s backwards;
 }
 @keyframes boot-rise {
   from {
@@ -476,8 +476,10 @@ html.booted .hero__shot {
   }
 }
 /* 起動の 直後: SYSTEM の声が 文節ごとに 打たれ、ONLINE の線が 引かれる（順番 --i は boot.ts が 入れる） */
+/* 終わった後に 何も 残さない（backwards = 始まる前だけ 効く）。切り抜き（clip-path）は 使わない:
+   Safari で 最後の コマが 描き直されず、文節が 欠けた まま 残った（2026-12-12 実機の 報告） */
 html.booted .hero__voice .ph {
-  animation: boot-type 0.3s steps(3, end) both;
+  animation: boot-type 0.26s steps(3, end) backwards;
   animation-delay: calc(0.62s + var(--i, 0) * 0.16s);
 }
 html.booted .hero__await {
@@ -486,16 +488,11 @@ html.booted .hero__await {
 @keyframes boot-type {
   from {
     opacity: 0;
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
   }
 }
 html.booted .hero__online-line {
   transform-origin: 0 50%;
-  animation: boot-draw 0.5s var(--ease) 0.5s both;
+  animation: boot-draw 0.5s var(--ease) 0.5s backwards;
 }
 @keyframes boot-draw {
   from {
