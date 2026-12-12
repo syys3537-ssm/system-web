@@ -73,6 +73,11 @@ export interface Copy {
     get: string;
     getNote: string;
   };
+  /** 起動の演出（Boot.astro）。立ち上がる 順の 行（アプリの 窓の 名前。英字の ラベルなので 両方の言語で 同じ）と、飛ばす 合図 */
+  boot: {
+    lines: [string, string, string, string];
+    skip: string;
+  };
   hero: {
     voice: Phrases[];
     plain: string;
@@ -167,6 +172,7 @@ export const COPY: Record<Lang, Copy> = {
       get: 'App Store で見る',
       getNote: 'iPhone 向け',
     },
+    boot: { lines: ['STATUS', 'APPRAISAL', 'CONTRACT', 'DAILY QUEST'], skip: 'TAP TO SKIP' },
     hero: {
       voice: [['システムを', '起動します。'], ['あなたは、', '成長を望みますか？']],
       plain: '目標をひとつ宣言すると、あなたに合わせた30日の契約と、毎日の試練が届きます。',
@@ -543,6 +549,7 @@ export const COPY: Record<Lang, Copy> = {
       get: 'View on the App Store',
       getNote: 'For iPhone',
     },
+    boot: { lines: ['STATUS', 'APPRAISAL', 'CONTRACT', 'DAILY QUEST'], skip: 'TAP TO SKIP' },
     hero: {
       voice: [['SYSTEM online.'], ['Do you wish', 'to grow?']],
       plain: 'Declare one real goal. You get a 30-day contract built around you, and a trial for every day.',
