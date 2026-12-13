@@ -84,7 +84,8 @@ export interface Copy {
     platform: string;
     shotCaption: string;
     /** 最初の画面の 動画（起動 → 宣言 → 鑑定 → 試練の生成。D-241） */
-    demo: { alt: string; pause: string; play: string; caption: string };
+    /** steps: 動画の 3 場面の 説明（App Store の 動画と 同じ文。アプリの scripts/store/compose_preview.py の COPY と そろえる） */
+    demo: { alt: string; pause: string; play: string; caption: string; steps: { head: Phrases; sub: Phrases }[] };
   };
   flow: {
     heading: Phrases;
@@ -185,6 +186,14 @@ export const COPY: Record<Lang, Copy> = {
         pause: '動画を止める',
         play: '動画を再生する',
         caption: '開発中の画面の録画',
+        steps: [
+          { head: ['システムが、', 'あなたに問う。'], sub: ['『成長を望みますか？』', 'すべては、', 'ここから始まる。'] },
+          {
+            head: ['目標を宣言すれば、', '試練が届く。'],
+            sub: ['いくつかの問いに', '答えるだけ。', 'AIが、', 'あなた専用の', '毎日のメニューを', '組み立てる。'],
+          },
+          { head: ['現実で、', 'レベルを上げろ。'], sub: ['試練をこなして', 'EXPを積み、', '30日ごとの査定で', '昇格を目指す。'] },
+        ],
       },
     },
     flow: {
@@ -570,6 +579,17 @@ export const COPY: Record<Lang, Copy> = {
         pause: 'Pause video',
         play: 'Play video',
         caption: 'Recorded from the current build',
+        steps: [
+          { head: ['One question', 'starts it all.'], sub: ['The SYSTEM asks:', '“Do you seek growth?”'] },
+          {
+            head: ['Declare a Goal.', 'Receive your Trials.'],
+            sub: ['Answer a few questions,', 'and AI builds', 'a daily plan', 'made just for you.'],
+          },
+          {
+            head: ['Level up', 'in real life.'],
+            sub: ['Clear Trials', 'to earn EXP.', 'Aim for Promotion', 'at each 30-day Assessment.'],
+          },
+        ],
       },
     },
     flow: {

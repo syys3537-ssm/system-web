@@ -6,24 +6,43 @@
  * - 先に 静止画（最後の画面 = 試練の一覧）を 置き、再生が 始まってから 動画に 替える。
  *   動きを 減らす設定・JavaScript の 無い環境・再生できない環境では 静止画の まま（読み込みも しない）
  * - 音なし・くり返し。画面の外では 止め、入ったら 続きから。止める / 再生する ボタンを 置く（自動で 5 秒を 超えて 動く物は 止められること）
+ * - 動画の 上に 3 場面の 説明（App Store の 動画と 同じ文）。文字は 動画に 焼かず HTML で 置く（読み上げ・翻訳・検索に 載る）。
+ *   JS が あれば 3 つを 同じ場所に 重ね、再生の 位置（demo.json の scenes）に 合わせて 今の 場面だけ 見せる
+ *   （高さは いちばん 長い文で 決まるので、切り替えで 動画が 動かない）。再生前・動きを 減らす設定では 静止画と 同じ 03。
+ *   JS が 無ければ 3 つを 並べる。
+ *   文は 文節の 配列（Phrased）。Safari は word-break: auto-phrase に 対応しないので、語の 途中で 折り返さないよう 区切りを 持つ
  */
 import demo from '../lib/demo.json';
 import { withBase } from '../lib/site';
-import type { Lang } from '../lib/copy';
+import Phrased from './Phrased.astro';
+import type { Lang, Phrases } from '../lib/copy';
 
 interface Props {
   lang: Lang;
   alt: string;
   pause: string;
   play: string;
+  steps: { head: Phrases; sub: Phrases }[];
   max?: string;
   class?: string;
 }
-const { lang, alt, pause, play, max = '21rem', class: cls = '' } = Astro.props;
+const { lang, alt, pause, play, steps, max = '21rem', class: cls = '' } = Astro.props;
 const [w, h] = demo.demo as [number, number];
+const scenes = (demo.scenes as Record<Lang, number[]>)[lang];
 ---
 
-<figure class:list={['demo', cls]} style={`--max:${max}`} data-demo>
+<figure class:list={['demo', cls]} style={`--max:${max}`} data-demo data-scenes={JSON.stringify(scenes)}>
+  <ol class="demo__steps">
+    {
+      steps.map((step, i) => (
+        <li class:list={['demo__step', i === steps.length - 1 && 'is-current']}>
+          <span class="demo__num num">{String(i + 1).padStart(2, '0')}</span>
+          <p class="demo__head"><Phrased phrases={step.head} lang={lang} /></p>
+          <p class="demo__sub"><Phrased phrases={step.sub} lang={lang} /></p>
+        </li>
+      ))
+    }
+  </ol>
   <div class="demo__screen">
     <picture>
       <source srcset={withBase(`media/demo-${lang}.avif`)} type="image/avif" />
@@ -50,6 +69,17 @@ const [w, h] = demo.demo as [number, number];
     const video = root.querySelector('video')!;
     const toggle = root.querySelector<HTMLButtonElement>('.demo__toggle')!;
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const items = [...root.querySelectorAll<HTMLElement>('.demo__step')];
+    const scenes: number[] = JSON.parse(root.dataset.scenes ?? '[]');
+    // 再生の 位置で 今の 場面を 決める（scenes は 各場面の 始まりの 秒）
+    const mark = () => {
+      let at = 0;
+      scenes.forEach((s, i) => {
+        if (video.currentTime >= s) at = i;
+      });
+      items.forEach((item, i) => item.classList.toggle('is-current', i === at));
+    };
+    video.addEventListener('timeupdate', mark);
     // 本人が 止めたら、画面に 入り直しても 動かさない
     let stopped = false;
     let visible = false;
@@ -73,6 +103,7 @@ const [w, h] = demo.demo as [number, number];
 
     video.addEventListener('playing', () => {
       root.classList.add('is-playing');
+      mark();
       toggle.hidden = false;
       label();
     });
@@ -162,6 +193,59 @@ const [w, h] = demo.demo as [number, number];
   }
   .demo.is-playing .demo__video {
     opacity: 1;
+  }
+  /* 説明（3 場面）。JS が 無ければ 並べる */
+  .demo__steps {
+    width: 100%;
+    margin: 0 0 1.1rem;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 1rem;
+  }
+  .demo__step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.75rem;
+    row-gap: 0.3rem;
+    align-items: baseline;
+    /* 重ねたとき 短い文の 行が 間延びしない（高さは いちばん 長い文で 決まる） */
+    align-content: start;
+  }
+  .demo__num {
+    grid-row: 1;
+    color: var(--aether);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+  .demo__head {
+    grid-row: 1;
+    margin: 0;
+    color: var(--light);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+  .demo__sub {
+    grid-column: 2;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+  /* JS が あれば 同じ場所に 重ね、今の 場面だけ 見せる（高さは いちばん 長い文で 決まる） */
+  :global(html.js) .demo__step {
+    grid-area: 1 / 1;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+  :global(html.js) .demo__step.is-current {
+    opacity: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html.js) .demo__step {
+      transition: none;
+    }
   }
   .demo__toggle {
     margin-top: 0.6rem;
