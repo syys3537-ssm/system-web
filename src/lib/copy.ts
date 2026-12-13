@@ -413,8 +413,9 @@ export const COPY: Record<Lang, Copy> = {
             blocks: [
               {
                 list: [
-                  'Apple の Private Cloud Compute：鑑定の問いと計画を作るために、目標の文と鑑定の答え（年代・経験・使える時間・道具・場所・体の制約）を送ります。',
-                  'OpenAI：練習メニューを作るために、同じ種類の内容（目標の文、鑑定の答え、それらをもとにした計画の要約）を、運営者の中継サーバーを通して OpenAI の API に送ります。',
+                  'Apple の Private Cloud Compute（鑑定・試練の作成）：目標の文と鑑定の答え（年代・経験・使える時間・道具・場所・体の制約）、ほかの契約の曜日ごとの時間を送ります。',
+                  'Apple の Private Cloud Compute（成長の観測・契約の更新）：試練ごとの達成の回数、未達成の多い曜日、測定の結果、観測で答えた負荷・続けにくい理由・痛みの申告、前回の観測のコメント、習得した技能などの成長の記録を送ります。金額や体の数値の測定は、値を送らず、基準からの変化の割合だけを送ります。',
+                  'OpenAI（練習メニューの作成）：目標の文、鑑定の答え、それらをもとにした計画の要約、ほかの契約の曜日ごとの時間を、運営者の中継サーバーを通して OpenAI の API に送ります。30 日の契約を更新するときは、前の 30 日の試練ごとの達成の回数と量、記録から分かる習得した技能、次の重点も送ります。測定の結果と観測の答えは OpenAI には送りません。',
                 ],
               },
               '入力した金額・体重・体脂肪の値は送りません。送る内容に、名前・連絡先は付けません。',
@@ -795,8 +796,9 @@ export const COPY: Record<Lang, Copy> = {
             blocks: [
               {
                 list: [
-                  'Apple’s Private Cloud Compute: to generate appraisal questions and your plan, the App sends your goal text and appraisal answers (age range, experience, available time, equipment, place and physical constraints).',
-                  'OpenAI: to build your practice menu, the App sends the same kind of content (your goal text, appraisal answers and a summary of the plan based on them) through the Operator’s relay server to OpenAI’s API.',
+                  'Apple’s Private Cloud Compute (appraisal and building trials): your goal text and appraisal answers (age range, experience, available time, equipment, place and physical constraints), and the minutes per weekday of your other contracts.',
+                  'Apple’s Private Cloud Compute (growth observations and contract renewal): completions per trial, the weekdays with most misses, measurement results, the load, obstacles and pain you report in observations, comments from the previous observation, and your growth record such as skills acquired. For measurements of money or body values, only the percentage change from your baseline is sent, not the values.',
+                  'OpenAI (building practice menus): your goal text, appraisal answers, a summary of the plan based on them, and the minutes per weekday of your other contracts, sent through the Operator’s relay server to OpenAI’s API. When a 30-day contract is renewed, the completions and amounts per trial over the previous 30 days, skills acquired according to your records, and the next focus are also sent. Measurement results and observation answers are never sent to OpenAI.',
                 ],
               },
               'Amounts of money, body weight and body-fat values you entered are not sent. No name or contact details are attached to what is sent.',
