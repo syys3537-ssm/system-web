@@ -83,6 +83,8 @@ export interface Copy {
     plain: string;
     platform: string;
     shotCaption: string;
+    /** 最初の画面の 動画（起動 → 宣言 → 鑑定 → 試練の生成。D-241） */
+    demo: { alt: string; pause: string; play: string; caption: string };
   };
   flow: {
     heading: Phrases;
@@ -178,6 +180,12 @@ export const COPY: Record<Lang, Copy> = {
       plain: '目標をひとつ宣言すると、あなたに合わせた30日の契約と、毎日の試練が届きます。',
       platform: 'iPhone 向け',
       shotCaption: '開発中の画面',
+      demo: {
+        alt: 'アプリの最初の流れの録画。SYSTEM が「成長を望みますか？」と問い、目標「鋼の肉体を 手に入れる」を宣言すると、AI が 年代・道具・重視するものなどを問い、答えに合わせて30日の試練（スクワット・膝つき腕立て伏せ・ヒップリフト・デッドバグ・練習記録）を作る。静止画は その試練の一覧の画面。',
+        pause: '動画を止める',
+        play: '動画を再生する',
+        caption: '開発中の画面の録画',
+      },
     },
     flow: {
       heading: ['宣言から昇格まで、', 'ひとつの窓で。'],
@@ -557,6 +565,12 @@ export const COPY: Record<Lang, Copy> = {
       plain: 'Declare one real goal. You get a 30-day contract built around you, and a trial for every day.',
       platform: 'For iPhone',
       shotCaption: 'Screens from the current build',
+      demo: {
+        alt: 'A recording of the app’s opening flow. The SYSTEM asks “Do you seek growth?”, the goal “Forge a body of steel” is declared, the AI asks about age, equipment and what matters most, then builds 30 days of trials from the answers (stretching, push-ups, squats, glute bridges, lunges, plank). The still image shows that list of trials.',
+        pause: 'Pause video',
+        play: 'Play video',
+        caption: 'Recorded from the current build',
+      },
     },
     flow: {
       heading: ['From declaration', 'to promotion,', 'in one window.'],

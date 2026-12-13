@@ -1,7 +1,7 @@
 ---
 /** 1. SYSTEM が 訪れた人に 話しかける。アプリの 最初の問いと 同じ言葉 → 何が得られるかを 1 文で */
 import Window from './Window.astro';
-import Shot from './Shot.astro';
+import Demo from './Demo.astro';
 import Cta from './Cta.astro';
 import Phrased from './Phrased.astro';
 import { COPY, type Lang } from '../lib/copy';
@@ -48,9 +48,10 @@ const sep = lang === 'en' ? ' ' : '';
     </div>
   </Window>
 
-  <Shot name="main" alt={t.alt.main} eager max="21rem" class="hero__shot">
-    <figcaption class="lbl hero__cap">{t.hero.shotCaption}</figcaption>
-  </Shot>
+  {/* アプリの 最初の流れ（起動 → 宣言 → 鑑定 → 試練の生成）の 録画。D-241 */}
+  <Demo lang={lang} alt={t.hero.demo.alt} pause={t.hero.demo.pause} play={t.hero.demo.play} max="21rem" class="hero__shot">
+    <figcaption class="lbl hero__cap">{t.hero.demo.caption}</figcaption>
+  </Demo>
 </section>
 
 <style>
