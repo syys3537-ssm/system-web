@@ -26,5 +26,9 @@ for LANG_DEMO in ja en; do
   rm "$OUT/demo-$LANG_DEMO.png"
 done
 SIZE=$(ffprobe -v error -select_streams v -show_entries stream=width,height -of csv=p=0:s=, "$OUT/demo-ja.mp4")
-echo "{ \"demo\": [${SIZE}] }" > "$ROOT/src/lib/demo.json"
+# 場面の 始まり（秒。01 最初の問い／02 宣言・鑑定・構築／03 契約の確認）。説明の文を この時刻で 切り替える
+# （../SYSTEM の scripts/demo_edit.py が 記録から 書く master_scenes.json）
+SCENES_JA=$(cat "$APP/build/demo/ja/master_scenes.json")
+SCENES_EN=$(cat "$APP/build/demo/en/master_scenes.json")
+echo "{ \"demo\": [${SIZE}], \"scenes\": { \"ja\": ${SCENES_JA}, \"en\": ${SCENES_EN} } }" > "$ROOT/src/lib/demo.json"
 ls -la "$OUT"/demo-* && cat "$ROOT/src/lib/demo.json"
