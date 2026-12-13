@@ -1,0 +1,181 @@
+---
+/**
+ * 最初の画面の 動画: 起動 → 最初の問い → 目標の宣言 → 鑑定 → 試練の生成（アプリの 実際の流れの 録画。D-241）。
+ * 素材は scripts/prepare-demo.sh（../SYSTEM の make demo-video）。枠は Shot と 同じ 面取りの 細い枠。
+ *
+ * - 先に 静止画（最後の画面 = 試練の一覧）を 置き、再生が 始まってから 動画に 替える。
+ *   動きを 減らす設定・JavaScript の 無い環境・再生できない環境では 静止画の まま（読み込みも しない）
+ * - 音なし・くり返し。画面の外では 止め、入ったら 続きから。止める / 再生する ボタンを 置く（自動で 5 秒を 超えて 動く物は 止められること）
+ */
+import demo from '../lib/demo.json';
+import { withBase } from '../lib/site';
+import type { Lang } from '../lib/copy';
+
+interface Props {
+  lang: Lang;
+  alt: string;
+  pause: string;
+  play: string;
+  max?: string;
+  class?: string;
+}
+const { lang, alt, pause, play, max = '21rem', class: cls = '' } = Astro.props;
+const [w, h] = demo.demo as [number, number];
+---
+
+<figure class:list={['demo', cls]} style={`--max:${max}`} data-demo>
+  <div class="demo__screen">
+    <picture>
+      <source srcset={withBase(`media/demo-${lang}.avif`)} type="image/avif" />
+      <img src={withBase(`media/demo-${lang}.jpg`)} width={w} height={h} alt={alt} loading="eager" decoding="async" fetchpriority="high" />
+    </picture>
+    <video
+      class="demo__video"
+      width={w}
+      height={h}
+      muted
+      loop
+      playsinline
+      preload="none"
+      aria-hidden="true"
+      tabindex="-1"
+      data-src={withBase(`media/demo-${lang}.mp4`)}></video>
+  </div>
+  <button class="demo__toggle lbl" type="button" hidden data-pause={pause} data-play={play}>{pause}</button>
+  <slot />
+</figure>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-demo]')) {
+    const video = root.querySelector('video')!;
+    const toggle = root.querySelector<HTMLButtonElement>('.demo__toggle')!;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    // 本人が 止めたら、画面に 入り直しても 動かさない
+    let stopped = false;
+    let visible = false;
+
+    const label = () => {
+      toggle.textContent = video.paused ? toggle.dataset.play! : toggle.dataset.pause!;
+      toggle.setAttribute('aria-pressed', String(video.paused));
+    };
+    const play = () => {
+      if (!video.src) {
+        video.src = video.dataset.src!;
+        video.preload = 'auto';
+      }
+      video.play().catch(() => {});
+    };
+    // 自動で 流すのは、本人が 止めておらず・動きを 減らす設定でなく・画面に 見えているときだけ
+    const start = () => {
+      if (stopped || reduced.matches || !visible) return;
+      play();
+    };
+
+    video.addEventListener('playing', () => {
+      root.classList.add('is-playing');
+      toggle.hidden = false;
+      label();
+    });
+    video.addEventListener('pause', label);
+    toggle.addEventListener('click', () => {
+      if (video.paused) {
+        // 本人が 押したら 流す（動きを 減らす設定でも、本人の 操作は 優先する）
+        stopped = false;
+        play();
+      } else {
+        stopped = true;
+        video.pause();
+      }
+    });
+    reduced.addEventListener('change', () => (reduced.matches ? video.pause() : start()));
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        visible = entries.some((e) => e.isIntersecting);
+        if (visible) start();
+        else if (!video.paused) video.pause();
+      }).observe(root);
+    } else {
+      visible = true;
+      start();
+    }
+  }
+</script>
+
+<style>
+  .demo {
+    --c: 10px;
+    width: 100%;
+    max-width: var(--max);
+    margin-inline: auto;
+    display: grid;
+    justify-items: center;
+  }
+  /* 枠（Shot と 同じ 面取り）。中の 静止画と 動画は 同じ寸法で 重ねる */
+  .demo__screen {
+    position: relative;
+    width: 100%;
+    padding: 1px;
+    isolation: isolate;
+  }
+  .demo__screen::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, var(--control), var(--frame) 40%, var(--frame));
+    clip-path: polygon(
+      var(--c) 0,
+      calc(100% - var(--c)) 0,
+      100% var(--c),
+      100% calc(100% - var(--c)),
+      calc(100% - var(--c)) 100%,
+      var(--c) 100%,
+      0 calc(100% - var(--c)),
+      0 var(--c)
+    );
+  }
+  .demo__screen picture,
+  .demo__screen img,
+  .demo__video {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: var(--void);
+    clip-path: polygon(
+      calc(var(--c) - 0.4px) 0,
+      calc(100% - var(--c) + 0.4px) 0,
+      100% calc(var(--c) - 0.4px),
+      100% calc(100% - var(--c) + 0.4px),
+      calc(100% - var(--c) + 0.4px) 100%,
+      calc(var(--c) - 0.4px) 100%,
+      0 calc(100% - var(--c) + 0.4px),
+      0 calc(var(--c) - 0.4px)
+    );
+  }
+  .demo__video {
+    position: absolute;
+    inset: 1px;
+    width: calc(100% - 2px);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+  .demo.is-playing .demo__video {
+    opacity: 1;
+  }
+  .demo__toggle {
+    margin-top: 0.6rem;
+    min-height: 44px;
+    padding: 0 1rem;
+    background: none;
+    border: 0;
+    color: var(--muted);
+    font-size: 0.6875rem;
+    letter-spacing: 0.18em;
+    cursor: pointer;
+  }
+  .demo__toggle:hover,
+  .demo__toggle:focus-visible {
+    color: var(--aether);
+  }
+</style>
