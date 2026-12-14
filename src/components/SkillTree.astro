@@ -1,0 +1,82 @@
+---
+/**
+ * 3b. スキルツリー（アプリの D-244）。目標から 前提で つながった 技能の木。試練を 達成すると つながる技能の
+ * 実践レベル（◆ × 5）が 自動で 上がる。**習得は 練習の数ではなく 昇格の条件で 確かめる**（アプリと 同じ線引き。
+ * 実践レベルを「習得」や「熟練度」と 書かない）。画面は RANK ROADMAP の窓の 下の SKILL TREE。
+ */
+import Window from './Window.astro';
+import Shot from './Shot.astro';
+import Phrased from './Phrased.astro';
+import { COPY, type Lang } from '../lib/copy';
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = COPY[lang];
+const s = t.skill;
+// 実践レベルの 見本（アプリの 技能の行と 同じ 5 つの菱形。灯っているのは 例）
+const lit = 2;
+---
+
+<section class="scene skill wrap" aria-labelledby="skill-h">
+  <Window title="SKILL TREE">
+    <div class="skill__grid">
+      <div>
+        <h2 id="skill-h" class="h2"><Phrased phrases={s.heading} lang={lang} /></h2>
+        <p class="body skill__body">{s.body}</p>
+        <div class="practice" role="img" aria-label={s.levelAria.replace('{n}', String(lit))}>
+          {Array.from({ length: 5 }, (_, i) => <span class:list={['practice__d', { 'is-lit': i < lit }]} />)}
+          <span class="num practice__lv">PRACTICE {lit} / 5</span>
+        </div>
+        <p class="note skill__note">{s.note}</p>
+      </div>
+      <Shot name="skilltree" alt={t.alt.skilltree} max="19rem" />
+    </div>
+  </Window>
+</section>
+
+<style>
+  .skill__grid {
+    display: grid;
+    gap: 2.25rem;
+  }
+  .skill__body {
+    margin-top: 1rem;
+  }
+  .skill__note {
+    margin-top: 1.5rem;
+  }
+  /* 実践レベル（アプリの SystemDiamond の 小さな菱形 × 5） */
+  .practice {
+    margin-top: 1.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .practice__d {
+    width: 11px;
+    height: 11px;
+    border: 1.25px solid var(--frame);
+    transform: rotate(45deg);
+  }
+  .practice__d.is-lit {
+    border-color: var(--aether);
+    background: rgba(155, 201, 230, 0.35);
+    box-shadow: 0 0 8px rgba(155, 201, 230, 0.45);
+    animation: breathe var(--d-breath) ease-in-out infinite;
+  }
+  .practice__lv {
+    margin-left: 0.75rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.18em;
+    color: var(--muted);
+  }
+
+  @media (min-width: 900px) {
+    .skill__grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 3rem;
+    }
+  }
+</style>
