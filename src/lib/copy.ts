@@ -108,6 +108,14 @@ export interface Copy {
     rankAria: string;
     nowLabel: string;
   };
+  /** スキルツリー（アプリの D-244。RANK ROADMAP の窓の下の SKILL TREE） */
+  skill: {
+    heading: Phrases;
+    body: string;
+    note: string;
+    /** 実践レベルの 図の 読み上げ（{n} = 灯った数） */
+    levelAria: string;
+  };
   widget: { heading: Phrases; body: string; note: string };
   rules: {
     heading: Phrases;
@@ -145,7 +153,7 @@ export interface Copy {
     contact: string;
     terms: LegalDoc<12>;
     privacy: LegalDoc<12>;
-    support: LegalDoc<4>;
+    support: LegalDoc<7>;
   };
   /** 画面の撮影の 代替テキスト */
   alt: {
@@ -155,6 +163,7 @@ export interface Copy {
     trial: string;
     rankup: string;
     roadmap: string;
+    skilltree: string;
     widgets: string;
   };
 }
@@ -206,15 +215,15 @@ export const COPY: Record<Lang, Copy> = {
         { name: '契約', line: '30日間・週に何日・1日何分。確かめてから、締結する。' },
         { name: '試練', line: '今日の試練は、回数か時間で示される。終えたら、報告する。' },
         { name: '査定', line: '30日が満ちたら、記録と測った結果で査定する。' },
-        { name: '昇格', line: '条件に届けば、ランクがひとつ上がる。そして次の契約へ。' },
+        { name: '昇格', line: '条件に届けば、ランクがひとつ上がる。次の30日は、強さを選んで続ける。' },
       ],
       example: '腕立て伏せを連続30回できるようになる',
       exampleLabel: 'DECLARED',
     },
     rank: {
       heading: ['ランクは、', '積んだ量では', '上がらない。'],
-      body: 'EXPや日数をいくら重ねても、ランクは動きません。宣言した目標に向けて測った結果が、条件に届いたときだけ上がります。',
-      levelText: '続けた記録。試練を終えるたびに増える。',
+      body: 'EXPや日数をいくら重ねても、ランクは動きません。宣言した目標に向けて測った結果が、条件に届いたときだけ上がります。S級に届いた後も、同じ試練を続ける維持の契約で、EXPを積めます。',
+      levelText: '続けた記録。試練を終えるたびに増え、昇格するほど1回の量も増える。',
       rankText: '測った結果。条件に届いたときだけ上がる。',
       exampleLabel: '例：腕立て伏せを連続30回',
       rows: [
@@ -227,6 +236,12 @@ export const COPY: Record<Lang, Copy> = {
       ],
       rankAria: '{r}級',
       nowLabel: 'NOW',
+    },
+    skill: {
+      heading: ['試練をこなすと、', '技能の木が', '育つ。'],
+      body: '目標は、前提でつながった技能の木に分かれます。試練を達成するたびに、つながる技能の実践レベルが、自動で上がります。',
+      note: '習得したかどうかは、練習の数ではなく、昇格の条件で確かめます。',
+      levelAria: '実践レベル 5 のうち {n}',
     },
     widget: {
       heading: ['今日の試練は、', 'ホーム画面から。'],
@@ -255,7 +270,7 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           label: 'EXTERNAL AI',
-          text: '「送る」を選んだときだけ、目標の文と鑑定の答えが Apple と外部の AI のサーバーへ送られます。送るかどうかは、最初に起動したときに選べます。',
+          text: '「送る」を選んだときだけ、目標・鑑定の答え・試練の記録が Apple と外部の AI のサーバーへ送られます。金額や体重は送りません。送るかどうかは最初に選び、あとから設定で変えられます。',
         },
       ],
       honestyHeading: '測れないものは、測れないと言う。',
@@ -408,11 +423,12 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: '端末に保存する記録',
             blocks: [
-              '目標、鑑定の答え、契約、試練の達成、測った結果、設定は、あなたの端末の中にだけ保存されます。いまの版では、iCloud の同期は行いません。',
+              '目標、鑑定の答え、契約、試練の達成、測った結果、ビジョン（任意で書く、なりたい姿と避けたい姿）、設定は、あなたの端末の中にだけ保存されます。いまの版では、iCloud の同期は行いません。',
               {
                 list: [
-                  'アプリ内の SYSTEM MENU から、記録をバックアップのファイル（JSON）として書き出せます。',
-                  'アプリ内の SYSTEM MENU から、すべてのデータを削除できます。',
+                  'アプリ内の SYSTEM MENU の「データ」から、記録をバックアップのファイル（JSON）として書き出せます。',
+                  '書き出したファイルは、同じ「データ」から取り込めます。取り込みは追加だけで、いまの記録を上書き・削除しません。',
+                  '同じ「データ」から、すべてのデータを削除できます。',
                   'アプリを削除すると、端末の中のデータも削除されます。',
                 ],
               },
@@ -421,21 +437,40 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: 'AI と、送るかどうかの選択',
             blocks: [
-              '既定では、試練は端末の中の AI（Apple Intelligence）か、本アプリに組み込んだひな形で作ります。',
-              '初めて起動したとき、あなたに合わせた試練を作るために、データを端末の外へ送るかどうかをお尋ねします。「送る」を選ばない限り、何も送られません。この選択は、アプリ内の SYSTEM MENU でいつでも変えられます。',
+              '既定では、試練は端末の中の AI（Apple Intelligence）か、本アプリに組み込んだ検証済みのひな形で作ります。端末の中の AI は、データを端末の外へ送りません。',
+              '初めて使うとき、あなたに合わせた試練を作るために、データを端末の外へ送るかどうかをお尋ねします。「送る」を選ばない限り、何も送られません。',
+              {
+                list: [
+                  'アプリ内の SYSTEM MENU の「AI とプライバシー」で、Apple の Private Cloud Compute と外部の AI（OpenAI）を、それぞれいつでも切にできます。',
+                  '「AI を使う」を切にすると、AI は使わず、検証済みの候補だけで試練を作ります。',
+                  '送る内容の説明を変えたときは、改めて同意をいただくまで、端末の外へは送りません。',
+                  '日々の達成、EXP、ランクの判定には、AI を使いません。',
+                ],
+              },
             ],
           },
           {
             heading: '「送る」を選んだときに送る情報',
             blocks: [
+              'Apple の Private Cloud Compute に送るもの：',
               {
                 list: [
-                  'Apple の Private Cloud Compute（鑑定・試練の作成）：目標の文と鑑定の答え（年代・経験・使える時間・道具・場所・体の制約）、ほかの契約の曜日ごとの時間を送ります。',
-                  'Apple の Private Cloud Compute（成長の観測・契約の更新）：試練ごとの達成の回数、未達成の多い曜日、測定の結果、観測で答えた負荷・続けにくい理由・痛みの申告、前回の観測のコメント、習得した技能などの成長の記録を送ります。金額や体の数値の測定は、値を送らず、基準からの変化の割合だけを送ります。',
-                  'OpenAI（練習メニューの作成）：目標の文、鑑定の答え、それらをもとにした計画の要約、ほかの契約の曜日ごとの時間を、運営者の中継サーバーを通して OpenAI の API に送ります。30 日の契約を更新するときは、前の 30 日の試練ごとの達成の回数と量、記録から分かる習得した技能、次の重点も送ります。測定の結果と観測の答えは OpenAI には送りません。',
+                  '鑑定と試練の作成：目標の文、鑑定の答え（年代・経験・使える時間・道具・場所・体の制約）、ほかの契約の曜日ごとの時間。',
+                  '成長の観測：試練ごとの達成の回数、未達成の多い曜日、測定の結果、観測で答えた負荷・続けにくい理由・痛みの申告、前回の観測のコメント。',
+                  '契約の更新：観測と同じ記録、前の 30 日の試練ごとの達成の回数と量、習得した技能や続いた練習などの成長の記録。',
+                  '送らないもの：入力した金額・体重などの体の数値（測定は、値を送らず、基準からの変化の割合だけを送ります）、名前、ビジョン。',
                 ],
               },
-              '入力した金額・体重・体脂肪の値は送りません。送る内容に、名前・連絡先は付けません。',
+              '始めの短い観測は、端末の中の AI を先に使います。通信できないとき、1 日の上限に達したときは、端末の中の AI で作ります。',
+              '運営者の中継サーバーを通して OpenAI の API に送るもの：',
+              {
+                list: [
+                  '練習メニュー（種目・手順・回数）の作成：目標の文、鑑定の答え（年代・経験・使える時間・道具・場所・体の制約）、それらをもとにした計画の要約、ほかの契約の曜日ごとの時間。',
+                  '契約の更新：前の 30 日の試練ごとの達成の回数と量、記録から分かる習得した技能、次の 30 日の重点と方針。',
+                  '送らないもの：金額、体の数値、測定の結果、観測の答え、ビジョン、名前や連絡先。',
+                ],
+              },
+              '中継サーバーに届かないとき、上限に達したときは、Apple の AI で作ります。外部の AI が作った練習も、ほかの AI と同じ検査を通します。',
             ],
           },
           {
@@ -471,7 +506,7 @@ export const COPY: Record<Lang, Copy> = {
             heading: '購入',
             blocks: [
               'LV1 PRO（サブスクリプション）を提供する場合、購入の手続きは Apple が行います。運営者は、カード番号などの支払いの情報を受け取りません。加入の状態は、端末の中から Apple に確かめます。',
-              'LV1 PRO に加入していて、外部の AI に送ることを選んでいる場合、利用の上限を分けるために、Apple が署名した購入の証明（商品、期限、購入した国や地域などを含みます。名前や Apple アカウントは含みません）を、依頼と一緒に中継サーバーへ送ります。中継サーバーは、証明そのものを保存せず、取引の ID から作った照合用の値だけを、最長 400 日保存します。',
+              'LV1 PRO に加入していて、外部の AI に送ることを選んでいる場合、利用の上限を分けるために、Apple が署名した購入の証明（取引の ID、商品、期限、価格と通貨、購入した国や地域などを含みます。名前や Apple アカウントは含みません）を、依頼と一緒に中継サーバーへ送ります。中継サーバーは、証明そのものを保存せず、取引の ID から作った照合用の値だけを、最長 400 日保存します。',
             ],
           },
           {
@@ -500,14 +535,14 @@ export const COPY: Record<Lang, Copy> = {
       support: {
         label: 'SUPPORT',
         title: 'サポート',
-        description: `iPhone アプリ「${APP_NAME_LONG.ja}」のサポート。お問い合わせ、記録の書き出しと削除、サブスクリプションの解約。`,
+        description: `iPhone アプリ「${APP_NAME_LONG.ja}」のサポート。お問い合わせ、記録の書き出し・取り込み・削除、契約の休止と中止、通知、AI の設定、サブスクリプション。`,
         intro: '困ったときは、まずここをご覧ください。',
         sections: [
           {
             heading: 'お問い合わせ',
             blocks: [
               '不具合やご質問は、メールでお送りください：{email}',
-              'お使いの iPhone の機種、iOS とアプリの版、起きたことを書いていただけると、調べやすくなります。',
+              'お使いの iPhone の機種、iOS とアプリの版（SYSTEM MENU の「このアプリについて」に出ます）、起きたことを書いていただけると、調べやすくなります。',
             ],
           },
           {
@@ -517,39 +552,74 @@ export const COPY: Record<Lang, Copy> = {
             ],
           },
           {
-            heading: '記録の書き出しと削除',
+            heading: '記録の書き出し・取り込み・削除',
             blocks: [
               {
                 list: [
-                  '書き出し：アプリ内の SYSTEM MENU の DATA から、記録をバックアップのファイル（JSON）として保存できます。',
-                  '削除：同じ DATA から、すべてのデータを削除できます。この操作は取り消せません。',
+                  '書き出し：アプリ内の SYSTEM MENU の「データ」から、記録をバックアップのファイル（JSON）として保存できます。',
+                  '取り込み：同じ「データ」の「バックアップを取り込む」から、書き出したファイルを読み込めます。取り込みは追加だけで、いまの記録を上書き・削除しません。機種変更のときは、前の端末で書き出し、新しい端末で取り込んでください。',
+                  '削除：同じ「データ」から、すべてのデータを削除できます。この操作は取り消せません。',
                   'アプリを削除すると、端末の中のデータも削除されます。',
                 ],
               },
             ],
           },
           {
-            heading: 'サブスクリプションの解約',
+            heading: '契約の休止と中止',
             blocks: [
-              'LV1 PRO の解約は、iPhone の「設定」→「Apple アカウント」（いちばん上のお名前）→「サブスクリプション」から行えます。期間が終わる 24 時間前までに解約すると、次の更新は行われません。',
-              '解約しても、記録と締結済みの契約は残ります。返金は、Apple が Apple の規定に従って扱います。',
+              '契約は、SYSTEM MENU の「契約」か、契約の窓から、いつでも休止・再開・中止できます。理由はいりません。',
+              {
+                list: [
+                  '休止した日は、未達成に数えません。契約の期限は延びません。',
+                  '中止しても、これまでの EXP・レベル・ランクは残ります。',
+                ],
+              },
+            ],
+          },
+          {
+            heading: '通知',
+            blocks: [
+              'SYSTEM MENU の「通知」で、1 日 1 回の通知の入・切と時刻を選べます。通知に、目標や試練の内容は出しません。',
+              '通知が届かないときは、iPhone の「設定」→「通知」で、本アプリの通知が許可されているかを確かめてください。',
+            ],
+          },
+          {
+            heading: 'AI と、端末の外へ送る設定',
+            blocks: [
+              'SYSTEM MENU の「AI とプライバシー」で、AI を使うかどうか、Apple の Private Cloud Compute と外部の AI（OpenAI）に送るかどうかを、いつでも変えられます。送る内容は「送る内容をくわしく見る」と{privacy}に書いてあります。',
+              'AI を切にしても、検証済みの試練で、宣言から昇格まで進められます。',
+            ],
+          },
+          {
+            heading: 'サブスクリプション（LV1 PRO）',
+            blocks: [
+              'LV1 PRO を提供している場合の手続きです。',
+              {
+                list: [
+                  '解約：iPhone の「設定」→「Apple アカウント」（いちばん上のお名前）→「サブスクリプション」から行えます。期間が終わる 24 時間前までに解約すると、次の更新は行われません。',
+                  '復元：機種変更や入れ直しの後は、アプリ内の LV1 PRO の窓の「購入を復元する」を押してください。',
+                  '解約しても、記録と締結済みの契約は残ります。返金は、Apple が Apple の規定に従って扱います。',
+                ],
+              },
             ],
           },
         ],
       },
     },
     alt: {
-      main: 'メインの SYSTEM WINDOW。レベル8、称号「挑戦者」、今日の試練3つ（スクワット29回・ヒップリフト22回・プランク58秒）とデイリーボーナス、目標「腕立て伏せを連続30回できるようになる」と C級の紋章。',
+      main: 'メインの SYSTEM WINDOW。レベル27、称号「探求者」、今日の試練3つ（腕立て伏せ17回・プランク58秒は達成済み、ストレッチ7分が残り）とデイリーボーナス、目標「腕立て伏せを連続30回できるようになる」と C級の紋章、契約の18日目。',
       appraisal:
         '鑑定の問いの窓。「いまの所属に最も近いものを選択してください」と4つの選択肢。答えた問いの窓が後ろに重なっている。',
       contract:
         '締結済みの契約の窓。目標「腕立て伏せを連続30回できるようになる」、E級からD級へ、30日間・週4日・1日6分。試練は「膝つき腕立て伏せ」と「1週間を振り返る」。規則として、締結後30日間は内容を変更できないこと、休止・中止はいつでも理由なしでできること、未達成でもEXPとレベルは失われないことが書かれている。',
-      trial: '試練の詳細の窓。「プランク 58秒」、やり方と注意の説明、58秒のタイマー、「達成を報告する」ボタン。',
+      trial: '試練の詳細の窓。「ストレッチ 7分」、反動をつけず痛みのない範囲でゆっくり伸ばすという説明、7分のタイマー、「達成を報告する」ボタンと「未達成として記録する」。',
       rankup: 'ランクアップの演出。紫の B級の紋章と「明確な能力・成果の向上」の文字。',
       roadmap:
         'RANK ROADMAP の窓。S級からE級まで6段の条件が、続けてできる腕立て伏せの回数で並び、いまはD級、次はC級。',
+      skilltree:
+        'SKILL TREE。目標「腕立て伏せを連続30回できるようになる」から技能が枝分かれした木。「フォームの安定」と、その先の「反復の土台」は習得済み、その先の「持続する力」と「到達点」はまだ閉じている。目標の根からは「継続の土台」も伸びている。各技能に、実践レベルを示す5つの菱形とランクの文字が付く。',
       widgets:
-        'ホーム画面のウィジェット。小（レベル8の STATUS と、NEXT QUEST の達成ボタン）、中（レベルと今日の試練2つ）、大（レベルと今日の試練3つ）。',
+        'ホーム画面のウィジェット。小（レベル27の STATUS と、NEXT QUEST「ストレッチ 7分」の達成ボタン）、中（レベルと今日の試練2つ）、大（レベル・称号・C級の紋章と今日の試練3つ）。',
     },
   },
 
@@ -606,15 +676,15 @@ export const COPY: Record<Lang, Copy> = {
         { name: 'Contract', line: '30 days, which weekdays, how many minutes. Read it, then seal it.' },
         { name: 'Trial', line: 'Each trial comes with a count or a time. Finish it, then report it.' },
         { name: 'Assessment', line: 'When the 30 days are up, the SYSTEM assesses your record and measured results.' },
-        { name: 'Promotion', line: 'Meet the bar and your rank goes up one step. Then on to the next contract.' },
+        { name: 'Promotion', line: 'Meet the bar and your rank goes up one step. For the next 30 days, you choose how hard to push.' },
       ],
       example: 'Do 30 push-ups in a row',
       exampleLabel: 'DECLARED',
     },
     rank: {
       heading: ['Rank isn’t farmed.', 'It’s measured.'],
-      body: 'Piling up EXP or days won’t move your rank. It rises only when a measured result toward your declared goal meets the bar.',
-      levelText: 'How consistently you show up. Grows with every trial.',
+      body: 'Piling up EXP or days won’t move your rank. It rises only when a measured result toward your declared goal meets the bar. Once you reach rank S, a maintenance contract keeps the same trials going — and keeps the EXP coming.',
+      levelText: 'How consistently you show up. Grows with every trial — and each trial is worth more as you get promoted.',
       rankText: 'What you can actually do. Rises only when you meet the bar.',
       exampleLabel: 'Example: 30 push-ups in a row',
       rows: [
@@ -627,6 +697,12 @@ export const COPY: Record<Lang, Copy> = {
       ],
       rankAria: 'Rank {r}',
       nowLabel: 'NOW',
+    },
+    skill: {
+      heading: ['Clear your trials.', 'Watch the skill tree', 'grow.'],
+      body: 'Your goal branches into a tree of skills, linked by what each one builds on. Every trial you complete raises the practice level of the skills it trains — automatically.',
+      note: 'Practice alone never marks a skill as mastered. Mastery is confirmed by the promotion requirements.',
+      levelAria: 'Practice level {n} of 5',
     },
     widget: {
       heading: ['Today’s trials,', 'on your Home Screen.'],
@@ -655,7 +731,7 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           label: 'EXTERNAL AI',
-          text: 'Only if you choose “send”, your goal text and appraisal answers go to Apple’s and an external AI’s servers. You make that choice when you first open the app.',
+          text: 'Only if you choose “send”, your goal, appraisal answers and trial record go to Apple’s and an external AI’s servers. Amounts of money and body weight are never sent. You choose when you start, and can change it in Settings later.',
         },
       ],
       honestyHeading: 'What can’t be measured, it says so.',
@@ -808,11 +884,12 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: 'Records stored on your device',
             blocks: [
-              'Your goals, appraisal answers, contracts, trial completions, measurements and settings are stored only on your device. The current version does not sync with iCloud.',
+              'Your goals, appraisal answers, contracts, trial completions, measurements, vision (the optional note on who you want to become and who you want to avoid becoming) and settings are stored only on your device. The current version does not sync with iCloud.',
               {
                 list: [
-                  'You can export your records as a backup file (JSON) from the SYSTEM MENU in the App.',
-                  'You can delete all data from the SYSTEM MENU in the App.',
+                  'You can export your records as a backup file (JSON) under DATA in the SYSTEM MENU in the App.',
+                  'You can import an exported file under the same DATA section. Importing only adds records; it never overwrites or deletes your current ones.',
+                  'You can delete all data under the same DATA section.',
                   'Deleting the App deletes the data on your device.',
                 ],
               },
@@ -821,21 +898,40 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: 'AI, and your choice to send',
             blocks: [
-              'By default, trials are built by on-device AI (Apple Intelligence) or by templates built into the App.',
-              'When you first open the App, it asks whether to send data off your device to build trials tailored to you. Nothing is sent unless you choose “send”. You can change this choice at any time in the SYSTEM MENU in the App.',
+              'By default, trials are built by on-device AI (Apple Intelligence) or by vetted templates built into the App. On-device AI does not send data off your device.',
+              'When you start using the App, it asks whether to send data off your device to build trials tailored to you. Nothing is sent unless you choose “send”.',
+              {
+                list: [
+                  'Under AI & PRIVACY in the SYSTEM MENU in the App, you can turn Apple’s Private Cloud Compute and the external AI (OpenAI) off at any time, each on its own.',
+                  'If you turn “Use AI” off, no AI is used and trials are built only from vetted options.',
+                  'If the description of what is sent changes, nothing is sent off your device until you agree again.',
+                  'AI is never used to judge daily completions, EXP or rank.',
+                ],
+              },
             ],
           },
           {
             heading: 'What is sent if you choose “send”',
             blocks: [
+              'Sent to Apple’s Private Cloud Compute:',
               {
                 list: [
-                  'Apple’s Private Cloud Compute (appraisal and building trials): your goal text and appraisal answers (age range, experience, available time, equipment, place and physical constraints), and the minutes per weekday of your other contracts.',
-                  'Apple’s Private Cloud Compute (growth observations and contract renewal): completions per trial, the weekdays with most misses, measurement results, the load, obstacles and pain you report in observations, comments from the previous observation, and your growth record such as skills acquired. For measurements of money or body values, only the percentage change from your baseline is sent, not the values.',
-                  'OpenAI (building practice menus): your goal text, appraisal answers, a summary of the plan based on them, and the minutes per weekday of your other contracts, sent through the Operator’s relay server to OpenAI’s API. When a 30-day contract is renewed, the completions and amounts per trial over the previous 30 days, skills acquired according to your records, and the next focus are also sent. Measurement results and observation answers are never sent to OpenAI.',
+                  'Appraisal and building trials: your goal text, appraisal answers (age range, experience, available time, equipment, place and physical constraints), and the minutes per weekday of your other contracts.',
+                  'Growth observations: completions per trial, the weekdays with the most misses, measurement results, the load, obstacles and pain you report in observations, and comments from the previous observation.',
+                  'Contract renewal: the same record as for observations, completions and amounts per trial over the previous 30 days, and your growth record, such as skills acquired and practices you kept up.',
+                  'Not sent: amounts of money and body values such as weight that you enter (for measurements, only the percentage change from your baseline is sent, not the values), your name, and your vision.',
                 ],
               },
-              'Amounts of money, body weight and body-fat values you entered are not sent. No name or contact details are attached to what is sent.',
+              'Short early observations use on-device AI first. When there is no connection, or the daily limit is reached, on-device AI is used instead.',
+              'Sent through the Operator’s relay server to OpenAI’s API:',
+              {
+                list: [
+                  'Building practice menus (exercises, steps and counts): your goal text, appraisal answers (age range, experience, available time, equipment, place and physical constraints), a summary of the plan based on them, and the minutes per weekday of your other contracts.',
+                  'Contract renewal: completions and amounts per trial over the previous 30 days, skills acquired according to your records, and the focus and approach for the next 30 days.',
+                  'Not sent: amounts of money, body values, measurement results, observation answers, your vision, and your name or contact details.',
+                ],
+              },
+              'If the relay server can’t be reached, or a limit is reached, Apple’s AI is used instead. Practices built by the external AI go through the same checks as those built by any other AI.',
             ],
           },
           {
@@ -871,7 +967,7 @@ export const COPY: Record<Lang, Copy> = {
             heading: 'Purchases',
             blocks: [
               'If LV1 PRO (a subscription) is offered, purchases are processed by Apple. The Operator does not receive your payment card information. The App checks your subscription status with Apple from your device.',
-              'If you subscribe to LV1 PRO and have chosen to send data to the external AI, the App sends a proof of purchase signed by Apple (including the product, its expiry and the country or region of purchase, but not your name or Apple Account) to the relay server with each request, so that usage limits can be set by plan. The relay server does not store the proof itself. It stores only a matching value derived from the transaction ID, for up to 400 days.',
+              'If you subscribe to LV1 PRO and have chosen to send data to the external AI, the App sends a proof of purchase signed by Apple (including the transaction ID, the product, its expiry, the price and currency, and the country or region of purchase, but not your name or Apple Account) to the relay server with each request, so that usage limits can be set by plan. The relay server does not store the proof itself. It stores only a matching value derived from the transaction ID, for up to 400 days.',
             ],
           },
           {
@@ -900,14 +996,14 @@ export const COPY: Record<Lang, Copy> = {
       support: {
         label: 'SUPPORT',
         title: 'Support',
-        description: `Support for ${APP_NAME_LONG.en}, an iPhone app: contact, exporting and deleting your records, and cancelling a subscription.`,
+        description: `Support for ${APP_NAME_LONG.en}, an iPhone app: contact, exporting, importing and deleting your records, pausing and ending contracts, notifications, AI settings and subscriptions.`,
         intro: 'If something isn’t working, start here.',
         sections: [
           {
             heading: 'Contact',
             blocks: [
               'For bugs or questions, please email: {email}',
-              'It helps if you include your iPhone model, your iOS and App versions, and what happened.',
+              'It helps if you include your iPhone model, your iOS and App versions (the App version is under ABOUT in the SYSTEM MENU), and what happened.',
             ],
           },
           {
@@ -917,11 +1013,12 @@ export const COPY: Record<Lang, Copy> = {
             ],
           },
           {
-            heading: 'Exporting and deleting your records',
+            heading: 'Exporting, importing and deleting your records',
             blocks: [
               {
                 list: [
                   'Export: in the SYSTEM MENU in the App, under DATA, you can save your records as a backup file (JSON).',
+                  'Import: in the same DATA section, “Import backup” reads a file you exported. Importing only adds records; it never overwrites or deletes your current ones. To move to a new phone, export on the old one and import on the new one.',
                   'Delete: in the same DATA section, you can delete all data. This cannot be undone.',
                   'Deleting the App deletes the data on your device.',
                 ],
@@ -929,27 +1026,61 @@ export const COPY: Record<Lang, Copy> = {
             ],
           },
           {
-            heading: 'Cancelling a subscription',
+            heading: 'Pausing and ending a contract',
             blocks: [
-              'To cancel LV1 PRO, go to Settings on your iPhone → Apple Account (your name at the top) → Subscriptions. Cancel at least 24 hours before the current period ends, and it won’t renew.',
-              'If you cancel, your records and sealed contracts stay. Refunds are handled by Apple under Apple’s rules.',
+              'You can pause, resume or end a contract at any time, from CONTRACT in the SYSTEM MENU or from the contract window. No reason needed.',
+              {
+                list: [
+                  'Paused days don’t count as misses. The contract’s end date does not move.',
+                  'If you end a contract, you keep the EXP, level and rank you have earned.',
+                ],
+              },
+            ],
+          },
+          {
+            heading: 'Notifications',
+            blocks: [
+              'Under NOTIFICATIONS in the SYSTEM MENU, you can turn the daily notification on or off and choose its time. Notifications never show your goal or trial content.',
+              'If notifications don’t arrive, check that they are allowed for the App in Settings → Notifications on your iPhone.',
+            ],
+          },
+          {
+            heading: 'AI, and sending data off your device',
+            blocks: [
+              'Under AI & PRIVACY in the SYSTEM MENU, you can change at any time whether AI is used, and whether data is sent to Apple’s Private Cloud Compute and to the external AI (OpenAI). What is sent is listed under “See what is sent” in the App and in the {privacy}.',
+              'With AI turned off, you can still go from declaration to promotion with vetted trials.',
+            ],
+          },
+          {
+            heading: 'Subscription (LV1 PRO)',
+            blocks: [
+              'This applies when LV1 PRO is offered.',
+              {
+                list: [
+                  'Cancel: go to Settings on your iPhone → Apple Account (your name at the top) → Subscriptions. Cancel at least 24 hours before the current period ends, and it won’t renew.',
+                  'Restore: after changing phones or reinstalling, tap “Restore purchases” in the LV1 PRO window in the App.',
+                  'If you cancel, your records and sealed contracts stay. Refunds are handled by Apple under Apple’s rules.',
+                ],
+              },
             ],
           },
         ],
       },
     },
     alt: {
-      main: 'The main SYSTEM WINDOW (in Japanese): level 8 with the title “Challenger”, three trials for today (29 squats, 22 hip lifts, a 58-second plank) with a daily bonus, and the goal “Do 30 push-ups in a row” with a rank C emblem.',
+      main: 'The main SYSTEM WINDOW (in Japanese): level 27 with the title “Seeker”, three trials for today (17 push-ups and a 58-second plank done, 7 minutes of stretching left) with a daily bonus, and the goal “Do 30 push-ups in a row” with a rank C emblem, on day 18 of the contract.',
       appraisal:
         'An appraisal question window (in Japanese) asking which group you currently belong to, with four choices. Windows for questions already answered are stacked behind it.',
       contract:
         'A sealed contract window (in Japanese): the goal “Do 30 push-ups in a row”, rank E to D, 30 days, 4 days a week, 6 minutes a day. Its trials are knee push-ups and a weekly review. Its rules: the contract can’t be changed for 30 days once sealed, you can pause or end it any time without a reason, and missed trials never cost EXP or levels.',
-      trial: 'A trial detail window (in Japanese): “Plank, 58 seconds”, how to do it and what to watch for, a 58-second timer and a “Report done” button.',
+      trial: 'A trial detail window (in Japanese): “Stretching, 7 minutes”, a note to stretch slowly without bouncing and only as far as it doesn’t hurt, a 7-minute timer, a “Report done” button and an option to record it as missed.',
       rankup: 'The rank-up moment: a violet rank B emblem and the words “Clear progress in ability and results” (in Japanese).',
       roadmap:
         'The RANK ROADMAP window (in Japanese): six steps from S down to E, each set as a number of push-ups in a row. The current rank is D and the next is C.',
+      skilltree:
+        'The SKILL TREE (in Japanese): skills branching from the goal “Do 30 push-ups in a row”. “Stable form” and the “Repetition base” after it are acquired; “Staying power” and the final target beyond them are still locked. A “Consistency base” also grows from the goal. Each skill shows five diamonds for its practice level and a rank letter.',
       widgets:
-        'Home Screen widgets (in Japanese): small ones for status (level 8) and the next trial with a Done button, a medium one with the level and two trials, and a large one with the level and three trials.',
+        'Home Screen widgets (in Japanese): small ones for status (level 27) and the next trial (7 minutes of stretching) with a Done button, a medium one with the level and two trials, and a large one with the level, title, rank C emblem and three trials.',
     },
   },
 };

@@ -61,6 +61,7 @@ AVIF（ffmpeg の libsvtav1）と JPEG の予備。寸法は `src/lib/media.json
 | 04 試練 | `11_quest.png` |
 | 06 昇格（紋章のまわりだけ 切り抜き） | `21_rankup.png` |
 | ランクの道のり | `51_v2_roadmap.png` |
+| スキルツリー（SKILL TREE の 見出しから 木の 下端まで 切り抜き） | `51b_v2_skilltree.png`（`-UITestShowcaseV2 -UITestOpen roadmap -UITestScrollEnd`） |
 | ウィジェット | `40_widgets.png` |
 | favicon・apple-touch-icon・アイコン | `../SYSTEM/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png` |
 | 「LV1」の ロゴ（見出し・ヒーロー・OGP。`media/wordmark.png`） | `../SYSTEM/App/Assets.xcassets/BootLogo.imageset/BootLogo.png` |

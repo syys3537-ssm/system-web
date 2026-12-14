@@ -51,6 +51,7 @@ shot 55_v2_contract   contract  "$TOP"                    # 03 契約: 締結済
 shot 11_quest         trial     "$TOP"                    # 04 試練: 試練の詳細（タイマー・達成を報告する）
 shot 21_rankup        rankup    "crop=iw:1260:0:700"      # 06 昇格: ランクアップの演出（紋章のまわりだけ）
 shot 51_v2_roadmap    roadmap   "$TOP"                    # ランク: RANK ROADMAP
+shot 51b_v2_skilltree skilltree "crop=iw:1100:0:1160"     # スキルツリー: ロードマップの下の SKILL TREE（見出しから 木の 下端まで。D-244）
 shot 40_widgets       widgets   "$TOP"                    # ウィジェット（ホーム画面）
 
 # ---- アイコンと ロゴ（アプリの アイコン「LV1」。D-204）----
