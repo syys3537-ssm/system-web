@@ -3,28 +3,32 @@
  * アプリの画面（シミュレーターの撮影）。端末の枠は 付けず、面取りした 細い枠の中に 置く。
  * AVIF を先に、読めないブラウザには JPEG（scripts/prepare-assets.sh が作る。寸法は media.json）。
  * **画面は 仮**（公開前に UI が変わる。README）。
+ * 英語のページは 英語の画面（名前に -en が 付いた画像）を 使う（日本語の画面を 英語のページに 出さない。2026-12-15）。
  */
 import media from '../lib/media.json';
 import { withBase } from '../lib/site';
+import type { Lang } from '../lib/copy';
 
-type Name = keyof typeof media;
+type Name = Exclude<keyof typeof media, `${string}-en`>;
 interface Props {
   name: Name;
+  lang: Lang;
   alt: string;
   /** 表示の 最大幅（CSS の長さ） */
   max?: string;
   eager?: boolean;
   class?: string;
 }
-const { name, alt, max = '20rem', eager = false, class: cls = '' } = Astro.props;
-const [w, h] = media[name] as [number, number];
+const { name, lang, alt, max = '20rem', eager = false, class: cls = '' } = Astro.props;
+const file = (lang === 'en' ? `${name}-en` : name) as keyof typeof media;
+const [w, h] = media[file] as [number, number];
 ---
 
 <figure class:list={['shot', cls]} style={`--max:${max}`}>
   <picture>
-    <source srcset={withBase(`media/${name}.avif`)} type="image/avif" />
+    <source srcset={withBase(`media/${file}.avif`)} type="image/avif" />
     <img
-      src={withBase(`media/${name}.jpg`)}
+      src={withBase(`media/${file}.jpg`)}
       width={w}
       height={h}
       alt={alt}

@@ -1,12 +1,20 @@
 {
+  "appraisal-en": [720, 1464],
   "appraisal": [720, 1464],
+  "contract-en": [720, 1464],
   "contract": [720, 1464],
   "demo-en": [720, 1392],
   "demo-ja": [720, 1392],
+  "main-en": [720, 1464],
   "main": [720, 1464],
+  "rankup-en": [720, 752],
   "rankup": [720, 752],
+  "roadmap-en": [720, 1464],
   "roadmap": [720, 1464],
+  "skilltree-en": [720, 692],
   "skilltree": [720, 656],
+  "trial-en": [720, 1464],
   "trial": [720, 1464],
+  "widgets-en": [720, 1464],
   "widgets": [720, 1464]
 }
