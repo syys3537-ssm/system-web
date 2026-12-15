@@ -16,7 +16,7 @@ const { lang } = Astro.props;
 const t = COPY[lang];
 const f = t.flow;
 
-type Name = keyof typeof media;
+type Name = Exclude<keyof typeof media, `${string}-en`>;
 const shots: (Name | null)[] = [null, 'appraisal', 'contract', 'trial', null, 'rankup'];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
@@ -62,6 +62,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   {shot && (
                     <Shot
                       name={shot}
+                      lang={lang}
                       alt={t.alt[shot as keyof typeof t.alt]}
                       max={shot === 'rankup' ? '16rem' : '13.5rem'}
                       class="stage__shot"

@@ -19,6 +19,8 @@ ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libsvtav1 || { echo "ffmpeg 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APP="$(cd "$ROOT/../SYSTEM" && pwd)"
 SHOTS="${SHOTS_DIR:-$APP/build/shots/review}"
+# 英語のページの 画面（アプリの scripts/site_shots.sh <UDID> en が 撮る。名前は 同じ）。サイトでは 名前に -en を 付ける
+SHOTS_EN="${SHOTS_EN_DIR:-$APP/build/shots/site_en}"
 ICON="$APP/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
 # 「LV1」の ロゴ（起動の窓の ロゴ。ダークの アイコンから 文字を 切り出した 透過の画像。945×373）
 LOGO="$APP/App/Assets.xcassets/BootLogo.imageset/BootLogo.png"
@@ -37,7 +39,7 @@ CLEAN="sidedata=mode=delete"
 # $1=元の名前（拡張子なし） $2=サイトでの名前 $3=切り抜き（ffmpeg の crop=w:h:x:y）
 # 上端の 170px（状態バー: 時刻・電波・電池）は 全部の画面で落とす。端末の枠は 付けない
 shot() {
-  local src="$SHOTS/$1.png" name="$2" crop="$3"
+  local src="${SRC:-$SHOTS}/$1.png" name="$2$SUFFIX" crop="$3"
   [ -f "$src" ] || { echo "見つかりません: $src" >&2; exit 1; }
   "${FF[@]}" -i "$src" -vf "$crop,scale=$WIDTH:-2:flags=lanczos" -map_metadata -1 -frames:v 1 "$TMP/$name.png"
   "${FF[@]}" -i "$TMP/$name.png" -frames:v 1 -c:v libsvtav1 -crf 30 -preset 4 -pix_fmt yuv420p -map_metadata -1 "$OUT/$name.avif"
@@ -45,14 +47,19 @@ shot() {
 }
 
 TOP="crop=iw:ih-170:0:170"
-shot 10_main_quiet    main      "$TOP"                    # ヒーロー: メインの SYSTEM WINDOW（観測の知らせを 下げた状態。-UITestQuiet）
-shot 60_intel_question appraisal "$TOP"                   # 02 鑑定: 問いの窓（答えた窓が 後ろに重なる）
-shot 55_v2_contract   contract  "$TOP"                    # 03 契約: 締結済みの契約（30 日・週の日数・規則）
-shot 11_quest         trial     "$TOP"                    # 04 試練: 試練の詳細（タイマー・達成を報告する）
-shot 21_rankup        rankup    "crop=iw:1260:0:700"      # 06 昇格: ランクアップの演出（紋章のまわりだけ）
-shot 51_v2_roadmap    roadmap   "$TOP"                    # ランク: RANK ROADMAP
-shot 51b_v2_skilltree skilltree "crop=iw:1100:0:1160"     # スキルツリー: ロードマップの下の SKILL TREE（見出しから 木の 下端まで。D-244）
-shot 40_widgets       widgets   "$TOP"                    # ウィジェット（ホーム画面）
+screens() {
+  shot 10_main_quiet    main      "$TOP"                    # ヒーロー: メインの SYSTEM WINDOW（観測の知らせを 下げた状態。-UITestQuiet）
+  shot 60_intel_question appraisal "$TOP"                   # 02 鑑定: 問いの窓（答えた窓が 後ろに重なる）
+  shot 55_v2_contract   contract  "$TOP"                    # 03 契約: 締結済みの契約（30 日・週の日数・規則）
+  shot 11_quest         trial     "$TOP"                    # 04 試練: 試練の詳細（タイマー・達成を報告する）
+  shot 21_rankup        rankup    "crop=iw:1260:0:700"      # 06 昇格: ランクアップの演出（紋章のまわりだけ）
+  shot 51_v2_roadmap    roadmap   "$TOP"                    # ランク: RANK ROADMAP
+  shot 51b_v2_skilltree skilltree "crop=iw:$SKILL_H:0:$SKILL_Y"  # スキルツリー: ロードマップの下の SKILL TREE（見出しから 木の 下端まで。D-244。英語は 説明が 3 行に 折れて 60px 上に ずれる）
+  shot 40_widgets       widgets   "$TOP"                    # ウィジェット（ホーム画面）
+}
+# 日本語（名前は そのまま）と 英語（名前に -en。英語の ページが 使う。Shot.astro）
+SRC="$SHOTS" SUFFIX="" SKILL_Y=1160 SKILL_H=1100 screens
+SRC="$SHOTS_EN" SUFFIX="-en" SKILL_Y=1100 SKILL_H=1160 screens
 
 # ---- アイコンと ロゴ（アプリの アイコン「LV1」。D-204）----
 # ロゴは 透過の PNG の まま 縮める（見出しで 約 176px・その 2 倍強。寸法 480×190 は Wordmark.astro と OGP の型紙が 前提に している）

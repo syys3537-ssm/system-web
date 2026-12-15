@@ -270,7 +270,7 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           label: 'EXTERNAL AI',
-          text: '「送る」を選んだときだけ、目標・鑑定の答え・試練の記録が Apple と外部の AI のサーバーへ送られます。金額や体重は送りません。送るかどうかは最初に選び、あとから設定で変えられます。',
+          text: '「送る」を選んだときだけ、目標・鑑定の答え・試練の記録が Apple と外部の AI のサーバーへ送られます。送るかどうかは最初に選び、あとから設定で変えられます。',
         },
       ],
       honestyHeading: '測れないものは、測れないと言う。',
@@ -731,7 +731,7 @@ export const COPY: Record<Lang, Copy> = {
         },
         {
           label: 'EXTERNAL AI',
-          text: 'Only if you choose “send”, your goal, appraisal answers and trial record go to Apple’s and an external AI’s servers. Amounts of money and body weight are never sent. You choose when you start, and can change it in Settings later.',
+          text: 'Only if you choose “send”, your goal, appraisal answers and trial record go to Apple’s and an external AI’s servers. You choose when you start, and can change it in Settings later.',
         },
       ],
       honestyHeading: 'What can’t be measured, it says so.',
@@ -1068,19 +1068,19 @@ export const COPY: Record<Lang, Copy> = {
       },
     },
     alt: {
-      main: 'The main SYSTEM WINDOW (in Japanese): level 27 with the title “Seeker”, three trials for today (17 push-ups and a 58-second plank done, 7 minutes of stretching left) with a daily bonus, and the goal “Do 30 push-ups in a row” with a rank C emblem, on day 18 of the contract.',
+      main: 'The main SYSTEM WINDOW: level 27 with the title “Seeker”, three trials for today (29 squats and 22 glute bridges done, a 58-second plank left) with a daily bonus, and the goal “Do 30 push-ups in a row” with a rank C emblem, on day 18 of the contract.',
       appraisal:
-        'An appraisal question window (in Japanese) asking which group you currently belong to, with four choices. Windows for questions already answered are stacked behind it.',
+        'An appraisal question window asking you to select every tool you can use: bodyweight, dumbbells, barbell, pull-up bar, gym machines, or none of these. Windows for questions already answered are stacked behind it.',
       contract:
-        'A sealed contract window (in Japanese): the goal “Do 30 push-ups in a row”, rank E to D, 30 days, 4 days a week, 6 minutes a day. Its trials are knee push-ups and a weekly review. Its rules: the contract can’t be changed for 30 days once sealed, you can pause or end it any time without a reason, and missed trials never cost EXP or levels.',
-      trial: 'A trial detail window (in Japanese): “Stretching, 7 minutes”, a note to stretch slowly without bouncing and only as far as it doesn’t hurt, a 7-minute timer, a “Report done” button and an option to record it as missed.',
-      rankup: 'The rank-up moment: a violet rank B emblem and the words “Clear progress in ability and results” (in Japanese).',
+        'A sealed contract window: the goal “Do 30 push-ups in a row”, rank E to D, 30 days, 4 days a week, 6 minutes a day. Its trials are a weekly review and knee push-ups. Its rules: the contract can’t be changed once sealed, you can pause or cancel it any time, and missed trials never cost EXP or levels.',
+      trial: 'A trial detail window: “Plank, 58 sec”, split into as many rounds as you like, with a note on form and to stop when it hurts, a 58-second timer, a “Report complete” button and an option to record it as not completed.',
+      rankup: 'The rank-up moment: a violet rank B emblem and the words “Clear progress”.',
       roadmap:
-        'The RANK ROADMAP window (in Japanese): six steps from S down to E, each set as a number of push-ups in a row. The current rank is D and the next is C.',
+        'The RANK ROADMAP window: six steps from S down to E, each set as a number of push-ups in a row. The current rank is D and the next is C.',
       skilltree:
-        'The SKILL TREE (in Japanese): skills branching from the goal “Do 30 push-ups in a row”. “Stable form” and the “Repetition base” after it are acquired; “Staying power” and the final target beyond them are still locked. A “Consistency base” also grows from the goal. Each skill shows five diamonds for its practice level and a rank letter.',
+        'The SKILL TREE: skills branching from the goal “Do 30 push-ups in a row”. “Stable form” and the “Repetition base” after it are acquired; “Staying power” and the final target beyond them are still locked. A “Consistency base” also grows from the goal. Each skill shows five diamonds for its practice level and a rank letter.',
       widgets:
-        'Home Screen widgets (in Japanese): small ones for status (level 27) and the next trial (7 minutes of stretching) with a Done button, a medium one with the level and two trials, and a large one with the level, title, rank C emblem and three trials.',
+        'Home Screen widgets: small ones for status (level 27) and the next trial (a 58-second plank) with a Complete button, a medium one with the level and two trials, and a large one with the level, title, rank C emblem and three trials.',
     },
   },
 };
