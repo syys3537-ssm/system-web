@@ -1,7 +1,7 @@
 # LV1 公式サイト
 
 iOS アプリ「LV1 - AI LV UPシステム」（ホーム画面の名前は LV1。アプリの中の AI の名前は SYSTEM。リポジトリ `../SYSTEM`）の 紹介サイト。
-現実世界の 自己成長 RPG ── 目標を宣言 → 鑑定 → 30 日の契約 → 毎日の試練 → 査定 → 昇格 ── を、
+現実世界の 自己成長 RPG ── 目標を宣言 → 鑑定 → 30 日の契約 → 毎日の試練 → 成果の確認 → 自動の昇格 ── を、
 **ページそのものが SYSTEM WINDOW が 1 枚ずつ 開いていく 流れ**として 見せる 1 ページ構成。
 
 - 日本語（`/`）と 英語（`/en/`）の 2 言語。文言は `src/lib/copy.ts` に 集約（日本語が正。英語は 自然な英語で 書く）
@@ -53,15 +53,15 @@ PW_PATH="$PW" BROWSER_PATH="$BR" node scripts/verify-site.cjs http://localhost:4
 画像は `scripts/prepare-assets.sh` が `../SYSTEM` から 作り、**生成物はコミット済み**（ビルドに ffmpeg は 要らない）。
 AVIF（ffmpeg の libsvtav1）と JPEG の予備。寸法は `src/lib/media.json`。
 
-| サイトでの用途 | 元（../SYSTEM/build/shots/review/） |
+| サイトでの用途 | 元（../SYSTEM/build/shots/site_ja/・英語は site_en/。`scripts/site_shots.sh <iPhone 17 Pro の UDID> ja\|en` が 時計を 2026-12-18 9:41 に 固定して 撮る） |
 |---|---|
-| ヒーロー（メインの SYSTEM WINDOW。観測の知らせを 下げた状態） | `10_main_quiet.png` |
+| ヒーロー（メインの SYSTEM WINDOW。到達点つきの見本 V2・観測の知らせを 下げた状態） | `10_main_quiet.png` |
 | 02 鑑定 | `60_intel_question.png` |
 | 03 契約 | `55_v2_contract.png` |
 | 04 試練 | `11_quest.png` |
 | 06 昇格（紋章のまわりだけ 切り抜き） | `21_rankup.png` |
-| ランクの道のり | `51_v2_roadmap.png` |
-| スキルツリー（SKILL TREE の 見出しから 木の 下端まで 切り抜き） | `51b_v2_skilltree.png`（`-UITestShowcaseV2 -UITestOpen roadmap -UITestScrollEnd`） |
+| ランクの道のり（ランクの窓。アプリ D-252） | `51_v2_roadmap.png` |
+| スキルツリー（ランクの窓の SKILL TREE の 見出しから 木の 下端まで 切り抜き） | `51b_v2_skilltree.png`（`-UITestShowcaseV2 -UITestOpen roadmap -UITestScrollEnd`） |
 | ウィジェット | `40_widgets.png` |
 | favicon・apple-touch-icon・アイコン | `../SYSTEM/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png` |
 | 「LV1」の ロゴ（見出し・ヒーロー・OGP。`media/wordmark.png`） | `../SYSTEM/App/Assets.xcassets/BootLogo.imageset/BootLogo.png` |

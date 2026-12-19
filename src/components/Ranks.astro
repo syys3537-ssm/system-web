@@ -1,7 +1,7 @@
 ---
 /**
- * 3. ランクは 積んだ量でなく 測った結果で上がる。レベル（続けた記録）と ランク（測った結果）を 並べ、
- * E → S の 道のりを アプリの RANK ROADMAP と 同じ並び（上が S）で見せる。条件は アプリの画面に出ている 例の目標のもの。
+ * 3. ランクは 実践した日数と 成果の確認で 自動で 上がる（アプリ D-251・D-252）。レベル（続けた記録）と ランクを 並べ、
+ * E → S の 道のりを 上が S の 並びで見せる。条件は アプリの ランクの窓に 出ている 例の目標（30 日の契約）のもの。
  */
 import Window from './Window.astro';
 import Shot from './Shot.astro';
@@ -16,7 +16,7 @@ const { lang } = Astro.props;
 const t = COPY[lang];
 const r = t.rank;
 /** 例の画面と同じ「いまの位置」 */
-const NOW = 'D';
+const NOW = 'C';
 const rows = RANKS.map((rank, i) => ({ rank, ...r.rows[i]! })).reverse();
 ---
 
@@ -39,7 +39,7 @@ const rows = RANKS.map((rank, i) => ({ rank, ...r.rows[i]! })).reverse();
             <dt class="lbl">RANK</dt>
             <dd>
               <span class="meter__steps" aria-hidden="true">
-                {RANKS.map((_, i) => <i class:list={[i <= 1 && 'on']} />)}
+                {RANKS.map((_, i) => <i class:list={[i <= 2 && 'on']} />)}
               </span>
               <span class="meter__text">{r.rankText}</span>
             </dd>
