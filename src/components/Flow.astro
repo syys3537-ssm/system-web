@@ -1,8 +1,8 @@
 ---
 /**
- * 2. 6 つの段階（宣言 → 鑑定 → 契約 → 試練 → 査定 → 昇格）。
+ * 2. 6 つの段階（宣言 → 鑑定 → 契約 → 試練 → 成果の確認 → 昇格）。昇格は 自動（アプリ D-251）。30 日の 更新は 契約の段に 書く。
  * 段階ごとに 小さな窓が 1 枚ずつ開き、窓と窓は 細い線と 菱形の節で つながる（アプリの 進みの線と同じ部品）。
- * 画面の撮影を 付けるのは 鑑定・契約・試練・昇格の 4 つ（宣言は 例の文、査定は 日数の数字で見せる）。
+ * 画面の撮影を 付けるのは 鑑定・契約・試練・昇格の 4 つ（宣言は 例の文）。
  */
 import Window from './Window.astro';
 import Shot from './Shot.astro';
@@ -49,13 +49,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
                       <p class="declared">
                         <span class="lbl declared__lbl">{f.exampleLabel}</span>
                         <span class="declared__text">{f.example}</span>
-                      </p>
-                    )}
-                    {i === 4 && (
-                      <p class="days" aria-hidden="true">
-                        <span class="lbl">DAY</span>
-                        <span class="num days__n">30</span>
-                        <span class="num days__of">/ 30</span>
                       </p>
                     )}
                   </div>
@@ -158,22 +151,6 @@ const pad = (n: number) => String(n).padStart(2, '0');
     padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--control);
     color: var(--light);
-  }
-
-  /* 05 査定: 30 日が 満ちた */
-  .days {
-    margin-top: 1.25rem;
-    display: flex;
-    align-items: baseline;
-    gap: 0.6rem;
-  }
-  .days__n {
-    font-size: 3.25rem;
-    color: var(--light);
-  }
-  .days__of {
-    font-size: 1.25rem;
-    color: var(--muted);
   }
 
   @media (min-width: 900px) {

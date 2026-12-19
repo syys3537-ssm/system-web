@@ -2,7 +2,7 @@
  * 2 言語の文言の辞書。**日本語が正**。英語は 直訳でなく、英語として 自然な文に する。
  *
  * 言葉は アプリと そろえる: 宣言 Declaration / 鑑定 Appraisal / 契約 Contract / 試練 Trial /
- * 査定 Assessment / 昇格 Promotion / ランク Rank。アプリの文言（画面の言い回し・ランクの名前・規則）を
+ * 成果の確認 Progress check / 昇格 Promotion / ランク Rank。アプリの文言（画面の言い回し・ランクの名前・規則）を
  * 変えたら ここも 合わせる（CLAUDE.md）。
  *
  * 事実の決まり: 価格・ダウンロード数・評価・公開日は 書かない（どれも 未定 / 無い）。
@@ -173,7 +173,7 @@ export const COPY: Record<Lang, Copy> = {
     meta: {
       title: `${APP_NAME} — ${TAGLINE.ja}`,
       description:
-        '目標を宣言すると、SYSTEM があなたを鑑定し、30日の契約と毎日の試練を用意します。ランクが上がるのは、測った結果が条件に届いたときだけ。iPhone 向けに開発中です。',
+        '目標を宣言すると、SYSTEM があなたを鑑定し、30日の契約と毎日の試練を用意します。実践した日数と成果の確認がそろうと、ランクは自動で上がります。iPhone 向けに開発中です。',
       ogAlt: `${APP_NAME} — ${TAGLINE.ja}`,
     },
     skipLink: '本文へ移動',
@@ -201,7 +201,7 @@ export const COPY: Record<Lang, Copy> = {
             head: ['目標を宣言すれば、', '試練が届く。'],
             sub: ['いくつかの問いに', '答えるだけ。', 'AIが、', 'あなた専用の', '毎日のメニューを', '組み立てる。'],
           },
-          { head: ['現実で、', 'レベルを上げろ。'], sub: ['試練をこなして', 'EXPを積み、', '30日ごとの査定で', '昇格を目指す。'] },
+          { head: ['現実で、', 'レベルを上げろ。'], sub: ['試練をこなして', 'EXPを積み、', '続ければ、', 'ランクは', '自動で上がる。'] },
         ],
       },
     },
@@ -212,27 +212,27 @@ export const COPY: Record<Lang, Copy> = {
       stages: [
         { name: '宣言', line: 'なりたい姿を、自分の言葉で。' },
         { name: '鑑定', line: '時間・経験・体の調子。問いに答えると、到達点の案が出る。' },
-        { name: '契約', line: '30日間・週に何日・1日何分。確かめてから、締結する。' },
+        { name: '契約', line: '30日間・週に何日・1日何分。確かめてから、締結する。30日が満ちたら、次の30日の強さを選ぶ。' },
         { name: '試練', line: '今日の試練は、回数か時間で示される。終えたら、報告する。' },
-        { name: '査定', line: '30日が満ちたら、記録と測った結果で査定する。' },
-        { name: '昇格', line: '条件に届けば、ランクがひとつ上がる。次の30日は、強さを選んで続ける。' },
+        { name: '成果の確認', line: '次のランクが近づくと、成果の確認が試練に出る。測って、記録する。' },
+        { name: '昇格', line: '実践した日数と成果の確認がそろった日に、ランクが自動で上がる。30日を待たず、申請もいらない。' },
       ],
       example: '腕立て伏せを連続30回できるようになる',
       exampleLabel: 'DECLARED',
     },
     rank: {
-      heading: ['ランクは、', '積んだ量では', '上がらない。'],
-      body: 'EXPや日数をいくら重ねても、ランクは動きません。宣言した目標に向けて測った結果が、条件に届いたときだけ上がります。S級に届いた後も、同じ試練を続ける維持の契約で、EXPを積めます。',
+      heading: ['ランクは、', '続けた日々と', '確かめた成果で', '上がる。'],
+      body: 'D級とC級は、実践した日数で上がります。B級からは、日数に加えて成果の確認が要り、S級は宣言した最終目標の達成です。条件がそろった日に、申請なしで自動で昇格します。EXPだけでは、ランクは動きません。S級に届いた後も、同じ試練を続ける維持の契約で、EXPを積めます。',
       levelText: '続けた記録。試練を終えるたびに増え、昇格するほど1回の量も増える。',
-      rankText: '測った結果。条件に届いたときだけ上がる。',
+      rankText: '実践した日数と成果の確認。そろった日に自動で上がる。',
       exampleLabel: '例：腕立て伏せを連続30回',
       rows: [
         { name: '新しい挑戦を開始', criterion: '契約を締結して、試練を始める' },
-        { name: '基礎を確立', criterion: '続けてできる回数 11回以上' },
-        { name: '初期成果', criterion: '続けてできる回数 16回以上' },
-        { name: '明確な向上', criterion: '続けてできる回数 21回以上' },
-        { name: '高度な成果', criterion: '続けてできる回数 26回以上' },
-        { name: '最終到達点', criterion: '30回以上を、別の日に2回' },
+        { name: '基礎を確立', criterion: '実践 2日' },
+        { name: '初期成果', criterion: '実践 4日' },
+        { name: '明確な向上', criterion: '実践 10日 ＋ 中間課題の確認' },
+        { name: '高度な成果', criterion: '実践 16日 ＋ 主要課題の確認' },
+        { name: '最終到達点', criterion: '最終目標：続けてできる回数 30回' },
       ],
       rankAria: '{r}級',
       nowLabel: 'NOW',
@@ -240,7 +240,7 @@ export const COPY: Record<Lang, Copy> = {
     skill: {
       heading: ['試練をこなすと、', '技能の木が', '育つ。'],
       body: '目標は、前提でつながった技能の木に分かれます。試練を達成するたびに、つながる技能の実践レベルが、自動で上がります。',
-      note: '習得したかどうかは、練習の数ではなく、昇格の条件で確かめます。',
+      note: '習得したかどうかは、練習の数ではなく、成果の確認で確かめます。',
       levelAria: '実践レベル 5 のうち {n}',
     },
     widget: {
@@ -607,7 +607,7 @@ export const COPY: Record<Lang, Copy> = {
       },
     },
     alt: {
-      main: 'メインの SYSTEM WINDOW。レベル27、称号「探求者」、今日の試練3つ（腕立て伏せ17回・プランク58秒は達成済み、ストレッチ7分が残り）とデイリーボーナス、目標「腕立て伏せを連続30回できるようになる」と C級の紋章、契約の18日目。',
+      main: 'メインの SYSTEM WINDOW。レベル14、称号「探求者」、今日の試練「膝つき腕立て伏せ 18回」とデイリーボーナス、目標「腕立て伏せを連続30回できるようになる」と C級の紋章、契約の10日目。目標の下に「B級まで あと 6 日 実践」「残り：成果確認 1 件」。',
       appraisal:
         '鑑定の問いの窓。「いまの所属に最も近いものを選択してください」と4つの選択肢。答えた問いの窓が後ろに重なっている。',
       contract:
@@ -615,7 +615,7 @@ export const COPY: Record<Lang, Copy> = {
       trial: '試練の詳細の窓。「ストレッチ 7分」、反動をつけず痛みのない範囲でゆっくり伸ばすという説明、7分のタイマー、「達成を報告する」ボタンと「未達成として記録する」。',
       rankup: 'ランクアップの演出。紫の B級の紋章と「明確な能力・成果の向上」の文字。',
       roadmap:
-        'RANK ROADMAP の窓。S級からE級まで6段の条件が、続けてできる腕立て伏せの回数で並び、いまはD級、次はC級。',
+        'RANK の窓。目標「腕立て伏せを連続30回できるようになる」、いまはC級で次はB級、「B級まで あと 6 日 実践」「試練を 続けると 自動で 昇格します」。条件は 実践日数 4／10日と、続けてできる腕立て伏せ21回以上の確認（あと4日 実践すると 試練に出る）。道のりは E 契約を結ぶ・D 実践2日・C 実践4日・B 実践10日＋中間課題・A 実践16日＋主要課題・S 最終目標の達成。',
       skilltree:
         'SKILL TREE。目標「腕立て伏せを連続30回できるようになる」から技能が枝分かれした木。「フォームの安定」と、その先の「反復の土台」は習得済み、その先の「持続する力」と「到達点」はまだ閉じている。目標の根からは「継続の土台」も伸びている。各技能に、実践レベルを示す5つの菱形とランクの文字が付く。',
       widgets:
@@ -627,7 +627,7 @@ export const COPY: Record<Lang, Copy> = {
     meta: {
       title: `${APP_NAME} — ${TAGLINE.en}`,
       description:
-        'Declare a real goal. The SYSTEM appraises you, then sets a 30-day contract and a trial for every day. Your rank only rises when a measured result meets the bar. In development for iPhone.',
+        'Declare a real goal. The SYSTEM appraises you, then sets a 30-day contract and a trial for every day. As practice days add up and progress checks are met, your rank rises on its own. In development for iPhone.',
       ogAlt: `${APP_NAME} — ${TAGLINE.en}`,
     },
     skipLink: 'Skip to content',
@@ -657,7 +657,7 @@ export const COPY: Record<Lang, Copy> = {
           },
           {
             head: ['Level up', 'in real life.'],
-            sub: ['Clear Trials', 'to earn EXP.', 'Aim for Promotion', 'at each 30-day Assessment.'],
+            sub: ['Clear Trials', 'to earn EXP.', 'Keep at it,', 'and your rank', 'rises on its own.'],
           },
         ],
       },
@@ -673,27 +673,27 @@ export const COPY: Record<Lang, Copy> = {
           name: 'Appraisal',
           line: 'Answer a few questions — time, experience, physical limits. The SYSTEM proposes where this can lead.',
         },
-        { name: 'Contract', line: '30 days, which weekdays, how many minutes. Read it, then seal it.' },
+        { name: 'Contract', line: '30 days, which weekdays, how many minutes. Read it, then seal it. When the 30 days are up, choose how hard to push next.' },
         { name: 'Trial', line: 'Each trial comes with a count or a time. Finish it, then report it.' },
-        { name: 'Assessment', line: 'When the 30 days are up, the SYSTEM assesses your record and measured results.' },
-        { name: 'Promotion', line: 'Meet the bar and your rank goes up one step. For the next 30 days, you choose how hard to push.' },
+        { name: 'Progress check', line: 'As the next rank comes into reach, a progress check appears in your trials. Measure it, then record it.' },
+        { name: 'Promotion', line: 'The day your practice days and progress checks are both met, your rank goes up on its own. No waiting for day 30, no application.' },
       ],
       example: 'Do 30 push-ups in a row',
       exampleLabel: 'DECLARED',
     },
     rank: {
-      heading: ['Rank isn’t farmed.', 'It’s measured.'],
-      body: 'Piling up EXP or days won’t move your rank. It rises only when a measured result toward your declared goal meets the bar. Once you reach rank S, a maintenance contract keeps the same trials going — and keeps the EXP coming.',
+      heading: ['Rank rises with', 'the days you practice', 'and the progress you prove.'],
+      body: 'Ranks D and C come from practice days. From rank B on, you also pass progress checks, and rank S means reaching the final goal you declared. The day the conditions are met, you’re promoted automatically — no application needed. EXP alone never moves your rank. Once you reach rank S, a maintenance contract keeps the same trials going — and keeps the EXP coming.',
       levelText: 'How consistently you show up. Grows with every trial — and each trial is worth more as you get promoted.',
-      rankText: 'What you can actually do. Rises only when you meet the bar.',
+      rankText: 'Practice days plus progress checks. Rises on its own once both are met.',
       exampleLabel: 'Example: 30 push-ups in a row',
       rows: [
         { name: 'A new challenge begins', criterion: 'Seal the contract and start the trials' },
-        { name: 'Foundation set', criterion: '11+ push-ups in a row' },
-        { name: 'First results', criterion: '16+ push-ups in a row' },
-        { name: 'Clear progress', criterion: '21+ push-ups in a row' },
-        { name: 'Advanced results', criterion: '26+ push-ups in a row' },
-        { name: 'Final goal', criterion: '30+ in a row, on two separate days' },
+        { name: 'Foundation set', criterion: '2 practice days' },
+        { name: 'First results', criterion: '4 practice days' },
+        { name: 'Clear progress', criterion: '10 practice days + midpoint task' },
+        { name: 'Advanced results', criterion: '16 practice days + major task' },
+        { name: 'Final goal', criterion: 'Final goal: 30 push-ups in a row' },
       ],
       rankAria: 'Rank {r}',
       nowLabel: 'NOW',
@@ -701,7 +701,7 @@ export const COPY: Record<Lang, Copy> = {
     skill: {
       heading: ['Clear your trials.', 'Watch the skill tree', 'grow.'],
       body: 'Your goal branches into a tree of skills, linked by what each one builds on. Every trial you complete raises the practice level of the skills it trains — automatically.',
-      note: 'Practice alone never marks a skill as mastered. Mastery is confirmed by the promotion requirements.',
+      note: 'Practice alone never marks a skill as mastered. Mastery is confirmed by progress checks.',
       levelAria: 'Practice level {n} of 5',
     },
     widget: {
@@ -1068,15 +1068,15 @@ export const COPY: Record<Lang, Copy> = {
       },
     },
     alt: {
-      main: 'The main SYSTEM WINDOW: level 27 with the title “Seeker”, three trials for today (29 squats and 22 glute bridges done, a 58-second plank left) with a daily bonus, and the goal “Do 30 push-ups in a row” with a rank C emblem, on day 18 of the contract.',
+      main: 'The main SYSTEM WINDOW: level 14 with the title “Seeker”, today’s trial “Knee push-ups, 18 reps” with a daily bonus, and the goal “Do 30 push-ups in a row” with a rank C emblem, on day 10 of the contract. Under the goal: “6 more practice days to Rank B” and “Left: 1 progress check(s)”.',
       appraisal:
         'An appraisal question window asking you to select every tool you can use: bodyweight, dumbbells, barbell, pull-up bar, gym machines, or none of these. Windows for questions already answered are stacked behind it.',
       contract:
         'A sealed contract window: the goal “Do 30 push-ups in a row”, rank E to D, 30 days, 4 days a week, 6 minutes a day. Its trials are a weekly review and knee push-ups. Its rules: the contract can’t be changed once sealed, you can pause or cancel it any time, and missed trials never cost EXP or levels.',
-      trial: 'A trial detail window: “Plank, 58 sec”, split into as many rounds as you like, with a note on form and to stop when it hurts, a 58-second timer, a “Report complete” button and an option to record it as not completed.',
+      trial: 'A trial detail window: “Stretching, 7 min”, stretch slowly without bouncing, within a pain-free range, a 7-minute timer, a “Report complete” button and an option to record it as not completed.',
       rankup: 'The rank-up moment: a violet rank B emblem and the words “Clear progress”.',
       roadmap:
-        'The RANK ROADMAP window: six steps from S down to E, each set as a number of push-ups in a row. The current rank is D and the next is C.',
+        'The RANK window: the goal “Do 30 push-ups in a row”, now rank C with rank B next, “6 more practice days to Rank B” and “Keep doing your Trials and you will be promoted automatically”. Criteria: practice days 4 of 10, and a check of 21+ push-ups in a row that appears in your trials after 4 more practice days. The roadmap: E sign a contract, D 2 practice days, C 4 practice days, B 10 practice days + midpoint task, A 16 practice days + major task, S reach the final goal.',
       skilltree:
         'The SKILL TREE: skills branching from the goal “Do 30 push-ups in a row”. “Stable form” and the “Repetition base” after it are acquired; “Staying power” and the final target beyond them are still locked. A “Consistency base” also grows from the goal. Each skill shows five diamonds for its practice level and a rank letter.',
       widgets:
