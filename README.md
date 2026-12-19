@@ -1,7 +1,7 @@
 # LV1 公式サイト
 
 iOS アプリ「LV1 - AI LV UPシステム」（ホーム画面の名前は LV1。アプリの中の AI の名前は SYSTEM。リポジトリ `../SYSTEM`）の 紹介サイト。
-現実世界の 自己成長 RPG ── 目標を宣言 → 鑑定 → 30 日の契約 → 毎日の試練 → 査定 → 昇格 ── を、
+現実世界の 自己成長 RPG ── 目標を宣言 → 鑑定 → 30 日の契約 → 毎日の試練 → 成果の確認 → 自動の昇格 ── を、
 **ページそのものが SYSTEM WINDOW が 1 枚ずつ 開いていく 流れ**として 見せる 1 ページ構成。
 
 - 日本語（`/`）と 英語（`/en/`）の 2 言語。文言は `src/lib/copy.ts` に 集約（日本語が正。英語は 自然な英語で 書く）
@@ -34,15 +34,18 @@ npm run fonts        # 文言を 変えたら: 書体の サブセットを 作�
 npm run fonts:check  # いまの文言の字が サブセットに 全部あるか
 ```
 
-OGP 画像と 公開前の 機械チェック（ブラウザは 新しく 入れない。手元の Playwright と Chromium 系ブラウザを使う）:
+OGP 画像と 公開前の 機械チェック（ブラウザは 新しく 入れない。手元の Playwright と、その **画面の無い ブラウザ**〔`~/Library/Caches/ms-playwright/chromium_headless_shell-*`〕を使う）:
 
 ```bash
 PW="$(ls -d ~/.npm/_npx/*/node_modules/playwright | head -1)"
-BR="/Applications/Arc.app/Contents/MacOS/Arc"   # Chrome があれば そのパスでもよい
-npm run build && PW_PATH="$PW" BROWSER_PATH="$BR" node scripts/make-ogp.cjs        # → public/ogp.png
+npm run build && PW_PATH="$PW" node scripts/make-ogp.cjs        # → public/ogp.png
 npx astro preview --port 4329 &
-PW_PATH="$PW" BROWSER_PATH="$BR" node scripts/verify-site.cjs http://localhost:4329/system-web/ docs/screenshots
+PW_PATH="$PW" node scripts/verify-site.cjs http://localhost:4329/system-web/ docs/screenshots
+kill %1   # 立てた preview を 止める
 ```
+
+**`BROWSER_PATH` に Arc を 渡さない**（2026-12-20。Arc は 画面なしの 指定を 守らず、ページごとに 空の窓を 出し続けて 操作が できなくなった）。
+起動は `scripts/headless-browser.cjs` の 1 か所: 最初の 1 ページで 画面なしで 動いているかを 確かめ、違えば すぐ 閉じて 止まる。全体は 5 分（`BROWSER_LIMIT_SEC`）で 打ち切る。
 
 `verify-site.cjs` が 見るもの（トップ・規約・ポリシー・サポートの ja / en の 8 ページ）: 7 つの幅で 横に はみ出さない・文節や画面が 窓から はみ出さない・404 と JS のエラーが 無い・
 外部への リクエストが 無い・3 書体が 読み込まれる・押せる所が 44px 以上（文の中の リンクは 除く）・JS なしと 動きを減らす設定で 全部の窓が 見える・canonical / hreflang / OGP。
@@ -53,15 +56,15 @@ PW_PATH="$PW" BROWSER_PATH="$BR" node scripts/verify-site.cjs http://localhost:4
 画像は `scripts/prepare-assets.sh` が `../SYSTEM` から 作り、**生成物はコミット済み**（ビルドに ffmpeg は 要らない）。
 AVIF（ffmpeg の libsvtav1）と JPEG の予備。寸法は `src/lib/media.json`。
 
-| サイトでの用途 | 元（../SYSTEM/build/shots/review/） |
+| サイトでの用途 | 元（../SYSTEM/build/shots/site_ja/・英語は site_en/。`scripts/site_shots.sh <iPhone 17 Pro の UDID> ja\|en` が 時計を 2026-12-18 9:41 に 固定して 撮る） |
 |---|---|
-| ヒーロー（メインの SYSTEM WINDOW。観測の知らせを 下げた状態） | `10_main_quiet.png` |
+| ヒーロー（メインの SYSTEM WINDOW。到達点つきの見本 V2・観測の知らせを 下げた状態） | `10_main_quiet.png` |
 | 02 鑑定 | `60_intel_question.png` |
 | 03 契約 | `55_v2_contract.png` |
 | 04 試練 | `11_quest.png` |
 | 06 昇格（紋章のまわりだけ 切り抜き） | `21_rankup.png` |
-| ランクの道のり | `51_v2_roadmap.png` |
-| スキルツリー（SKILL TREE の 見出しから 木の 下端まで 切り抜き） | `51b_v2_skilltree.png`（`-UITestShowcaseV2 -UITestOpen roadmap -UITestScrollEnd`） |
+| ランクの道のり（ランクの窓。アプリ D-252） | `51_v2_roadmap.png` |
+| スキルツリー（ランクの窓の SKILL TREE の 見出しから 木の 下端まで 切り抜き） | `51b_v2_skilltree.png`（`-UITestShowcaseV2 -UITestOpen roadmap -UITestScrollEnd`） |
 | ウィジェット | `40_widgets.png` |
 | favicon・apple-touch-icon・アイコン | `../SYSTEM/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png` |
 | 「LV1」の ロゴ（見出し・ヒーロー・OGP。`media/wordmark.png`） | `../SYSTEM/App/Assets.xcassets/BootLogo.imageset/BootLogo.png` |

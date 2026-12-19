@@ -8,13 +8,14 @@ iOS アプリ「LV1 - AI LV UPシステム」（ホーム画面の名前は LV1�
 - **`main` に push すると GitHub Actions が 即 公開する**（`.github/workflows/deploy.yml`）。**push は 毎回 持ち主の 合図を 待つ**。前の承認は 次に 持ち越さない
 - GitHub の リポジトリ作成・remote の追加・Pages の設定は 持ち主が やる（Claude は しない）
 - push の前に `npm run build`（0 errors）・`npm run fonts:check`・`scripts/verify-site.cjs`（OK: 問題なし）を 通し、diff を 見直す
+- **ブラウザを 使う スクリプト（`verify-site.cjs`・`make-ogp.cjs`）に `BROWSER_PATH` を 渡さない**（Playwright の 画面の無い ブラウザを 使う。Arc は 窓を 出し続けて 持ち主の 操作を 妨げた。2026-12-20）。起動は `scripts/headless-browser.cjs` の 1 か所で、画面なしで 動いていなければ 1 ページ目で 止まる
 
 ## 文言
 
 - **文言は `src/lib/copy.ts` に ja / en の 両方**。片方だけ 足さない（型が タプルなので `npm run build` が 落とす）。日本語が正、英語は 直訳でなく 自然な英語
 - 名前・ひとこと・URL・著作権の名前は `src/lib/site.ts` の 定数だけ。ほかの場所に 直書きしない
-- **アプリと 言葉を そろえる**: 宣言 / 鑑定 / 契約 / 試練 / 査定 / 昇格 / ランク、ランクの名前（`../SYSTEM/ProjectSystemKit/.../Basics.swift`・RANK ROADMAP）、規則（休止・中止は いつでも 等）。アプリの文言や 仕様が 変わったら ここも 合わせる
-- **スキルツリー**（`SkillTree.astro`。アプリの D-244）: 試練の達成で 上がるのは「実践レベル」。**「習得」「熟練度」と 書かない**（習得は 昇格の条件で 確かめる。アプリと 同じ 線引き）
+- **アプリと 言葉を そろえる**: 宣言 / 鑑定 / 契約 / 試練 / 成果の確認 / 昇格（自動。アプリ D-251） / ランク、ランクの名前（`../SYSTEM/ProjectSystemKit/.../Basics.swift`・RANK ROADMAP）、規則（休止・中止は いつでも 等）。アプリの文言や 仕様が 変わったら ここも 合わせる
+- **スキルツリー**（`SkillTree.astro`。アプリの D-244）: 試練の達成で 上がるのは「実践レベル」。**「習得」「熟練度」と 書かない**（習得は 成果の確認で 確かめる。アプリと 同じ 線引き）
 - **画面の撮影は 日本語**（アプリ側の `scripts/shots.sh` が 毎回 `-AppleLanguages (ja)` を 渡す。シミュレーターに 英語の設定が 残っていても 変わらない。2026-12-14）
 - **事実だけを 書く**: 価格・ダウンロード数・評価・公開日を 作らない。アプリが していないこと・確かめていないことを 書かない（例: ロック画面のウィジェットは 未検証なので 書いていない）。プライバシーの節は `../SYSTEM/docs/SECURITY.md` と 一致させる
 - 持ち主の 名前・メールを 入れない（著作権表示の 名前は 持ち主が `COPYRIGHT_HOLDER`、規約・ポリシーの 運営者と 問い合わせ先は `OPERATOR_NAME`・`CONTACT_EMAIL` に 入れる。空のあいだは「（公開前に 記入）」）
@@ -49,6 +50,6 @@ iOS アプリ「LV1 - AI LV UPシステム」（ホーム画面の名前は LV1�
 
 ## 素材
 
-- 画像は `scripts/prepare-assets.sh` が `../SYSTEM/build/shots/review/` と アイコンから 作る（生成物は コミット）。**`public/media` に 手で 画像を 置かない**
+- 画像は `scripts/prepare-assets.sh` が `../SYSTEM/build/shots/site_ja/`（英語は `site_en/`。アプリの `scripts/site_shots.sh`）と アイコンから 作る（生成物は コミット）。**`public/media` に 手で 画像を 置かない**
 - 画面の撮影は **仮**（アプリの UI が 公開前に 変わる。2026-12-12 に 撮り直した）。アイコン・ロゴ・OGP は アプリの「LV1」（D-204）
 - `../SYSTEM` は 読むだけ。そこで make / xcodebuild を 走らせない・ファイルを 変えない

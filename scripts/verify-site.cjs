@@ -1,14 +1,14 @@
 // 公開前の 機械チェックと 撮影。`npm run build` → `npx astro preview --port 4329` を 立ててから:
 //   PW_PATH="$(ls -d ~/.npm/_npx/*/node_modules/playwright | head -1)" \
-//   BROWSER_PATH="/Applications/Arc.app/Contents/MacOS/Arc" \
 //   node scripts/verify-site.cjs http://localhost:4329/system-web/ docs/screenshots
-// ブラウザは 新しく入れない（手元の Chromium 系を BROWSER_PATH で渡す。make-ogp.cjs と同じ）。
+// ブラウザは Playwright 専用の 画面の無い ブラウザ（窓を 出さない。起動は headless-browser.cjs の 1 か所。**Arc を 渡さない**。2026-12-20）。
 // 見るもの（トップ・利用規約・プライバシーポリシー・サポートの ja / en。PAGES は site.ts の PagePath と そろえる）:
 // 横に はみ出さない / 見出しの 文節が 窓から はみ出さない / 404 が無い / 外部への リクエストが 1 つも無い /
 // 書体が 3 つとも 読み込まれる / JS なし・動きを減らす設定でも 窓が 全部 見える / canonical・hreflang・OGP がある。
 // 公開前に 埋める値（site.ts の OPERATOR_NAME・CONTACT_EMAIL）が 空なら 警告（WARN）を出す。失敗には 数えない。
 // 撮影: トップは 全画面（ja / en × 携帯 / 机上）と JS なし、ほかの ページは 携帯の 全画面。
 const { chromium } = require(process.env.PW_PATH || 'playwright');
+const { launchHeadless } = require('./headless-browser.cjs');
 const fs = require('fs');
 
 (async () => {
@@ -16,7 +16,7 @@ const fs = require('fs');
   if (!base || !outDir) throw new Error('使い方: node scripts/verify-site.cjs <URL> <撮影の置き場>');
   fs.mkdirSync(outDir, { recursive: true });
   const origin = new URL(base).origin;
-  const browser = await chromium.launch(process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : {});
+  const { browser, close } = await launchHeadless(chromium);
   const problems = [];
   const note = (m) => {
     problems.push(m);
@@ -152,7 +152,7 @@ const fs = require('fs');
     }
   }
 
-  await browser.close();
+  await close();
   // 公開前に 埋める値は 警告だけ（失敗に 数えない。README「公開までに 持ち主が やること」）
   for (const [n, tags] of unfilled) console.log(`WARN 公開前に 記入: ${n}（src/lib/site.ts）が 空 — ${tags.join(' ')}`);
   console.log(problems.length ? `\n${problems.length} 件の 問題` : '\nOK: 問題なし');
