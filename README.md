@@ -34,15 +34,18 @@ npm run fonts        # 文言を 変えたら: 書体の サブセットを 作�
 npm run fonts:check  # いまの文言の字が サブセットに 全部あるか
 ```
 
-OGP 画像と 公開前の 機械チェック（ブラウザは 新しく 入れない。手元の Playwright と Chromium 系ブラウザを使う）:
+OGP 画像と 公開前の 機械チェック（ブラウザは 新しく 入れない。手元の Playwright と、その **画面の無い ブラウザ**〔`~/Library/Caches/ms-playwright/chromium_headless_shell-*`〕を使う）:
 
 ```bash
 PW="$(ls -d ~/.npm/_npx/*/node_modules/playwright | head -1)"
-BR="/Applications/Arc.app/Contents/MacOS/Arc"   # Chrome があれば そのパスでもよい
-npm run build && PW_PATH="$PW" BROWSER_PATH="$BR" node scripts/make-ogp.cjs        # → public/ogp.png
+npm run build && PW_PATH="$PW" node scripts/make-ogp.cjs        # → public/ogp.png
 npx astro preview --port 4329 &
-PW_PATH="$PW" BROWSER_PATH="$BR" node scripts/verify-site.cjs http://localhost:4329/system-web/ docs/screenshots
+PW_PATH="$PW" node scripts/verify-site.cjs http://localhost:4329/system-web/ docs/screenshots
+kill %1   # 立てた preview を 止める
 ```
+
+**`BROWSER_PATH` に Arc を 渡さない**（2026-12-20。Arc は 画面なしの 指定を 守らず、ページごとに 空の窓を 出し続けて 操作が できなくなった）。
+起動は `scripts/headless-browser.cjs` の 1 か所: 最初の 1 ページで 画面なしで 動いているかを 確かめ、違えば すぐ 閉じて 止まる。全体は 5 分（`BROWSER_LIMIT_SEC`）で 打ち切る。
 
 `verify-site.cjs` が 見るもの（トップ・規約・ポリシー・サポートの ja / en の 8 ページ）: 7 つの幅で 横に はみ出さない・文節や画面が 窓から はみ出さない・404 と JS のエラーが 無い・
 外部への リクエストが 無い・3 書体が 読み込まれる・押せる所が 44px 以上（文の中の リンクは 除く）・JS なしと 動きを減らす設定で 全部の窓が 見える・canonical / hreflang / OGP。
