@@ -18,7 +18,7 @@ ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libsvtav1 || { echo "ffmpeg 
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APP="$(cd "$ROOT/../SYSTEM" && pwd)"
-SHOTS="${SHOTS_DIR:-$APP/build/shots/review}"
+SHOTS="${SHOTS_DIR:-$APP/build/shots/site_ja}"  # アプリの scripts/site_shots.sh <UDID> ja が 撮る（時計を 2026-12-18 9:41 に 固定）
 # 英語のページの 画面（アプリの scripts/site_shots.sh <UDID> en が 撮る。名前は 同じ）。サイトでは 名前に -en を 付ける
 SHOTS_EN="${SHOTS_EN_DIR:-$APP/build/shots/site_en}"
 ICON="$APP/App/Assets.xcassets/AppIcon.appiconset/icon-1024.png"
@@ -48,18 +48,18 @@ shot() {
 
 TOP="crop=iw:ih-170:0:170"
 screens() {
-  shot 10_main_quiet    main      "$TOP"                    # ヒーロー: メインの SYSTEM WINDOW（観測の知らせを 下げた状態。-UITestQuiet）
+  shot 10_main_quiet    main      "$TOP"                    # ヒーロー: メインの SYSTEM WINDOW（到達点つきの見本 V2・観測の知らせを 下げた状態。-UITestQuiet）
   shot 60_intel_question appraisal "$TOP"                   # 02 鑑定: 問いの窓（答えた窓が 後ろに重なる）
   shot 55_v2_contract   contract  "$TOP"                    # 03 契約: 締結済みの契約（30 日・週の日数・規則）
   shot 11_quest         trial     "$TOP"                    # 04 試練: 試練の詳細（タイマー・達成を報告する）
   shot 21_rankup        rankup    "crop=iw:1260:0:700"      # 06 昇格: ランクアップの演出（紋章のまわりだけ）
-  shot 51_v2_roadmap    roadmap   "$TOP"                    # ランク: RANK ROADMAP
-  shot 51b_v2_skilltree skilltree "crop=iw:$SKILL_H:0:$SKILL_Y"  # スキルツリー: ロードマップの下の SKILL TREE（見出しから 木の 下端まで。D-244。英語は 説明が 3 行に 折れて 60px 上に ずれる）
+  shot 51_v2_roadmap    roadmap   "$TOP"                    # ランク: ランクの窓（条件・道のり。アプリ D-252）
+  shot 51b_v2_skilltree skilltree "crop=iw:$SKILL_H:0:$SKILL_Y"  # スキルツリー: ランクの窓の 下の SKILL TREE（見出しから 木の 下端まで。D-244・D-252。日英とも 説明は 2 行）
   shot 40_widgets       widgets   "$TOP"                    # ウィジェット（ホーム画面）
 }
 # 日本語（名前は そのまま）と 英語（名前に -en。英語の ページが 使う。Shot.astro）
-SRC="$SHOTS" SUFFIX="" SKILL_Y=1160 SKILL_H=1100 screens
-SRC="$SHOTS_EN" SUFFIX="-en" SKILL_Y=1100 SKILL_H=1160 screens
+SRC="$SHOTS" SUFFIX="" SKILL_Y=500 SKILL_H=1100 screens
+SRC="$SHOTS_EN" SUFFIX="-en" SKILL_Y=500 SKILL_H=1100 screens
 
 # ---- アイコンと ロゴ（アプリの アイコン「LV1」。D-204）----
 # ロゴは 透過の PNG の まま 縮める（見出しで 約 176px・その 2 倍強。寸法 480×190 は Wordmark.astro と OGP の型紙が 前提に している）

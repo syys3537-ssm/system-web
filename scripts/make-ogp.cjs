@@ -2,13 +2,13 @@
 // 名前とひとことは src/lib/site.ts（APP_NAME・TAGLINE）、紋章は ビルドした dist/index.html から 取る（サイトと同じ SVG）。
 // 先に `npm run build` と `npm run fonts` を済ませておく。
 //
-// ブラウザは 新しく入れない。手元の Playwright（npx の キャッシュ）と、手元にある Chromium 系の ブラウザを使う:
-//   PW_PATH="$(ls -d ~/.npm/_npx/*/node_modules/playwright | head -1)" \
-//   BROWSER_PATH="/Applications/Arc.app/Contents/MacOS/Arc" node scripts/make-ogp.cjs
-// （BROWSER_PATH を省くと Playwright 自身の ブラウザを探す。入っていなければ 失敗する）
+// ブラウザは 新しく入れない。手元の Playwright（npx の キャッシュ）と その 画面の無い ブラウザを使う（窓を 出さない。headless-browser.cjs）:
+//   PW_PATH="$(ls -d ~/.npm/_npx/*/node_modules/playwright | head -1)" node scripts/make-ogp.cjs
+// **Arc を BROWSER_PATH に 渡さない**（画面なしの 指定を 守らず 窓が 出続けた。2026-12-20）
 const fs = require('fs');
 const path = require('path');
 const { chromium } = require(process.env.PW_PATH || 'playwright');
+const { launchHeadless } = require('./headless-browser.cjs');
 
 const root = path.resolve(__dirname, '..');
 const site = fs.readFileSync(path.join(root, 'src/lib/site.ts'), 'utf8');
@@ -36,7 +36,7 @@ const tmp = path.join(root, 'scripts/.ogp.rendered.html');
 fs.writeFileSync(tmp, html);
 
 (async () => {
-  const browser = await chromium.launch(process.env.BROWSER_PATH ? { executablePath: process.env.BROWSER_PATH } : {});
+  const { browser, close } = await launchHeadless(chromium);
   try {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
     await page.goto('file://' + tmp);
@@ -45,7 +45,7 @@ fs.writeFileSync(tmp, html);
     await page.screenshot({ path: path.join(root, 'public/ogp.png') });
     console.log('done → public/ogp.png');
   } finally {
-    await browser.close();
+    await close();
     fs.rmSync(tmp, { force: true });
   }
 })();
