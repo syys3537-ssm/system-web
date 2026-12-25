@@ -1,8 +1,8 @@
 ---
 /**
- * 2. 6 つの段階（宣言 → 鑑定 → 契約 → 試練 → 成果の確認 → 昇格）。昇格は 自動（アプリ D-251）。30 日の 更新は 契約の段に 書く。
+ * 2. 6 つの段階（宣言 → 適性チェック → 契約 → クエスト → ランクアップクエスト → ランクアップ）。ランクアップは 自動（アプリ D-251）。30 日の 更新は 契約の段に 書く。
  * 段階ごとに 小さな窓が 1 枚ずつ開き、窓と窓は 細い線と 菱形の節で つながる（アプリの 進みの線と同じ部品）。
- * 画面の撮影を 付けるのは 鑑定・契約・試練・昇格の 4 つ（宣言は 例の文）。
+ * 画面の撮影を 付けるのは 適性チェック・契約・クエスト・ランクアップクエスト・ランクアップの 5 つ（宣言は 例の文）。
  */
 import Window from './Window.astro';
 import Shot from './Shot.astro';
@@ -17,7 +17,7 @@ const t = COPY[lang];
 const f = t.flow;
 
 type Name = Exclude<keyof typeof media, `${string}-en`>;
-const shots: (Name | null)[] = [null, 'appraisal', 'contract', 'trial', null, 'rankup'];
+const shots: (Name | null)[] = [null, 'appraisal', 'contract', 'trial', 'rankupquest', 'rankup'];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 
@@ -34,7 +34,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
         f.stages.map((s, i) => {
           const shot = shots[i];
           return (
-            <li class:list={['stage', shot && 'stage--shot', shot === 'rankup' && 'stage--wide']}>
+            <li class:list={['stage', shot && 'stage--shot', (shot === 'rankup' || shot === 'rankupquest') && 'stage--wide']}>
               <Window title={f.stageLabel} value={`${pad(i + 1)} / 06`} class="stage__win" as="article" labelledby={`stage-${i + 1}`}>
                 <div class="stage__grid">
                   <div class="stage__text">
@@ -57,7 +57,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                       name={shot}
                       lang={lang}
                       alt={t.alt[shot as keyof typeof t.alt]}
-                      max={shot === 'rankup' ? '16rem' : '13.5rem'}
+                      max={shot === 'rankup' || shot === 'rankupquest' ? '16rem' : '13.5rem'}
                       class="stage__shot"
                     />
                   )}
