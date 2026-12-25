@@ -1,8 +1,8 @@
 /**
  * 2 言語の文言の辞書。**日本語が正**。英語は 直訳でなく、英語として 自然な文に する。
  *
- * 言葉は アプリと そろえる: 宣言 Declaration / 鑑定 Appraisal / 契約 Contract / 試練 Trial /
- * 成果の確認 Progress check / 昇格 Promotion / ランク Rank。アプリの文言（画面の言い回し・ランクの名前・規則）を
+ * 言葉は アプリと そろえる（アプリ D-254。日本語は ゲームで なじみのある言葉、英語は 前のまま）: 目標（宣言する）Declaration / 適性チェック Appraisal /
+ * 契約 Contract / クエスト Trial / ランクアップクエスト Rank-Up Quest / ランクアップ Promotion / スキル Skill / Bランク Rank B。アプリの文言（画面の言い回し・ランクの名前・規則）を
  * 変えたら ここも 合わせる（CLAUDE.md）。
  *
  * 事実の決まり: 価格・ダウンロード数・評価・公開日は 書かない（どれも 未定 / 無い）。
@@ -83,7 +83,7 @@ export interface Copy {
     plain: string;
     platform: string;
     shotCaption: string;
-    /** 最初の画面の 動画（起動 → 宣言 → 鑑定 → 試練の生成。D-241） */
+    /** 最初の画面の 動画（起動 → 宣言 → 適性チェック → クエストの生成。D-241） */
     /** steps: 動画の 3 場面の 説明（App Store の 動画と 同じ文。アプリの scripts/store/compose_preview.py の COPY と そろえる） */
     demo: { alt: string; pause: string; play: string; caption: string; steps: { head: Phrases; sub: Phrases }[] };
   };
@@ -108,12 +108,12 @@ export interface Copy {
     rankAria: string;
     nowLabel: string;
   };
-  /** スキルツリー（アプリの D-244。RANK ROADMAP の窓の下の SKILL TREE） */
+  /** スキルツリー（アプリの D-244・D-253。SKILL TREE の画面） */
   skill: {
     heading: Phrases;
     body: string;
     note: string;
-    /** 実践レベルの 図の 読み上げ（{n} = 灯った数） */
+    /** スキルレベルの 図の 読み上げ（{n} = 灯った数） */
     levelAria: string;
   };
   widget: { heading: Phrases; body: string; note: string };
@@ -161,6 +161,7 @@ export interface Copy {
     appraisal: string;
     contract: string;
     trial: string;
+    rankupquest: string;
     rankup: string;
     roadmap: string;
     skilltree: string;
@@ -173,7 +174,7 @@ export const COPY: Record<Lang, Copy> = {
     meta: {
       title: `${APP_NAME} — ${TAGLINE.ja}`,
       description:
-        '目標を宣言すると、SYSTEM があなたを鑑定し、30日の契約と毎日の試練を用意します。実践した日数と成果の確認がそろうと、ランクは自動で上がります。iPhone 向けに開発中です。',
+        '目標を宣言すると、SYSTEM が適性チェックをして、30日の契約と毎日のクエストを用意します。クエストの日数とランクアップクエストがそろうと、ランクは自動で上がります。iPhone 向けに開発中です。',
       ogAlt: `${APP_NAME} — ${TAGLINE.ja}`,
     },
     skipLink: '本文へ移動',
@@ -187,64 +188,64 @@ export const COPY: Record<Lang, Copy> = {
     boot: { lines: ['STATUS', 'APPRAISAL', 'CONTRACT', 'DAILY QUEST'], skip: 'TAP TO SKIP' },
     hero: {
       voice: [['システムを', '起動します。'], ['あなたは、', '成長を望みますか？']],
-      plain: '目標をひとつ宣言すると、あなたに合わせた30日の契約と、毎日の試練が届きます。',
+      plain: '目標をひとつ宣言すると、あなたに合わせた30日の契約と、毎日のクエストが届きます。',
       platform: 'iPhone 向け',
       shotCaption: '開発中の画面',
       demo: {
-        alt: 'アプリの最初の流れの録画。SYSTEM が「成長を望みますか？」と問い、目標「鋼の肉体を 手に入れる」を宣言すると、AI が 年代・道具・重視するものなどを問い、答えに合わせて30日の試練（スクワット・膝つき腕立て伏せ・ヒップリフト・デッドバグ・練習記録）を作る。静止画は その試練の一覧の画面。',
+        alt: 'アプリの最初の流れの録画。SYSTEM が「成長を望みますか？」と問い、目標「鋼の肉体を 手に入れる」を宣言すると、AI が 年代・道具・重視するものなどを問い、答えに合わせて30日のクエスト（スクワット・膝つき腕立て伏せ・ヒップリフト・デッドバグ・練習記録）を作る。静止画は そのクエストの一覧の画面。',
         pause: '動画を止める',
         play: '動画を再生する',
         caption: '開発中の画面の録画',
         steps: [
           { head: ['システムが、', 'あなたに問う。'], sub: ['『成長を望みますか？』', 'すべては、', 'ここから始まる。'] },
           {
-            head: ['目標を宣言すれば、', '試練が届く。'],
-            sub: ['いくつかの問いに', '答えるだけ。', 'AIが、', 'あなた専用の', '毎日のメニューを', '組み立てる。'],
+            head: ['目標を宣言すれば、', 'クエストが届く。'],
+            sub: ['いくつかの質問に', '答えるだけ。', 'AIが、', 'あなた専用の', '毎日のメニューを', '組み立てる。'],
           },
-          { head: ['現実で、', 'レベルを上げろ。'], sub: ['試練をこなして', 'EXPを積み、', '続ければ、', 'ランクは', '自動で上がる。'] },
+          { head: ['現実で、', 'レベルを上げろ。'], sub: ['クエストをこなして', 'EXPを積み、', '続ければ、', 'ランクは', '自動で上がる。'] },
         ],
       },
     },
     flow: {
-      heading: ['宣言から昇格まで、', 'ひとつの窓で。'],
-      intro: 'タブもメニューの奥もありません。問いも、契約も、報告も、同じ SYSTEM WINDOW に開きます。',
+      heading: ['目標も、', 'クエストも、', 'ひとつの画面で。'],
+      intro: 'タブもメニューの奥もありません。質問も、契約も、報告も、同じ SYSTEM WINDOW に開きます。',
       stageLabel: 'STAGE',
       stages: [
-        { name: '宣言', line: 'なりたい姿を、自分の言葉で。' },
-        { name: '鑑定', line: '時間・経験・体の調子。問いに答えると、到達点の案が出る。' },
-        { name: '契約', line: '30日間・週に何日・1日何分。確かめてから、締結する。30日が満ちたら、次の30日の強さを選ぶ。' },
-        { name: '試練', line: '今日の試練は、回数か時間で示される。終えたら、報告する。' },
-        { name: '成果の確認', line: '次のランクが近づくと、成果の確認が試練に出る。測って、記録する。' },
-        { name: '昇格', line: '実践した日数と成果の確認がそろった日に、ランクが自動で上がる。30日を待たず、申請もいらない。' },
+        { name: '目標', line: 'なりたい姿を、自分の言葉で宣言する。' },
+        { name: '適性チェック', line: '時間・経験・体の調子。質問に答えると、ゴールの案が出る。' },
+        { name: '契約', line: '30日間・週に何日・1日何分。確かめてから、契約する。30日が終わったら、次の30日の強さを選ぶ。' },
+        { name: 'クエスト', line: '今日のクエストは、回数か時間で示される。終えたら、報告する。' },
+        { name: 'ランクアップクエスト', line: '次のランクが近づくと、特別なクエストが出る。力を試して、記録する。' },
+        { name: 'ランクアップ', line: 'クエストの日数とランクアップクエストがそろった日に、ランクが自動で上がる。30日を待たず、申請もいらない。' },
       ],
       example: '腕立て伏せを連続30回できるようになる',
       exampleLabel: 'DECLARED',
     },
     rank: {
-      heading: ['ランクは、', '続けた日々と', '確かめた成果で', '上がる。'],
-      body: 'D級とC級は、実践した日数で上がります。B級からは、日数に加えて成果の確認が要り、S級は宣言した最終目標の達成です。条件がそろった日に、申請なしで自動で昇格します。EXPだけでは、ランクは動きません。S級に届いた後も、同じ試練を続ける維持の契約で、EXPを積めます。',
-      levelText: '続けた記録。試練を終えるたびに増え、昇格するほど1回の量も増える。',
-      rankText: '実践した日数と成果の確認。そろった日に自動で上がる。',
+      heading: ['ランクは、', '続けた日々と', 'ランクアップ', 'クエストで', '上がる。'],
+      body: 'DランクとCランクは、クエストを達成した日数で上がります。Bランクからは、日数に加えてランクアップクエストのクリアが必要です。Sランクは、宣言した最終目標の達成です。条件がそろった日に、申請なしで自動で上がります。EXPだけでは、ランクは動きません。Sランクに届いた後も、同じクエストを続けるキープ契約で、EXPを積めます。',
+      levelText: '続けた記録。クエストを達成するたびにEXPが増え、ランクが上がるほど1回の量も増える。',
+      rankText: 'クエストの日数とランクアップクエスト。そろった日に自動で上がる。',
       exampleLabel: '例：腕立て伏せを連続30回',
       rows: [
-        { name: '新しい挑戦を開始', criterion: '契約を締結して、試練を始める' },
-        { name: '基礎を確立', criterion: '実践 2日' },
-        { name: '初期成果', criterion: '実践 4日' },
-        { name: '明確な向上', criterion: '実践 10日 ＋ 中間課題の確認' },
-        { name: '高度な成果', criterion: '実践 16日 ＋ 主要課題の確認' },
-        { name: '最終到達点', criterion: '最終目標：続けてできる回数 30回' },
+        { name: '新しい挑戦を開始', criterion: '契約を結んで、クエストを始める' },
+        { name: '基礎を確立', criterion: 'クエスト 2日' },
+        { name: '初期成果', criterion: 'クエスト 4日' },
+        { name: '明確な向上', criterion: 'クエスト 10日 ＋ ランクアップクエスト' },
+        { name: '高度な成果', criterion: 'クエスト 16日 ＋ ランクアップクエスト' },
+        { name: '最終ゴール', criterion: '最終目標：続けてできる回数 30回' },
       ],
-      rankAria: '{r}級',
+      rankAria: '{r}ランク',
       nowLabel: 'NOW',
     },
     skill: {
-      heading: ['試練をこなすと、', '技能の木が', '育つ。'],
-      body: '目標は、前提でつながった技能の木に分かれます。試練を達成するたびに、つながる技能の実践レベルが、自動で上がります。',
-      note: '習得したかどうかは、練習の数ではなく、成果の確認で確かめます。',
-      levelAria: '実践レベル 5 のうち {n}',
+      heading: ['クエストをこなすと、', 'スキルツリーが', '育つ。'],
+      body: '目標は、前提でつながったスキルツリーに分かれます。クエストを達成するたびに、つながるスキルのレベルが、自動で上がります。',
+      note: '習得したかどうかは、練習の数ではなく、ランクアップクエストで確かめます。',
+      levelAria: 'スキルレベル 5 のうち {n}',
     },
     widget: {
-      heading: ['今日の試練は、', 'ホーム画面から。'],
+      heading: ['今日のクエストは、', 'ホーム画面から。'],
       body: 'ウィジェットのボタンを押せば、アプリを開かずに達成を報告できます。',
       note: '小・中・大の3サイズ。',
     },
@@ -266,16 +267,16 @@ export const COPY: Record<Lang, Copy> = {
         { label: 'DATA', text: '記録はこの iPhone の中に保存されます。書き出しも、すべての消去もできます。' },
         {
           label: 'AI',
-          text: 'AI は計画づくりの手助け役です。使えない端末や、通信できないときも、検証済みの試練で動きます。',
+          text: 'AI は計画づくりの手助け役です。使えない端末や、通信できないときも、標準のクエストで動きます。',
         },
         {
           label: 'EXTERNAL AI',
-          text: '「送る」を選んだときだけ、目標・鑑定の答え・試練の記録が Apple と外部の AI のサーバーへ送られます。送るかどうかは最初に選び、あとから設定で変えられます。',
+          text: '「送る」を選んだときだけ、目標・適性チェックの答え・クエストの記録が Apple と外部の AI のサーバーへ送られます。送るかどうかは最初に選び、あとから設定で変えられます。',
         },
       ],
       honestyHeading: '測れないものは、測れないと言う。',
       honesty:
-        '「マッチョになりたい」は、そのままでは測れません。あなたが選んだ、測れる代わりの指標で判定し、そのことを契約にはっきり書きます。',
+        '「マッチョになりたい」は、そのままでは測れません。あなたが選んだ、測れる代わりの目安で判定し、そのことを契約にはっきり書きます。',
     },
     closing: {
       voice: [['準備ができたら、', '宣言を。']],
@@ -309,7 +310,7 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: '本アプリについて',
             blocks: [
-              '本アプリは、目標を宣言し、鑑定・30日の契約・毎日の試練・査定・昇格という流れで、自分の成長を記録する自己啓発のための道具です。アカウントの登録なしで使えます。',
+              '本アプリは、目標を宣言し、適性チェック・30日の契約・毎日のクエスト・ランクアップという流れで、自分の成長を記録する自己啓発のための道具です。アカウントの登録なしで使えます。',
             ],
           },
           {
@@ -318,9 +319,9 @@ export const COPY: Record<Lang, Copy> = {
               {
                 list: [
                   '本アプリは、医療・法律・金融の助言を行いません。',
-                  'AI が作った試練を含め、試練の内容は、医師やトレーナーなどの専門家が確認したものではありません。',
-                  '体調が悪いとき、痛みや不安があるときは、試練を行わず、医師などの専門家に相談してください。',
-                  '試練を行うかどうか、どこまで行うかは、ご自身で判断してください。ご自身の健康と安全は、ご自身の責任で守ってください。',
+                  'AI が作ったクエストを含め、クエストの内容は、医師やトレーナーなどの専門家が確認したものではありません。',
+                  '体調が悪いとき、痛みや不安があるときは、クエストを行わず、医師などの専門家に相談してください。',
+                  'クエストを行うかどうか、どこまで行うかは、ご自身で判断してください。ご自身の健康と安全は、ご自身の責任で守ってください。',
                 ],
               },
               '契約は、いつでも休止・中止できます。',
@@ -329,7 +330,7 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: 'AI の機能',
             blocks: [
-              '本アプリは、試練や計画を作るために AI を使います。AI の機能は、通信の状況、端末の対応、利用の上限などによって、使えないことや、内容が変わることがあります。',
+              '本アプリは、クエストや計画を作るために AI を使います。AI の機能は、通信の状況、端末の対応、利用の上限などによって、使えないことや、内容が変わることがあります。',
               'AI が作った内容は、不正確なことがあります。内容を確かめ、合わないと感じたときは行わないでください。',
             ],
           },
@@ -351,8 +352,8 @@ export const COPY: Record<Lang, Copy> = {
                   '期間が終わる 24 時間前までに解約しない限り、自動で更新されます。',
                   '解約は、iPhone の「設定」→「Apple アカウント」（いちばん上のお名前）→「サブスクリプション」から行えます。',
                   '返金は、Apple が Apple の規定に従って扱います。',
-                  '解約しても、記録と締結済みの契約は残ります。',
-                  '購入によって、EXP・ランク・昇格の条件が変わることはありません。',
+                  '解約しても、記録と結んだ契約は残ります。',
+                  '購入によって、EXP・ランク・ランクアップの条件が変わることはありません。',
                 ],
               },
             ],
@@ -423,7 +424,7 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: '端末に保存する記録',
             blocks: [
-              '目標、鑑定の答え、契約、試練の達成、測った結果、ビジョン（任意で書く、なりたい姿と避けたい姿）、設定は、あなたの端末の中にだけ保存されます。いまの版では、iCloud の同期は行いません。',
+              '目標、適性チェックの答え、契約、クエストの達成、測った結果、ビジョン（任意で書く、なりたい姿と避けたい姿）、設定は、あなたの端末の中にだけ保存されます。いまの版では、iCloud の同期は行いません。',
               {
                 list: [
                   'アプリ内の SYSTEM MENU の「データ」から、記録をバックアップのファイル（JSON）として書き出せます。',
@@ -437,12 +438,12 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: 'AI と、送るかどうかの選択',
             blocks: [
-              '既定では、試練は端末の中の AI（Apple Intelligence）か、本アプリに組み込んだ検証済みのひな形で作ります。端末の中の AI は、データを端末の外へ送りません。',
-              '初めて使うとき、あなたに合わせた試練を作るために、データを端末の外へ送るかどうかをお尋ねします。「送る」を選ばない限り、何も送られません。',
+              '既定では、クエストは端末の中の AI（Apple Intelligence）か、本アプリに組み込んだ標準のひな形で作ります。端末の中の AI は、データを端末の外へ送りません。',
+              '初めて使うとき、あなたに合わせたクエストを作るために、データを端末の外へ送るかどうかをお尋ねします。「送る」を選ばない限り、何も送られません。',
               {
                 list: [
                   'アプリ内の SYSTEM MENU の「AI とプライバシー」で、Apple の Private Cloud Compute と外部の AI（OpenAI）を、それぞれいつでも切にできます。',
-                  '「AI を使う」を切にすると、AI は使わず、検証済みの候補だけで試練を作ります。',
+                  '「AI を使う」を切にすると、AI は使わず、標準の候補だけでクエストを作ります。',
                   '送る内容の説明を変えたときは、改めて同意をいただくまで、端末の外へは送りません。',
                   '日々の達成、EXP、ランクの判定には、AI を使いません。',
                 ],
@@ -455,19 +456,19 @@ export const COPY: Record<Lang, Copy> = {
               'Apple の Private Cloud Compute に送るもの：',
               {
                 list: [
-                  '鑑定と試練の作成：目標の文、鑑定の答え（年代・経験・使える時間・道具・場所・体の制約）、ほかの契約の曜日ごとの時間。',
-                  '成長の観測：試練ごとの達成の回数、未達成の多い曜日、測定の結果、観測で答えた負荷・続けにくい理由・痛みの申告、前回の観測のコメント。',
-                  '契約の更新：観測と同じ記録、前の 30 日の試練ごとの達成の回数と量、習得した技能や続いた練習などの成長の記録。',
+                  '適性チェックとクエストの作成：目標の文、適性チェックの答え（年代・経験・使える時間・道具・場所・体の制約）、ほかの契約の曜日ごとの時間。',
+                  '成長レポート：クエストごとの達成の回数、未達成の多い曜日、測定の結果、成長レポートで答えたきつさ・続けにくい理由・痛みの報告、前回の成長レポートのコメント。',
+                  '契約の更新：成長レポートと同じ記録、前の 30 日のクエストごとの達成の回数と量、習得したスキルや続いた練習などの成長の記録。',
                   '送らないもの：入力した金額・体重などの体の数値（測定は、値を送らず、基準からの変化の割合だけを送ります）、名前、ビジョン。',
                 ],
               },
-              '始めの短い観測は、端末の中の AI を先に使います。通信できないとき、1 日の上限に達したときは、端末の中の AI で作ります。',
+              '始めの短い成長レポートは、端末の中の AI を先に使います。通信できないとき、1 日の上限に達したときは、端末の中の AI で作ります。',
               '運営者の中継サーバーを通して OpenAI の API に送るもの：',
               {
                 list: [
-                  '練習メニュー（種目・手順・回数）の作成：目標の文、鑑定の答え（年代・経験・使える時間・道具・場所・体の制約）、それらをもとにした計画の要約、ほかの契約の曜日ごとの時間。',
-                  '契約の更新：前の 30 日の試練ごとの達成の回数と量、記録から分かる習得した技能、次の 30 日の重点と方針。',
-                  '送らないもの：金額、体の数値、測定の結果、観測の答え、ビジョン、名前や連絡先。',
+                  '練習メニュー（種目・手順・回数）の作成：目標の文、適性チェックの答え（年代・経験・使える時間・道具・場所・体の制約）、それらをもとにした計画の要約、ほかの契約の曜日ごとの時間。',
+                  '契約の更新：前の 30 日のクエストごとの達成の回数と量、記録から分かる習得したスキル、次の 30 日の重点と方針。',
+                  '送らないもの：金額、体の数値、測定の結果、成長レポートの答え、ビジョン、名前や連絡先。',
                 ],
               },
               '中継サーバーに届かないとき、上限に達したときは、Apple の AI で作ります。外部の AI が作った練習も、ほかの AI と同じ検査を通します。',
@@ -499,7 +500,7 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: '通知',
             blocks: [
-              '通知は、端末の中で予定するローカル通知だけです。通知の文は決まった文で、目標や試練の内容は含みません。',
+              '通知は、端末の中で予定するローカル通知だけです。通知の文は決まった文で、目標やクエストの内容は含みません。',
             ],
           },
           {
@@ -513,7 +514,7 @@ export const COPY: Record<Lang, Copy> = {
             heading: '未成年の方について',
             blocks: [
               '未成年の方は、保護者の方と一緒にこのポリシーを読み、同意を得たうえで使ってください。',
-              'アプリは、鑑定の中で年代（小学生、中学生、高校生など）を確かめます。生年月日や名前は聞きません。',
+              'アプリは、適性チェックの中で年代（小学生、中学生、高校生など）を確かめます。生年月日や名前は聞きません。',
               '年代が未成年（小学生・中学生・高校生）のとき、および年代が分からないときは、外部の AI に送ることを選んでいても、目標と答えを OpenAI には送りません。この場合、練習メニューは Apple の AI だけで作ります。',
               '保護者の方で、お子さまの利用についてご質問があるときは、サポートのページの連絡先までお知らせください。',
             ],
@@ -567,7 +568,7 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: '契約の休止と中止',
             blocks: [
-              '契約は、SYSTEM MENU の「契約」か、契約の窓から、いつでも休止・再開・中止できます。理由はいりません。',
+              '契約は、SYSTEM MENU の「契約」か、契約の画面から、いつでも休止・再開・中止できます。理由はいりません。',
               {
                 list: [
                   '休止した日は、未達成に数えません。契約の期限は延びません。',
@@ -579,7 +580,7 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: '通知',
             blocks: [
-              'SYSTEM MENU の「通知」で、1 日 1 回の通知の入・切と時刻を選べます。通知に、目標や試練の内容は出しません。',
+              'SYSTEM MENU の「通知」で、1 日 1 回の通知の入・切と時刻を選べます。通知に、目標やクエストの内容は出しません。',
               '通知が届かないときは、iPhone の「設定」→「通知」で、本アプリの通知が許可されているかを確かめてください。',
             ],
           },
@@ -587,7 +588,7 @@ export const COPY: Record<Lang, Copy> = {
             heading: 'AI と、端末の外へ送る設定',
             blocks: [
               'SYSTEM MENU の「AI とプライバシー」で、AI を使うかどうか、Apple の Private Cloud Compute と外部の AI（OpenAI）に送るかどうかを、いつでも変えられます。送る内容は「送る内容をくわしく見る」と{privacy}に書いてあります。',
-              'AI を切にしても、検証済みの試練で、宣言から昇格まで進められます。',
+              'AI を切にしても、標準のクエストで、目標の宣言からランクアップまで進められます。',
             ],
           },
           {
@@ -597,8 +598,8 @@ export const COPY: Record<Lang, Copy> = {
               {
                 list: [
                   '解約：iPhone の「設定」→「Apple アカウント」（いちばん上のお名前）→「サブスクリプション」から行えます。期間が終わる 24 時間前までに解約すると、次の更新は行われません。',
-                  '復元：機種変更や入れ直しの後は、アプリ内の LV1 PRO の窓の「購入を復元する」を押してください。',
-                  '解約しても、記録と締結済みの契約は残ります。返金は、Apple が Apple の規定に従って扱います。',
+                  '復元：機種変更や入れ直しの後は、アプリ内の LV1 PRO の画面の「購入を復元する」を押してください。',
+                  '解約しても、記録と結んだ契約は残ります。返金は、Apple が Apple の規定に従って扱います。',
                 ],
               },
             ],
@@ -607,19 +608,21 @@ export const COPY: Record<Lang, Copy> = {
       },
     },
     alt: {
-      main: 'メインの SYSTEM WINDOW。レベル14、称号「探求者」、今日の試練「膝つき腕立て伏せ 18回」とデイリーボーナス、目標「腕立て伏せを連続30回できるようになる」と C級の紋章、契約の10日目。目標の下に「B級まで あと 6 日 実践」「残り：成果確認 1 件」。',
+      main: 'メインの SYSTEM WINDOW。レベル14、称号「探求者」、今日のクエスト「膝つき腕立て伏せ 18回」と全達成のボーナス、目標「腕立て伏せを連続30回できるようになる」と Cランクの紋章、契約の10日目。目標の下に「Bランクまで クエスト あと 6 日」「連続 5 日」。',
       appraisal:
-        '鑑定の問いの窓。「いまの所属に最も近いものを選択してください」と4つの選択肢。答えた問いの窓が後ろに重なっている。',
+        '適性チェックの質問の画面。「使える道具を すべて 選択してください」と、自重・ダンベル・バーベル・トレーニングマシン・懸垂バー・該当なしの選択肢。答えた質問の画面が後ろに重なっている。',
       contract:
-        '締結済みの契約の窓。目標「腕立て伏せを連続30回できるようになる」、E級からD級へ、30日間・週4日・1日6分。試練は「膝つき腕立て伏せ」と「1週間を振り返る」。規則として、締結後30日間は内容を変更できないこと、休止・中止はいつでも理由なしでできること、未達成でもEXPとレベルは失われないことが書かれている。',
-      trial: '試練の詳細の窓。「ストレッチ 7分」、反動をつけず痛みのない範囲でゆっくり伸ばすという説明、7分のタイマー、「達成を報告する」ボタンと「未達成として記録する」。',
-      rankup: 'ランクアップの演出。紫の B級の紋章と「明確な能力・成果の向上」の文字。',
+        '契約の画面。目標「腕立て伏せを連続30回できるようになる」、EランクからDランクへ、30日間・週4日・1日6分。クエストは「膝つき腕立て伏せ」と「1週間を振り返る」。規則は、契約後は変更できない、休止・中止はいつでも、未達成でもEXPは減らない、の3つ。',
+      trial: 'クエストの詳細の画面。「ストレッチ 7分」、反動をつけず痛みのない範囲でゆっくり伸ばすという説明、7分のタイマー、「達成を報告する」ボタンと「未達成として記録する」。',
+      rankupquest:
+        'ホームの DAILY QUEST。「膝つき腕立て伏せ 21回」の下に、紫の枠と Bランクの紋章が付いた「ランクアップクエスト」の札。「続けてできる腕立て伏せ 21回 以上」「クリアで Bランクへ」「測る」。',
+      rankup: 'ランクアップの演出。紫の Bランクの紋章と「Bランクに 上がりました」「STATUS の枠が 進化しました」の文字。',
       roadmap:
-        'RANK の窓。目標「腕立て伏せを連続30回できるようになる」、いまはC級で次はB級、「B級まで あと 6 日 実践」「試練を 続けると 自動で 昇格します」。条件は 実践日数 4／10日と、続けてできる腕立て伏せ21回以上の確認（あと4日 実践すると 試練に出る）。道のりは E 契約を結ぶ・D 実践2日・C 実践4日・B 実践10日＋中間課題・A 実践16日＋主要課題・S 最終目標の達成。',
+        'RANK の画面。目標「腕立て伏せを連続30回できるようになる」、E から S まで並んだ紋章のうち C が光り、「Bランクまで クエスト あと 6 日」。条件は、クエスト達成日数 4／10日と、続けてできる腕立て伏せ 21回以上（いま11回。クエスト あと 4 日で挑める）。最終ゴールは「続けてできる腕立て伏せ 30回」。',
       skilltree:
-        'SKILL TREE。目標「腕立て伏せを連続30回できるようになる」から技能が枝分かれした木。「フォームの安定」と、その先の「反復の土台」は習得済み、その先の「持続する力」と「到達点」はまだ閉じている。目標の根からは「継続の土台」も伸びている。各技能に、実践レベルを示す5つの菱形とランクの文字が付く。',
+        'SKILL TREE の画面。目標「腕立て伏せを連続30回できるようになる」からスキルが枝分かれした木。「フォームの安定」と、その先の「反復の土台」は習得済み、その先の「持続する力」と「ゴール」はまだ閉じている。目標の根からは「継続の土台」も伸びている。各スキルに、スキルレベルを示す5つの菱形とランクの文字が付く。',
       widgets:
-        'ホーム画面のウィジェット。小（レベル27の STATUS と、NEXT QUEST「ストレッチ 7分」の達成ボタン）、中（レベルと今日の試練2つ）、大（レベル・称号・C級の紋章と今日の試練3つ）。',
+        'ホーム画面のウィジェット。小（レベル27の STATUS と、NEXT QUEST「ストレッチ 7分」の達成ボタン）、中（レベルと今日のクエスト2つ）、大（レベル・称号・Cランクの紋章と今日のクエスト3つ）。',
     },
   },
 
@@ -627,7 +630,7 @@ export const COPY: Record<Lang, Copy> = {
     meta: {
       title: `${APP_NAME} — ${TAGLINE.en}`,
       description:
-        'Declare a real goal. The SYSTEM appraises you, then sets a 30-day contract and a trial for every day. As practice days add up and progress checks are met, your rank rises on its own. In development for iPhone.',
+        'Declare a real goal. The SYSTEM appraises you, then sets a 30-day contract and a trial for every day. Once you have the practice days and clear the Rank-Up Quest, your rank rises on its own. In development for iPhone.',
       ogAlt: `${APP_NAME} — ${TAGLINE.en}`,
     },
     skipLink: 'Skip to content',
@@ -675,24 +678,24 @@ export const COPY: Record<Lang, Copy> = {
         },
         { name: 'Contract', line: '30 days, which weekdays, how many minutes. Read it, then seal it. When the 30 days are up, choose how hard to push next.' },
         { name: 'Trial', line: 'Each trial comes with a count or a time. Finish it, then report it.' },
-        { name: 'Progress check', line: 'As the next rank comes into reach, a progress check appears in your trials. Measure it, then record it.' },
-        { name: 'Promotion', line: 'The day your practice days and progress checks are both met, your rank goes up on its own. No waiting for day 30, no application.' },
+        { name: 'Rank-Up Quest', line: 'As the next rank comes into reach, a special quest appears. Test yourself, then record it.' },
+        { name: 'Promotion', line: 'The day you have both the practice days and the Rank-Up Quest, your rank goes up on its own. No waiting for day 30, no application.' },
       ],
       example: 'Do 30 push-ups in a row',
       exampleLabel: 'DECLARED',
     },
     rank: {
       heading: ['Rank rises with', 'the days you practice', 'and the progress you prove.'],
-      body: 'Ranks D and C come from practice days. From rank B on, you also pass progress checks, and rank S means reaching the final goal you declared. The day the conditions are met, you’re promoted automatically — no application needed. EXP alone never moves your rank. Once you reach rank S, a maintenance contract keeps the same trials going — and keeps the EXP coming.',
+      body: 'Ranks D and C come from practice days. From rank B on, you also clear a Rank-Up Quest, and rank S means reaching the final goal you declared. The day the conditions are met, you’re promoted automatically — no application needed. EXP alone never moves your rank. Once you reach rank S, a maintenance contract keeps the same trials going — and keeps the EXP coming.',
       levelText: 'How consistently you show up. Grows with every trial — and each trial is worth more as you get promoted.',
-      rankText: 'Practice days plus progress checks. Rises on its own once both are met.',
+      rankText: 'Practice days plus a Rank-Up Quest. Rises on its own once you have both.',
       exampleLabel: 'Example: 30 push-ups in a row',
       rows: [
         { name: 'A new challenge begins', criterion: 'Seal the contract and start the trials' },
         { name: 'Foundation set', criterion: '2 practice days' },
         { name: 'First results', criterion: '4 practice days' },
-        { name: 'Clear progress', criterion: '10 practice days + midpoint task' },
-        { name: 'Advanced results', criterion: '16 practice days + major task' },
+        { name: 'Clear progress', criterion: '10 practice days + Rank-Up Quest' },
+        { name: 'Advanced results', criterion: '16 practice days + Rank-Up Quest' },
         { name: 'Final goal', criterion: 'Final goal: 30 push-ups in a row' },
       ],
       rankAria: 'Rank {r}',
@@ -700,9 +703,9 @@ export const COPY: Record<Lang, Copy> = {
     },
     skill: {
       heading: ['Clear your trials.', 'Watch the skill tree', 'grow.'],
-      body: 'Your goal branches into a tree of skills, linked by what each one builds on. Every trial you complete raises the practice level of the skills it trains — automatically.',
-      note: 'Practice alone never marks a skill as mastered. Mastery is confirmed by progress checks.',
-      levelAria: 'Practice level {n} of 5',
+      body: 'Your goal branches into a tree of skills, linked by what each one builds on. Every trial you complete raises the level of the skills it trains — automatically.',
+      note: 'Practice alone never marks a skill as mastered. Mastery is confirmed by a Rank-Up Quest.',
+      levelAria: 'Skill level {n} of 5',
     },
     widget: {
       heading: ['Today’s trials,', 'on your Home Screen.'],
@@ -1068,19 +1071,21 @@ export const COPY: Record<Lang, Copy> = {
       },
     },
     alt: {
-      main: 'The main SYSTEM WINDOW: level 14 with the title “Seeker”, today’s trial “Knee push-ups, 18 reps” with a daily bonus, and the goal “Do 30 push-ups in a row” with a rank C emblem, on day 10 of the contract. Under the goal: “6 more practice days to Rank B” and “Left: 1 progress check(s)”.',
+      main: 'The main SYSTEM WINDOW: level 14 with the title “Seeker”, today’s trial “Knee push-ups, 18 reps” with a bonus for clearing all, and the goal “Do 30 push-ups in a row” with a rank C emblem, on day 10 of the contract. Under the goal: “6 more practice days to Rank B” and “Streak: 5 days”.',
       appraisal:
         'An appraisal question window asking you to select every tool you can use: bodyweight, dumbbells, barbell, pull-up bar, gym machines, or none of these. Windows for questions already answered are stacked behind it.',
       contract:
-        'A sealed contract window: the goal “Do 30 push-ups in a row”, rank E to D, 30 days, 4 days a week, 6 minutes a day. Its trials are a weekly review and knee push-ups. Its rules: the contract can’t be changed once sealed, you can pause or cancel it any time, and missed trials never cost EXP or levels.',
+        'A contract window: the goal “Do 30 push-ups in a row”, rank E to D, 30 days, 4 days a week, 6 minutes a day. Its trials are knee push-ups and a weekly review. Its three rules: locked once signed, pause or quit any time, and misses never cost EXP.',
       trial: 'A trial detail window: “Stretching, 7 min”, stretch slowly without bouncing, within a pain-free range, a 7-minute timer, a “Report complete” button and an option to record it as not completed.',
-      rankup: 'The rank-up moment: a violet rank B emblem and the words “Clear progress”.',
+      rankupquest:
+        'The DAILY QUEST window. Below “Knee push-ups, 21 reps” sits a violet card with a rank B emblem: “Rank-Up Quest”, “Push-ups in a row: 21 reps or more”, “Clear it to reach Rank B” and “Measure”.',
+      rankup: 'The rank-up moment: a violet rank B emblem with “Promoted to Rank B” and “Your STATUS frame evolved”.',
       roadmap:
-        'The RANK window: the goal “Do 30 push-ups in a row”, now rank C with rank B next, “6 more practice days to Rank B” and “Keep doing your Trials and you will be promoted automatically”. Criteria: practice days 4 of 10, and a check of 21+ push-ups in a row that appears in your trials after 4 more practice days. The roadmap: E sign a contract, D 2 practice days, C 4 practice days, B 10 practice days + midpoint task, A 16 practice days + major task, S reach the final goal.',
+        'The RANK window: the goal “Do 30 push-ups in a row”, a row of emblems from E to S with C lit, and “6 more practice days to Rank B”. Criteria: practice days 4 of 10, and 21 or more push-ups in a row (now 11; the check appears after 4 more practice days). The final goal is 30 push-ups in a row.',
       skilltree:
-        'The SKILL TREE: skills branching from the goal “Do 30 push-ups in a row”. “Stable form” and the “Repetition base” after it are acquired; “Staying power” and the final target beyond them are still locked. A “Consistency base” also grows from the goal. Each skill shows five diamonds for its practice level and a rank letter.',
+        'The SKILL TREE: skills branching from the goal “Do 30 push-ups in a row”. “Stable form” and the “Repetition base” after it are acquired; “Staying power” and the final target beyond them are still locked. A “Consistency base” also grows from the goal. Each skill shows five diamonds for its level and a rank letter.',
       widgets:
-        'Home Screen widgets: small ones for status (level 27) and the next trial (a 58-second plank) with a Complete button, a medium one with the level and two trials, and a large one with the level, title, rank C emblem and three trials.',
+        'Home Screen widgets: small ones for status (level 27) and the next trial (7 minutes of stretching) with a Complete button, a medium one with the level and two trials, and a large one with the level, title, rank C emblem and three trials.',
     },
   },
 };

@@ -48,18 +48,19 @@ shot() {
 
 TOP="crop=iw:ih-170:0:170"
 screens() {
-  shot 10_main_quiet    main      "$TOP"                    # ヒーロー: メインの SYSTEM WINDOW（到達点つきの見本 V2・観測の知らせを 下げた状態。-UITestQuiet）
-  shot 60_intel_question appraisal "$TOP"                   # 02 鑑定: 問いの窓（答えた窓が 後ろに重なる）
-  shot 55_v2_contract   contract  "$TOP"                    # 03 契約: 締結済みの契約（30 日・週の日数・規則）
-  shot 11_quest         trial     "$TOP"                    # 04 試練: 試練の詳細（タイマー・達成を報告する）
-  shot 21_rankup        rankup    "crop=iw:1260:0:700"      # 06 昇格: ランクアップの演出（紋章のまわりだけ）
+  shot 10_main_quiet    main      "$TOP"                    # ヒーロー: メインの SYSTEM WINDOW（ゴールつきの見本 V2・観測の知らせを 下げた状態。-UITestQuiet）
+  shot 60_intel_question appraisal "$TOP"                   # 02 適性チェック: 問いの窓（答えた窓が 後ろに重なる）
+  shot 55_v2_contract   contract  "$TOP"                    # 03 契約: 契約済みの契約（30 日・週の日数・規則）
+  shot 11_quest         trial     "$TOP"                    # 04 クエスト: クエストの詳細（タイマー・達成を報告する）
+  shot 24_rankup_quest_home rankupquest "crop=iw:890:0:800"  # 05 ランクアップクエスト: ホームの DAILY QUEST に 出る 札（アプリ D-254）
+  shot 21_rankup        rankup    "crop=iw:1260:0:700"      # 06 ランクアップ: ランクアップの演出（紋章のまわりだけ）
   shot 51_v2_roadmap    roadmap   "$TOP"                    # ランク: ランクの窓（条件・道のり。アプリ D-252）
-  shot 51b_v2_skilltree skilltree "crop=iw:$SKILL_H:0:$SKILL_Y"  # スキルツリー: ランクの窓の 下の SKILL TREE（見出しから 木の 下端まで。D-244・D-252。日英とも 説明は 2 行）
+  shot 51b_v2_skilltree skilltree "crop=iw:$SKILL_H:0:$SKILL_Y"  # スキルツリー: SKILL TREE の画面（枠の 上端から 木の 下端まで。アプリ D-253 で 独立した 画面に なった）
   shot 40_widgets       widgets   "$TOP"                    # ウィジェット（ホーム画面）
 }
 # 日本語（名前は そのまま）と 英語（名前に -en。英語の ページが 使う。Shot.astro）
-SRC="$SHOTS" SUFFIX="" SKILL_Y=500 SKILL_H=1100 screens
-SRC="$SHOTS_EN" SUFFIX="-en" SKILL_Y=500 SKILL_H=1100 screens
+SRC="$SHOTS" SUFFIX="" SKILL_Y=200 SKILL_H=1040 screens
+SRC="$SHOTS_EN" SUFFIX="-en" SKILL_Y=200 SKILL_H=1040 screens
 
 # ---- アイコンと ロゴ（アプリの アイコン「LV1」。D-204）----
 # ロゴは 透過の PNG の まま 縮める（見出しで 約 176px・その 2 倍強。寸法 480×190 は Wordmark.astro と OGP の型紙が 前提に している）
