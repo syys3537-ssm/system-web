@@ -337,7 +337,7 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: '記録とバックアップ',
             blocks: [
-              '記録は端末の中にだけ保存されます。端末の故障・紛失や、アプリの削除によって失われることがあります。必要に応じて、アプリ内の SYSTEM MENU から記録を書き出し、バックアップを保存してください。',
+              '記録は端末の中に保存され、写しがあなたの iCloud に残ります（iCloud にサインインしていて、設定で切にしていないとき）。写しから戻せないこともあります。端末の故障・紛失や、アプリの削除によって失われることがあります。必要に応じて、アプリ内の SYSTEM MENU から記録を書き出し、バックアップを保存してください。',
             ],
           },
           {
@@ -406,7 +406,7 @@ export const COPY: Record<Lang, Copy> = {
       privacy: {
         label: 'PRIVACY POLICY',
         title: 'プライバシーポリシー',
-        description: `iPhone アプリ「${APP_NAME_LONG.ja}」のプライバシーポリシー。記録は端末の中に。外部に送る情報と、送らない情報。`,
+        description: `iPhone アプリ「${APP_NAME_LONG.ja}」のプライバシーポリシー。記録の保存場所、外部に送る情報と、送らない情報。`,
         intro: `このプライバシーポリシーは、{operator}（以下「運営者」）が提供する iPhone 向けアプリ「${APP_NAME_LONG.ja}」（以下「本アプリ」）で、情報をどう扱うかを説明するものです。`,
         sections: [
           {
@@ -424,7 +424,16 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: '端末に保存する記録',
             blocks: [
-              '目標、適性チェックの答え、契約、クエストの達成、測った結果、ビジョン（任意で書く、なりたい姿と避けたい姿）、設定は、あなたの端末の中にだけ保存されます。いまの版では、iCloud の同期は行いません。',
+              '目標、適性チェックの答え、契約、クエストの達成、測った結果、ビジョン（任意で書く、なりたい姿と避けたい姿）、設定は、あなたの端末の中に保存されます。',
+              'アプリを入れ直したときや機種変更のときに続きから戻せるように、記録の写しを、あなたの iCloud に残します。運営者は、この写しを読めません。写しには、体重などの体の値、金額、痛みや体の制約の答え、ビジョンを入れません。目標の文、契約、クエストの達成、そのほかの測った結果、1 日に使える時間・曜日・道具・年代は入ります。目標の文にご自分で書いた数字は、そのまま入ります。',
+              {
+                list: [
+                  '写しを残すかどうかは、SYSTEM MENU の「データ」で、いつでも変えられます。切にすると、その端末の写しは iCloud から消えます。',
+                  '「すべてのデータを削除する」を選ぶと、iCloud の写しも消えます。ほかの端末で本アプリを使うと、その端末の記録は、また iCloud に残ります。',
+                  'アプリを削除しても、iCloud の写しは消えません。消したいときは、アプリを削除する前に、上の操作をしてください。',
+                ],
+              },
+              '記録は、次の方法でも扱えます。',
               {
                 list: [
                   'アプリ内の SYSTEM MENU の「データ」から、記録をバックアップのファイル（JSON）として書き出せます。',
@@ -547,9 +556,9 @@ export const COPY: Record<Lang, Copy> = {
             ],
           },
           {
-            heading: '記録は、あなたの端末の中に',
+            heading: '記録の保存と、続きからの復元',
             blocks: [
-              '記録はあなたの端末の中にだけ保存されます。本アプリの運営者は、あなたの記録を見ることも、元に戻すこともできません。機種変更や万一に備えて、バックアップを書き出しておいてください。',
+              '記録はあなたの端末の中に保存され、写しがあなたの iCloud に残ります（iCloud にサインインしているとき）。アプリを入れ直すと、前の記録から続けるかをたずねます。写しには、体重などの体の値、金額、痛みや体の制約の答え、ビジョンは入りません。本アプリの運営者は、あなたの記録を見ることも、元に戻すこともできません。機種変更や万一に備えて、バックアップを書き出しておいてください。',
             ],
           },
           {
@@ -800,7 +809,7 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: 'Your records and backups',
             blocks: [
-              'Your records are stored only on your device. They can be lost if the device breaks or is lost, or if you delete the App. Export a backup from the SYSTEM MENU in the App when you need one.',
+              'Your records are stored on your device, and a copy is kept in your iCloud (when you are signed in and have not turned it off). Restoring from the copy is not guaranteed. Records can be lost if the device breaks or is lost, or if you delete the App. Export a backup from the SYSTEM MENU in the App when you need one.',
             ],
           },
           {
@@ -869,7 +878,7 @@ export const COPY: Record<Lang, Copy> = {
       privacy: {
         label: 'PRIVACY POLICY',
         title: 'Privacy Policy',
-        description: `Privacy Policy for ${APP_NAME_LONG.en}, an iPhone app. Your records stay on your device. What is sent, and what never is.`,
+        description: `Privacy Policy for ${APP_NAME_LONG.en}, an iPhone app. Where your records are stored, what is sent, and what never is.`,
         intro: `This Privacy Policy explains how information is handled in ${APP_NAME_LONG.en} (the “App”), an iPhone app provided by {operator} (the “Operator”).`,
         sections: [
           {
@@ -887,7 +896,16 @@ export const COPY: Record<Lang, Copy> = {
           {
             heading: 'Records stored on your device',
             blocks: [
-              'Your goals, appraisal answers, contracts, trial completions, measurements, vision (the optional note on who you want to become and who you want to avoid becoming) and settings are stored only on your device. The current version does not sync with iCloud.',
+              'Your goals, appraisal answers, contracts, trial completions, measurements, vision (the optional note on who you want to become and who you want to avoid becoming) and settings are stored on your device.',
+              'So that you can continue after reinstalling the App or changing phones, a copy of your records is kept in your own iCloud. The Operator cannot read it. The copy leaves out body values such as weight, money amounts, your answers about pain and physical limits, and your vision. It includes your goal text, contracts, trial completions, other measurements, and your available time, days, equipment and age group. Numbers you typed in your goal text are kept as they are.',
+              {
+                list: [
+                  'You can turn the copy on or off at any time under DATA in the SYSTEM MENU. Turning it off removes that device’s copy from iCloud.',
+                  'Deleting all data also deletes the iCloud copies. If you use the App on another device, that device’s records will be saved to iCloud again.',
+                  'Deleting the App does not delete the iCloud copy. To remove it, use one of the options above before deleting the App.',
+                ],
+              },
+              'You can also manage your records in these ways.',
               {
                 list: [
                   'You can export your records as a backup file (JSON) under DATA in the SYSTEM MENU in the App.',
@@ -1010,9 +1028,9 @@ export const COPY: Record<Lang, Copy> = {
             ],
           },
           {
-            heading: 'Your records stay on your device',
+            heading: 'Storing and restoring your records',
             blocks: [
-              'Your records are stored only on your device. The App’s operator cannot see them or restore them. Export a backup in case you change phones or something goes wrong.',
+              'Your records are stored on your device, and a copy is kept in your iCloud when you are signed in. When you reinstall the App, it asks whether to continue from the previous record. The copy leaves out body values such as weight, money amounts, your answers about pain and physical limits, and your vision. The App’s operator cannot see them or restore them. Export a backup in case you change phones or something goes wrong.',
             ],
           },
           {
