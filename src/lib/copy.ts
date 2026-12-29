@@ -85,7 +85,7 @@ export interface Copy {
     shotCaption: string;
     /** 最初の画面の 動画（起動 → 宣言 → 適性チェック → クエストの生成。D-241） */
     /** steps: 動画の 3 場面の 説明（App Store の 動画と 同じ文。アプリの scripts/store/compose_preview.py の COPY と そろえる） */
-    demo: { alt: string; pause: string; play: string; caption: string; steps: { head: Phrases; sub: Phrases }[] };
+    demo: { alt: string; pause: string; play: string; caption: string };
   };
   flow: {
     heading: Phrases;
@@ -192,18 +192,10 @@ export const COPY: Record<Lang, Copy> = {
       platform: 'iPhone 向け',
       shotCaption: '開発中の画面',
       demo: {
-        alt: 'アプリの最初の流れの録画。SYSTEM が「成長を望みますか？」と問い、目標「鋼の肉体を 手に入れる」を宣言すると、AI が 年代・道具・重視するものなどを問い、答えに合わせて30日のクエスト（スクワット・膝つき腕立て伏せ・ヒップリフト・デッドバグ・練習記録）を作る。静止画は そのクエストの一覧の画面。',
+        alt: 'アプリの紹介動画。クエストを達成してLV14からLV15に上がる。目標「鋼の肉体を 手に入れる」を宣言すると、AIが30日の契約と毎日のクエストを作る。クエストを達成するとEXPが増え、続けるとBランクに上がり、EランクからSランクまでの道のりが見える。静止画は「LEVEL UP LV15」の画面。',
         pause: '動画を止める',
         play: '動画を再生する',
         caption: '開発中の画面の録画',
-        steps: [
-          { head: ['システムが、', 'あなたに問う。'], sub: ['『成長を望みますか？』', 'すべては、', 'ここから始まる。'] },
-          {
-            head: ['目標を宣言すれば、', 'クエストが届く。'],
-            sub: ['いくつかの質問に', '答えるだけ。', 'AIが、', 'あなた専用の', '毎日のメニューを', '組み立てる。'],
-          },
-          { head: ['現実で、', 'レベルを上げろ。'], sub: ['クエストをこなして', 'EXPを積み、', '続ければ、', 'ランクは', '自動で上がる。'] },
-        ],
       },
     },
     flow: {
@@ -657,21 +649,10 @@ export const COPY: Record<Lang, Copy> = {
       platform: 'For iPhone',
       shotCaption: 'Screens from the current build',
       demo: {
-        alt: 'A recording of the app’s opening flow. The SYSTEM asks “Do you seek growth?”, the goal “Forge a body of steel” is declared, the AI asks about age, equipment and what matters most, then builds 30 days of trials from the answers (stretching, push-ups, squats, glute bridges, lunges, plank). The still image shows that list of trials.',
+        alt: 'A short film of the app. Finishing a quest raises LV14 to LV15. Declare the goal “Forge a body of steel” and AI builds a 30-day contract with daily quests. Each one you finish earns EXP, keeping at it raises you to Rank B, and the road from Rank E to Rank S is laid out. The still image shows “LEVEL UP LV15”.',
         pause: 'Pause video',
         play: 'Play video',
         caption: 'Recorded from the current build',
-        steps: [
-          { head: ['One question', 'starts it all.'], sub: ['The SYSTEM asks:', '“Do you seek growth?”'] },
-          {
-            head: ['Declare a Goal.', 'Receive your Trials.'],
-            sub: ['Answer a few questions,', 'and AI builds', 'a daily plan', 'made just for you.'],
-          },
-          {
-            head: ['Level up', 'in real life.'],
-            sub: ['Clear Trials', 'to earn EXP.', 'Keep at it,', 'and your rank', 'rises on its own.'],
-          },
-        ],
       },
     },
     flow: {
