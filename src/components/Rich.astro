@@ -6,6 +6,7 @@
  * OPERATOR_NAME / CONTACT_EMAIL が 空のあいだは「（公開前に 記入）」を 琥珀で 出し、
  * `data-unfilled` に 定数の名前を 付ける（verify-site.cjs が 数えて 警告する）。
  * 知らない `{…}` は 打ち間違いなので build を 落とす。
+ * 文の中に 入る タグは 中身と 同じ行に 書く。改行すると 前後に 1 文字の 空きが 出る（Astro 7。verify-site.cjs が 見る）。
  */
 import { COPY, type Lang } from '../lib/copy';
 import {
@@ -64,13 +65,9 @@ const solo = parts.length === 1;
     p.kind === 'text' ? (
       p.value
     ) : p.kind === 'link' ? (
-      <a class:list={['rich__link', solo && 'rich__link--solo']} href={p.href} rel={p.external ? 'noopener' : undefined}>
-        {p.value}
-      </a>
+      <a class:list={['rich__link', solo && 'rich__link--solo']} href={p.href} rel={p.external ? 'noopener' : undefined}>{p.value}</a>
     ) : (
-      <span class="rich__unfilled" data-unfilled={p.name}>
-        {t.legal.unfilled}
-      </span>
+      <span class="rich__unfilled" data-unfilled={p.name}>{t.legal.unfilled}</span>
     ),
   )
 }

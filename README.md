@@ -15,7 +15,7 @@ iOS アプリ「LV1 - AI LV UPシステム」（ホーム画面の名前は LV1�
 
 ## 技術構成
 
-- [Astro 5](https://astro.build)（静的出力・実行時の依存は astro だけ。開発依存に 型検査の `@astrojs/check` `typescript`）。版は `../ayu3/ayu3-web` と 同じ
+- [Astro 7](https://astro.build)（静的出力・実行時の依存は astro だけ。開発依存に 型検査の `@astrojs/check` `typescript`）。版は `../ayu3/ayu3-web` と 同じ
 - 素の CSS（デザイントークンは `src/styles/global.css` の CSS 変数。CSS は HTML に 埋め込む）
 - 最小限の vanilla JS（`src/scripts/main.ts` — 窓が 開く 出現だけ。動きを減らす設定・JS なしでも 全部 読める）
 - 書体は 3 つとも SIL OFL（M PLUS 1・Jura・Oxanium）。サイトで使う字だけの サブセットを 自己ホスト（`public/fonts/`。OFL の全文も 同じ場所）
@@ -23,6 +23,8 @@ iOS アプリ「LV1 - AI LV UPシステム」（ホーム画面の名前は LV1�
 - GitHub Pages + GitHub Actions（`.github/workflows/deploy.yml`。`main` への push で 公開）
 
 ## コマンド
+
+Node 22.23.4 以上が 要る（Astro 7。公開の GitHub Actions は 24）。
 
 ```bash
 npm install

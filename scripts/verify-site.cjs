@@ -5,6 +5,7 @@
 // 見るもの（トップ・利用規約・プライバシーポリシー・サポートの ja / en。PAGES は site.ts の PagePath と そろえる）:
 // 横に はみ出さない / 見出しの 文節が 窓から はみ出さない / 404 が無い / 外部への リクエストが 1 つも無い /
 // 書体が 3 つとも 読み込まれる / JS なし・動きを減らす設定でも 窓が 全部 見える / canonical・hreflang・OGP がある。
+// 文の中の リンクと span の 端に 余計な 空きが 無い（「利用規約 に」。Astro 7 で 改行が 空きとして 残った）。
 // 公開前に 埋める値（site.ts の OPERATOR_NAME・CONTACT_EMAIL）が 空なら 警告（WARN）を出す。失敗には 数えない。
 // 撮影: トップは 全画面（ja / en × 携帯 / 机上）と JS なし、ほかの ページは 携帯の 全画面。
 const { chromium } = require(process.env.PW_PATH || 'playwright');
@@ -95,6 +96,19 @@ const fs = require('fs');
       );
       if (small.length) note(`${tag} ${width}px: 44px 未満の 押せる所: ${small.join(' / ')}`);
       if (width === 390) {
+        // 隣の 字に じかに 続く 行内の要素の 端に 空きが 無いか（あると「利用規約 に」と 見える）
+        const gaps = await page.evaluate(() =>
+          [...document.querySelectorAll('body a, body span')]
+            .filter((el) => {
+              if (getComputedStyle(el).display !== 'inline') return false;
+              const text = el.textContent;
+              const before = el.previousSibling?.nodeType === 3 ? el.previousSibling.data : '';
+              const after = el.nextSibling?.nodeType === 3 ? el.nextSibling.data : '';
+              return (/^\s/.test(text) && /\S$/.test(before)) || (/\s$/.test(text) && /^\S/.test(after));
+            })
+            .map((el) => el.textContent.trim().slice(0, 30)),
+        );
+        if (gaps.length) note(`${tag} ${width}px: 文の中の 要素の 端に 空きが ある: ${gaps.join(' / ')}`);
         const names = await page.evaluate(() =>
           [...new Set([...document.querySelectorAll('[data-unfilled]')].map((el) => el.dataset.unfilled))],
         );
